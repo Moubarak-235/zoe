@@ -53,7 +53,10 @@ p{margin:0}
 /* ---------- parcours plein écran ---------- */
 .journey{position:fixed;inset:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));overflow:hidden;background:var(--night)}
 .bg{position:absolute;inset:-4%;background-size:cover;background-position:center}
-.bg{filter:saturate(.8) brightness(.57) contrast(1.12)}
+.bg{filter:saturate(.8) brightness(.57) contrast(1.12);transition:filter .6s ease}
+.bg::after{transition:opacity .6s ease}
+.journey.is-letter .bg{filter:saturate(.8) brightness(.68) contrast(1.08)}
+.journey.is-letter .bg::after{opacity:.86}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 50%,rgba(8,16,15,.5) 0%,rgba(8,16,15,.28) 70%),linear-gradient(180deg,rgba(8,16,15,.86) 0%,rgba(8,16,15,.72) 35%,rgba(8,16,15,.78) 65%,rgba(8,16,15,.95) 100%)}
 .jtitle,.jverse,.jtext,.jday,.jlabel,.jref,.jstep,.jtome{text-shadow:0 1px 14px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;
@@ -657,6 +660,7 @@ function renderStep(dir){
       nextLabel='Revoir la lettre'; break;
   }
   var sc=document.getElementById('scroll');
+  var jj=document.getElementById('journey');if(jj)jj.classList.toggle('is-letter',sp.k==='lettre');
   sc.innerHTML='<div class="panel in-'+dir+'">'+h+'</div>'; sc.scrollTop=0;
   document.getElementById('fwd').textContent=nextLabel;
   document.getElementById('back').hidden=step===0;
