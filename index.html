@@ -74,8 +74,14 @@ p{margin:0}
 .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
 .eq i{width:3px;height:7px;border-radius:2px;background:var(--on-photo)}.eq i:nth-child(2){height:13px}.eq i:nth-child(3){height:9px}
 .sound[aria-pressed="true"] .eq i{background:#12302C}
-.prog{margin-top:14px;height:2px;border-radius:1px;background:rgba(255,255,255,.22);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--on-photo);transition:width .5s ease}
+.steps{margin-top:14px;display:flex;align-items:center;gap:6px;height:10px}
+.steps i{height:6px;width:6px;border-radius:3px;background:rgba(255,255,255,.28);transition:width .55s cubic-bezier(.3,1.3,.4,1),background .4s ease,opacity .4s ease;flex:none}
+.steps i.done{background:rgba(255,255,255,.75)}
+.steps i.on{width:30px;background:var(--on-photo);box-shadow:0 0 12px rgba(255,255,255,.55)}
+.stepn{font-variant-numeric:tabular-nums;opacity:.75;font-weight:600}
+#steplabel{display:inline-block}
+#steplabel.swap{animation:labelIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes labelIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .jstep{margin-top:8px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;letter-spacing:0;color:var(--on-photo-2);font-weight:700}
 .todaylink{background:none;border:0;color:var(--on-photo);font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding-block:18px;min-height:0}
@@ -419,8 +425,76 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 .kpi .stk{position:absolute;right:-6px;bottom:-8px;width:62px;height:62px;opacity:.35;transform:rotate(12deg)}
 
 .vcard .stk{position:absolute;top:6px;right:10px;width:40px;height:40px;opacity:.4;transform:rotate(10deg)}
+
+/* ---------- écran d'ouverture ---------- */
+#splash{position:fixed;inset:0;z-index:100;background:#0B1513;color:#F4EFE6;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.sp-glow{position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 50%,rgba(217,180,107,.28) 0%,rgba(30,92,85,.22) 28%,rgba(11,21,19,0) 55%);animation:spGlow 3.4s ease-out both}
+.sp-in{position:relative;text-align:center;padding:0 24px}
+.sp-hello{font-family:'Manrope',system-ui,sans-serif;font-size:15px;letter-spacing:.02em;color:rgba(244,239,230,.7);animation:spUp .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.sp-word{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(76px,24vw,120px);line-height:1;margin:6px 0 10px;letter-spacing:.14em;padding-left:.14em;display:flex;justify-content:center}
+.sp-word span{display:inline-block;animation:spLetter .9s cubic-bezier(.2,.9,.2,1) both}
+.sp-word span:nth-child(1){animation-delay:.45s}.sp-word span:nth-child(2){animation-delay:.6s}.sp-word span:nth-child(3){animation-delay:.75s}
+.sp-tag{font-family:'Manrope',system-ui,sans-serif;font-size:14px;color:#D9B46B;animation:spUp .7s 1.2s cubic-bezier(.2,.8,.2,1) both}
+.sp-name{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;margin-top:22px;min-height:1em;animation:spUp .8s 1.7s cubic-bezier(.2,.8,.2,1) both}
+.sp-bar{position:absolute;bottom:calc(42px + env(safe-area-inset-bottom,0px));left:50%;width:64px;height:2px;margin-left:-32px;border-radius:2px;background:rgba(244,239,230,.15);overflow:hidden}
+.sp-bar i{display:block;height:100%;background:#D9B46B;animation:spBar 3.1s linear both}
+#splash.out{animation:spOut .65s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes spGlow{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes spUp{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spLetter{from{opacity:0;transform:translateY(40%) scale(.9);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spBar{from{width:0}to{width:100%}}
+@keyframes spOut{to{opacity:0;transform:scale(1.06);filter:blur(8px)}}
+
+/* ---------- animations internes ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .page.enter>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+  .page.enter>*:nth-child(2){animation-delay:.04s}.page.enter>*:nth-child(3){animation-delay:.08s}.page.enter>*:nth-child(4){animation-delay:.12s}
+  .page.enter>*:nth-child(5){animation-delay:.16s}.page.enter>*:nth-child(6){animation-delay:.2s}.page.enter>*:nth-child(7){animation-delay:.24s}
+  .page.enter>*:nth-child(8){animation-delay:.28s}.page.enter>*:nth-child(n+9){animation-delay:.32s}
+  .hero .hbg{animation:kenburns 22s ease-in-out infinite alternate}
+  .hero .htitle{animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
+  .ring circle+circle{animation:ringIn 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+  .tabs a[aria-current="page"] .ic svg{animation:tabPop .5s cubic-bezier(.3,1.6,.5,1)}
+  .sbtn,.act,.pray-btn,.mbtn,.chip,.feel,.bk,.ch,.mitem,.confide,.resume,.th,.fo,.acc,.dot{transition:transform .18s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+  .sbtn:active,.act:active,.pray-btn:active,.mbtn:active,.chip:active,.feel:active,.bk:active,.ch:active,.mitem:active,.confide:active,.resume:active,.th:active,.fo:active{transform:scale(.96)}
+  .card,.kpi,.pcard{transition:transform .25s ease,box-shadow .25s ease}
+  .reader .v.sel{animation:selPulse .35s ease}
+  .panel.in-next{animation:inNext2 .55s cubic-bezier(.2,.8,.2,1) both}
+  .panel.in-prev{animation:inPrev2 .55s cubic-bezier(.2,.8,.2,1) both}
+  .modal{animation:fadeIn .25s ease}
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+@keyframes ringIn{from{stroke-dasharray:0 200}}
+@keyframes tabPop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes selPulse{50%{background:color-mix(in srgb,var(--oasis) 18%,transparent)}}
+@keyframes inNext2{from{opacity:0;transform:translateX(40px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes inPrev2{from{opacity:0;transform:translateX(-40px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeIn{from{opacity:0}}
 </style>
 
+<div id="splash" role="img" aria-label="Bienvenue dans Zoé">
+  <div class="sp-glow"></div>
+  <div class="sp-in">
+    <p class="sp-hello">Bienvenue dans</p>
+    <h1 class="sp-word"><span>Z</span><span>O</span><span>É</span></h1>
+    <p class="sp-tag">Mon carnet spirituel · 2027</p>
+    <p class="sp-name" id="spname"></p>
+  </div>
+  <div class="sp-bar"><i></i></div>
+</div>
+<script>
+(function(){var sp=document.getElementById('splash');if(!sp)return;
+  var seen=false;try{seen=sessionStorage.getItem('zoe.splash')==='1';sessionStorage.setItem('zoe.splash','1');}catch(e){}
+  if(seen||location.hash==='#today'&&false){sp.remove();return;}
+  try{var st=JSON.parse(localStorage.getItem('zoe.v2')||'{}');var n=(st.name||'').trim();var h=new Date().getHours();
+    if(n)document.getElementById('spname').textContent=(h<5?'Paix à toi':h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir')+', '+n;
+    var th=st.set&&st.set.theme;if(th&&th!=='auto')document.documentElement.setAttribute('data-theme',th);}catch(e){}
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function close(){if(!sp.parentNode)return;sp.classList.add('out');setTimeout(function(){sp.remove();},650);}
+  sp.addEventListener('click',close);setTimeout(close,reduce?1200:3200);
+})();
+</script>
 <div id="app"><div class="page"><div class="top"><span class="brand">ZOÉ</span></div><p class="muted">Ouverture du carnet…</p></div></div>
 
 <nav class="tabs" aria-label="Sections">
@@ -687,7 +761,7 @@ function renderToday(){
     var h='<div class="journey" id="journey"><div class="bg" style="background-image:url(\''+IMG+c.img+'\'),linear-gradient(160deg,'+c.g+')"></div><div class="stage">';
     h+='<div class="jtop"><div class="jhead"><span class="jday">'+(isToday?esc(todayLabel()):esc(d.jour_semaine.charAt(0).toUpperCase()+d.jour_semaine.slice(1))+' '+esc(frDate(d.date).replace(' 2027','')))+'</span><span class="jtome">Zoé 2027 · Jour '+d.jour+' sur 365</span></div>'+
        '<button class="sound" id="snd" type="button" aria-label="Instrumental de prière" aria-pressed="'+(audio?'true':'false')+'"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></div>';
-    h+='<div class="prog"><i id="progbar" style="width:0"></i></div><div class="jstep"><span id="steplabel"></span>'+(isToday?'':'<button class="todaylink" id="backtoday" type="button">Revenir à aujourd’hui</button>')+'</div>';
+    h+='<div class="steps" id="steps" aria-hidden="true"></div><div class="jstep"><span><span id="steplabel"></span> <span class="stepn" id="stepn"></span></span>'+(isToday?'':'<button class="todaylink" id="backtoday" type="button">Revenir à aujourd’hui</button>')+'</div>';
     h+='<div class="scroll" id="scroll"></div>';
     h+='<div class="jfoot"><button class="btn ghost" id="back" type="button" aria-label="Étape précédente" hidden>‹</button><button class="btn primary" id="fwd" type="button">Continuer</button></div>';
     h+='<div class="credit">Photo : Freepik</div></div></div>';
@@ -748,7 +822,9 @@ function renderStep(dir){
   sc.innerHTML='<div class="panel in-'+dir+'">'+h+'</div>'; sc.scrollTop=0;
   document.getElementById('fwd').textContent=nextLabel;
   document.getElementById('back').hidden=step===0;
-  document.getElementById('progbar').style.width=Math.round((step+1)/ss.length*100)+'%';
+  var dp=document.getElementById('steps');if(dp){if(dp.children.length!==ss.length)dp.innerHTML=ss.map(function(){return '<i></i>';}).join('');for(var di=0;di<ss.length;di++)dp.children[di].className=di<step?'done':di===step?'on':'';}
+  var sn=document.getElementById('stepn');if(sn)sn.textContent='· '+(step+1)+'/'+ss.length;
+  var sl=document.getElementById('steplabel');if(sl){sl.classList.remove('swap');void sl.offsetWidth;sl.classList.add('swap');}
   document.getElementById('steplabel').textContent=sp.t;
   var song=sc.querySelector('.song'); if(song)song.addEventListener('click',function(){track('louange-youtube','Louange ouverte sur YouTube',true);stopSound();syncSound();});
 }
@@ -1329,6 +1405,9 @@ var timer;
 app.addEventListener('input',function(e){var f=e.target.getAttribute('data-field');if(!f)return;var s=dayState(cur);s[f]=e.target.value;stamp(s);if(f==='journal'||f.charAt(0)==='q')s.ecrit=true;
   clearTimeout(timer);timer=setTimeout(function(){var ok=save();var m=document.getElementById('savedmsg');if(m)m.textContent=ok?'Enregistré sur ce téléphone':'Ton navigateur bloque l’enregistrement ici';},400);});
 
+var lastView=null;
+function countUp(root){if(S.set&&S.set.motion)return;root.querySelectorAll('.kpi .n, .stat .n').forEach(function(el){var m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;var to=+m[1],rest=m[2];if(to<2)return;var t0=performance.now();
+  (function f(t){var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+rest;if(k<1)requestAnimationFrame(f);})(t0);});}
 function route(){
   var h=(location.hash||'#home').slice(1);if(['home','today','plan','bible','feel','pray','progress','account'].indexOf(h)<0)h='home';
   if(h!=='bible'){window.onscroll=null;clearTimeout(readTimer);bibleSel=[];closeSheet();}
@@ -1336,6 +1415,7 @@ function route(){
   view=h;if(h==='progress'){h='account';history.replaceState(null,'','#account');}var tab=h==='today'||h==='feel'?'home':h;document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('data-view')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(!JOURS)return;track('/'+h,{home:'Accueil',today:'Ma journée',plan:'Bible en un an',bible:'Bible',feel:'Je me sens',pray:'Prière',progress:'Parcours',account:'Mon compte'}[h]);if(h==='pray'){checkAdmin();if(PR.list&&!PR.loading)loadSujets(true).then(function(){if(view==='pray')renderPray();});}
   ({home:renderHome,today:renderToday,plan:renderPlan,bible:renderBible,feel:renderFeel,pray:renderPray,progress:renderProgress,account:renderAccount})[h]();if(h!=='today')window.scrollTo(0,0);
+  var pg=app.querySelector('.page');if(pg&&h!==lastView){pg.classList.add('enter');countUp(pg);}lastView=h;
 }
 window.addEventListener('hashchange',route);
 // prénom demandé une seule fois : repris du profil quand il est disponible, sinon saisi au premier lancement puis gardé
