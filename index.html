@@ -378,7 +378,7 @@ function renderStep(dir){
       nextLabel='Recevoir sa Parole'; break;
     case 'parole':
       h='<span class="jlabel">'+esc(d.mois_theme)+' · '+esc(d.semaine)+'</span><h1 class="jtitle">'+(d.type==='bilan_dimanche'?'Bilan · ':'')+esc(d.titre)+'</h1>';
-      h+='<p class="jverse">« '+esc(d.verset)+' »</p><span class="jref">'+esc(d.reference)+' · '+esc(d.version||'Louis Segond')+'</span>';
+      h+='<p class="jverse">« '+esc(qv(d.verset))+' »</p><span class="jref">'+esc(d.reference)+' · '+esc(d.version||'Louis Segond')+'</span>';
       nextLabel=d.type==='bilan_dimanche'?'Relire ma semaine':'Méditer'; break;
     case 'medite':
       (d.meditation||[d.introduction]).forEach(function(p){h+='<p class="jtext">'+esc(p)+'</p>';});
@@ -521,7 +521,7 @@ function renderFeel(){
   h+='</div>';
   if(feelSel!=null){var f=FEELS[feelSel];
     if(f[2])h+='<p class="care">Ce que tu vis compte. Parle aussi à une personne de confiance : un ami, un responsable de ton église, quelqu’un de ta famille. Tu n’as pas à porter ça seul.</p>';
-    f[1].forEach(function(n){var d=JOURS[n-1];h+='<div class="card"><span class="label">'+esc(d.reference)+'</span><p class="verse">« '+esc(d.verset)+' »</p>'+(d.a_retenir?'<p style="font-weight:700">'+esc(d.a_retenir)+'</p>':'')+'<button class="linkbtn" type="button" data-open="'+n+'">Vivre la journée « '+esc(d.titre)+' » ›</button></div>';});}
+    f[1].forEach(function(n){var d=JOURS[n-1];h+='<div class="card"><span class="label">'+esc(d.reference)+'</span><p class="verse">« '+esc(qv(d.verset))+' »</p>'+(d.a_retenir?'<p style="font-weight:700">'+esc(d.a_retenir)+'</p>':'')+'<button class="linkbtn" type="button" data-open="'+n+'">Vivre la journée « '+esc(d.titre)+' » ›</button></div>';});}
   app.innerHTML=h+'</div>';
 }
 
