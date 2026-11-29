@@ -245,6 +245,7 @@ try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
 function dayState(n){return S.days[n]||(S.days[n]={});}
 
+function qv(t){return String(t||'').replace(/«\s?/g,'“').replace(/\s?»/g,'”');}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function frDate(s){var d=new Date(s+'T12:00:00');return (d.getDate()===1?'1er':d.getDate())+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
