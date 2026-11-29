@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Zoé, mon carnet spirituel : une lettre, la Parole, la Bible en un an et la prière, chaque jour de l'année.">
 <link rel="manifest" href="manifest.webmanifest">
+<script data-goatcounter="https://zoe-semea.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -246,6 +247,12 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}cat
 function dayState(n){return S.days[n]||(S.days[n]={});}
 
 function qv(t){return String(t||'').replace(/«\s?/g,'“').replace(/\s?»/g,'”');}
+// ---------- statistiques anonymes (GoatCounter) : aucune donnée personnelle, aucun texte écrit ----------
+var GCQ=[];
+function track(path,title,ev){var o={path:path,title:title||path,event:!!ev};try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count(o);}else{GCQ.push(o);}}catch(e){}}
+setInterval(function(){if(GCQ.length&&window.goatcounter&&window.goatcounter.count){var q=GCQ.splice(0);q.forEach(function(o){try{window.goatcounter.count(o);}catch(e){}});}},2000);
+window.addEventListener('appinstalled',function(){track('app-installee','App installée sur l’écran d’accueil',true);});
+if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)track('lancement-app-installee','Ouverture depuis l’app installée',true);
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function frDate(s){var d=new Date(s+'T12:00:00');return (d.getDate()===1?'1er':d.getDate())+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
@@ -411,6 +418,7 @@ function renderStep(dir){
       h+='<label for="journal" style="position:absolute;left:-9999px">Mon journal</label><textarea id="journal" class="free" data-field="journal">'+esc(st.journal||'')+'</textarea><span class="jref" id="savedmsg"></span>';
       nextLabel='Terminer'; break;
     case 'fin':
+      if(!st.done)track('journee-vecue','Journée vécue jusqu’au bout · jour '+d.jour,true);
       st.done=true; save();
       h='<h1 class="jtitle">'+esc(firstName())+', merci d’être venu.</h1><p class="jtext">Garde cette phrase avec toi aujourd’hui :</p><p class="jverse">'+esc(d.a_retenir||d.verset)+'</p>';
       if(cur<JOURS.length) h+='<p class="jtext" style="color:var(--on-photo-2)">Demain : « '+esc(JOURS[cur].titre)+' »</p>';
@@ -422,7 +430,7 @@ function renderStep(dir){
   document.getElementById('back').hidden=step===0;
   document.getElementById('progbar').style.width=Math.round((step+1)/ss.length*100)+'%';
   document.getElementById('steplabel').textContent=sp.t;
-  var song=sc.querySelector('.song'); if(song)song.addEventListener('click',function(){stopSound();syncSound();});
+  var song=sc.querySelector('.song'); if(song)song.addEventListener('click',function(){track('louange-youtube','Louange ouverte sur YouTube',true);stopSound();syncSound();});
 }
 function syncSound(){var b=document.getElementById('snd');if(b)b.setAttribute('aria-pressed',audio?'true':'false');}
 function go(delta){var n=steps(JOURS[cur-1]).length;if(delta>0&&!audio&&S.sound&&step===0){startSound(cur);syncSound();}
@@ -430,7 +438,7 @@ function go(delta){var n=steps(JOURS[cur-1]).length;if(delta>0&&!audio&&S.sound&
 function bindJourney(){
   document.getElementById('fwd').onclick=function(){go(1);};
   document.getElementById('back').onclick=function(){go(-1);};
-  document.getElementById('snd').onclick=function(){if(audio){stopSound();S.sound=false;}else{S.sound=true;startSound(cur);}save();syncSound();};
+  document.getElementById('snd').onclick=function(){if(audio){stopSound();S.sound=false;}else{S.sound=true;startSound(cur);track('musique-activee','Instrumental de prière activé',true);}save();syncSound();};
   var bt=document.getElementById('backtoday'); if(bt)bt.onclick=function(){cur=todayIndex();step=0;shellDay=null;renderToday();};
   var j=document.getElementById('journey'), x0=null, y0=0;
   j.addEventListener('touchstart',function(e){if(e.target.closest('textarea,input,a'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
@@ -445,7 +453,7 @@ function renderWelcome(){
    '<p class="jtext">Zoé veut dire « vie ». Pendant toute une année, Dieu te parle, tu lui réponds, et tu lis sa Parole jour après jour.</p>'+
    '<label class="jlabel" for="nm">Comment t’appelles-tu ?</label><input id="nm" autocomplete="given-name" placeholder="Ton prénom" maxlength="40" required>'+
    '<button class="btn primary" type="submit">Commencer</button><p class="jref">Ton prénom reste sur ce téléphone.</p></form></div></div></div>';
-  document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(!v)return;S.name=v.charAt(0).toUpperCase()+v.slice(1);save();step=0;shellDay=null;renderToday();});
+  document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(!v)return;S.name=v.charAt(0).toUpperCase()+v.slice(1);save();track('nouvel-utilisateur','Nouvel utilisateur',true);step=0;shellDay=null;renderToday();});
 }
 
 // ---------- Bible en un an ----------
@@ -510,7 +518,7 @@ function renderBible(){
     window.onscroll=check; readTimer=setTimeout(check,need+200);
   }).catch(function(){var el=document.getElementById('reader');if(el)el.innerHTML='<p class="muted">Ce livre n’a pas pu se charger. Vérifie ta connexion.</p>';});
 }
-function markChapter(name,ch,manual){var key=name+'|'+ch;S.ch[key]=(S.ch[key]||0)+1;save();if(view==='bible')renderBible();}
+function markChapter(name,ch,manual){var key=name+'|'+ch;S.ch[key]=(S.ch[key]||0)+1;save();track('chapitre-lu','Chapitre lu · '+name+' '+ch,true);if(view==='bible')renderBible();}
 
 // ---------- Je me sens ----------
 var FEELS=[['Anxieux',[42,26]],['Seul',[36,6],1],['Découragé',[22,30],1],['Coupable',[15,56]],['Fatigué',[28,23]],['En colère',[54,50]],
@@ -568,7 +576,7 @@ app.addEventListener('click',function(e){
     if(view==='plan'){var y=window.scrollY;renderPlan();window.scrollTo(0,y);}return;}
   var rd=e.target.closest('[data-read]');if(rd){var q=rd.getAttribute('data-read').split(':'),c=partOf(+q[0],q[1])[0];if(c){bibleNav.book=bookIndexByName(c[0]);bibleNav.ch=c[1];bibleNav.hit=null;location.hash='bible';}return;}
   var m=e.target.closest('[data-month]');if(m){planMonth=+m.getAttribute('data-month');renderPlan();return;}
-  var f=e.target.closest('[data-feel]');if(f){feelSel=+f.getAttribute('data-feel');renderFeel();return;}
+  var f=e.target.closest('[data-feel]');if(f){feelSel=+f.getAttribute('data-feel');track('je-me-sens','Je me sens · '+FEELS[feelSel][0],true);renderFeel();return;}
   var o=e.target.closest('[data-open]');if(o){cur=+o.getAttribute('data-open');step=0;shellDay=null;location.hash='today';return;}
   var bk=e.target.closest('[data-book]');if(bk){bibleNav.book=+bk.getAttribute('data-book');bibleNav.ch=null;renderBible();window.scrollTo(0,0);return;}
   var ch=e.target.closest('[data-ch]');if(ch){bibleNav.ch=+ch.getAttribute('data-ch');bibleNav.hit=null;renderBible();window.scrollTo(0,0);return;}
@@ -581,7 +589,7 @@ function route(){
   var h=(location.hash||'#today').slice(1);if(['today','plan','bible','feel','progress'].indexOf(h)<0)h='today';
   if(h!=='bible'){window.onscroll=null;clearTimeout(readTimer);}
   view=h;document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('data-view')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(!JOURS)return;({today:renderToday,plan:renderPlan,bible:renderBible,feel:renderFeel,progress:renderProgress})[h]();if(h!=='today')window.scrollTo(0,0);
+  if(!JOURS)return;track('/'+h,{today:'Aujourd’hui',plan:'Bible en un an',bible:'Bible',feel:'Je me sens',progress:'Parcours'}[h]);({today:renderToday,plan:renderPlan,bible:renderBible,feel:renderFeel,progress:renderProgress})[h]();if(h!=='today')window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 // prénom demandé une seule fois : repris du profil quand il est disponible, sinon saisi au premier lancement puis gardé
