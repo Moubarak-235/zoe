@@ -45,8 +45,8 @@ p{margin:0}
   display:flex;flex-direction:column;gap:20px}
 .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .brand{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.32em;color:var(--oasis)}
-.tome{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--ink-2);text-transform:uppercase}
-.label{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oasis)}
+.tome{font-size:13.5px;font-weight:700;letter-spacing:0;color:var(--ink-2)}
+.label{font-size:13.5px;font-weight:700;letter-spacing:0;color:var(--ink-2)}
 .muted{color:var(--ink-2)}
 .h1{font-family:var(--serif);font-size:34px;line-height:1.1}
 
@@ -68,7 +68,7 @@ p{margin:0}
 .pill[aria-pressed="true"]{background:var(--on-photo);color:#12302C;border-color:var(--on-photo)}
 .jhead{display:flex;flex-direction:column;gap:2px;min-width:0}
 .jday{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1}
-.jtome{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-photo-2);font-weight:700}
+.jtome{font-size:13px;letter-spacing:0;color:var(--on-photo-2);font-weight:700}
 .sound{width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);display:grid;place-items:center;cursor:pointer;flex:none;backdrop-filter:blur(6px)}
 .sound[aria-pressed="true"]{background:var(--on-photo)}
 .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
@@ -76,16 +76,16 @@ p{margin:0}
 .sound[aria-pressed="true"] .eq i{background:#12302C}
 .prog{margin-top:14px;height:2px;border-radius:1px;background:rgba(255,255,255,.22);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--on-photo);transition:width .5s ease}
-.jstep{margin-top:8px;display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-photo-2);font-weight:700}
+.jstep{margin-top:8px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;letter-spacing:0;color:var(--on-photo-2);font-weight:700}
 .todaylink{background:none;border:0;color:var(--on-photo);font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding-block:18px;min-height:0}
 .panel{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.jlabel{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-photo-2)}
+.jlabel{font-size:13.5px;font-weight:700;letter-spacing:0;color:var(--on-photo-2)}
 .jtitle{font-family:var(--serif);font-size:clamp(30px,8vw,44px);line-height:1.06}
 .jverse{font-family:var(--serif);font-style:italic;font-size:clamp(23px,6vw,30px);line-height:1.3}
 .jref{font-size:13px;font-weight:600;color:var(--on-photo-2)}
 .jtext{font-size:17px;line-height:1.7}
-.letter{background:rgba(252,251,248,.95);color:#1B1F1E;border-radius:6px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;transform:rotate(-.6deg)}
+.letter{background:rgba(252,251,248,.95);color:#1B1F1E;border-radius:6px;padding:22px 18px 18px;margin-inline:-8px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;transform:rotate(-.6deg)}
 .letter .to{font-family:var(--serif);font-size:30px;font-weight:600;color:#1E5C55}
 .letter p{font-family:var(--serif);font-size:21px;line-height:1.45}
 .letter .sign{font-family:var(--serif);font-style:italic;font-size:24px;text-align:right;color:#1E5C55}
@@ -116,7 +116,7 @@ p{margin:0}
 .abtn.mail{background:rgba(255,255,255,.12);color:var(--on-photo);border:1px solid rgba(255,255,255,.4)}
 .abtn[disabled]{opacity:.5;cursor:default}
 .abtn svg{width:20px;height:20px;flex:none}
-.or{display:flex;align-items:center;gap:10px;color:var(--on-photo-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.or{display:flex;align-items:center;gap:10px;color:var(--on-photo-2);font-size:13px;letter-spacing:0;font-weight:700}
 .or::before,.or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
 .page .abtn{background:var(--sheet);border:1px solid var(--rule);color:var(--ink)}
 .page .abtn.fb{background:#1877F2;color:#FFFFFF;border-color:#1877F2}
@@ -301,7 +301,7 @@ p{margin:0}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
 .badge.on i{background:#2FA36B}
 .group{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
-.gtitle{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oasis);margin:6px 4px -10px}
+.gtitle{font-size:20px;font-family:var(--serif);font-weight:600;letter-spacing:0;color:var(--ink);margin:10px 2px -8px}
 .gi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--rule);min-height:56px}
 .gi:first-child{border-top:0}
 .gi.col{flex-direction:column;align-items:stretch}
@@ -389,8 +389,23 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 .myp{display:flex;align-items:center;gap:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 10px 12px 16px}
 .myp p{font-weight:600}.myp small{font-size:12.5px;color:var(--ink-2)}
 .myp.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--sand) 16%,var(--sheet)),var(--sheet))}
-.myp.ok p::before{content:"✨ "}
+.myp.ok p::before{content:none}
 .gi select{height:42px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;padding:0 8px;max-width:170px}
+
+/* sobriété : moins d'effets décoratifs */
+.vcard::before{display:none}
+.confide{border-style:solid;border-color:var(--rule);background:var(--sheet)}
+.preview{border-style:solid}
+.avatar{background:var(--oasis);box-shadow:none}
+.hday{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;font-weight:600}
+.pcard.actu{background:var(--sheet)}
+.myp.ok{background:var(--sheet);border-color:color-mix(in srgb,var(--sand) 45%,var(--rule))}
+.myp.ok p::before{content:none}
+.dotlive{animation:none!important}
+.hero{box-shadow:none}
+.kpi .n{color:var(--ink)}
+.pplus svg{width:22px;height:22px}
+.hands svg{width:18px;height:18px;display:block}
 </style>
 
 <div id="app"><div class="page"><div class="top"><span class="brand">ZOÉ</span></div><p class="muted">Ouverture du carnet…</p></div></div>
@@ -657,7 +672,7 @@ function renderToday(){
   if(shellDay!==cur||!document.getElementById('journey')){
     var d=JOURS[cur-1], c=ctxOf(cur), isToday=cur===todayIndex();
     var h='<div class="journey" id="journey"><div class="bg" style="background-image:url(\''+IMG+c.img+'\'),linear-gradient(160deg,'+c.g+')"></div><div class="stage">';
-    h+='<div class="jtop"><div class="jhead"><span class="jday">'+(isToday?esc(todayLabel()):esc(d.jour_semaine.charAt(0).toUpperCase()+d.jour_semaine.slice(1))+' '+esc(frDate(d.date).replace(' 2027','')))+'</span><span class="jtome">Zoé · Tome '+d.tome+' · '+esc(d.tome_titre)+'</span></div>'+
+    h+='<div class="jtop"><div class="jhead"><span class="jday">'+(isToday?esc(todayLabel()):esc(d.jour_semaine.charAt(0).toUpperCase()+d.jour_semaine.slice(1))+' '+esc(frDate(d.date).replace(' 2027','')))+'</span><span class="jtome">Zoé 2027 · Jour '+d.jour+' sur 365</span></div>'+
        '<button class="sound" id="snd" type="button" aria-label="Instrumental de prière" aria-pressed="'+(audio?'true':'false')+'"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></div>';
     h+='<div class="prog"><i id="progbar" style="width:0"></i></div><div class="jstep"><span id="steplabel"></span>'+(isToday?'':'<button class="todaylink" id="backtoday" type="button">Revenir à aujourd’hui</button>')+'</div>';
     h+='<div class="scroll" id="scroll"></div>';
@@ -977,9 +992,9 @@ function renderHome(){
   var fav=S.saved[ACT.key]&&S.saved[ACT.key].fav;
   var h='<div class="page home">';
   h+='<section class="hero"><div class="hbg" style="background-image:url(\''+IMG+c.img+'\'),linear-gradient(160deg,'+c.g+')"></div><div class="hero-in"><div class="hero-top"><span class="jbrand">ZOÉ</span><span class="hday">'+esc(todayLabel())+'</span></div>'+
-     '<div><p class="hgreet">'+greet()+', <b>'+esc(firstName())+'</b></p><h1 class="htitle">'+esc(d.titre)+'</h1><p class="hsub">Tome '+d.tome+' · '+esc(d.tome_titre)+' · '+esc(d.mois_theme||'')+'</p>'+(st.done?'<span class="hdone">✓ Journée vécue</span>':'')+'</div>'+
+     '<div><p class="hgreet">'+greet()+', <b>'+esc(firstName())+'</b></p><h1 class="htitle">'+esc(d.titre)+'</h1><p class="hsub">Jour '+d.jour+' sur 365 · '+esc(d.mois_theme||'')+'</p>'+(st.done?'<span class="hdone">✓ Journée vécue</span>':'')+'</div>'+
      '<a class="btn primary hcta" href="#today" id="opentoday">'+IC.letter+(st.done?'Revivre ma journée':'Ouvrir ma lettre du jour')+'</a></div></section>';
-  h+='<div class="kpis"><div class="kpi"><span class="flame" aria-hidden="true">🔥</span><span class="n">'+streak()+'</span><small>jour'+(streak()>1?'s':'')+' de suite avec Dieu</small></div>'+
+  h+='<div class="kpis"><div class="kpi"><span class="n">'+streak()+'</span><small>jour'+(streak()>1?'s':'')+' de suite avec Dieu</small></div>'+
      '<div class="kpi"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--oasis)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg><small><b style="color:var(--ink)">'+lived+'/'+JOURS.length+'</b> journées vécues</small></div>'+
      '<div class="kpi"><span class="n">'+chaptersRead()+'</span><small>chapitres lus sur '+CHAPS+'</small></div></div>';
   h+='<section class="card vcard"><span class="label">Verset du jour</span><p class="verse">« '+esc(ACT.text)+' »</p><span class="vref">'+esc(d.reference)+' · '+esc(ACT.ver)+'</span>'+
@@ -987,7 +1002,7 @@ function renderHome(){
   h+='<section class="card"><span class="label">Bible en un an · jour '+t+'</span><div class="checks">'+chip('plan:'+t+':a',lib[0],partDone(t,'a'))+chip('plan:'+t+':b',lib[1],partDone(t,'b'))+'</div><button class="linkbtn" type="button" data-read="'+t+':a">Commencer la lecture ›</button></section>';
   if(S.last&&BIBLE[S.last.b]){var lb=BIBLE[S.last.b];h+='<section class="card"><button class="resume" type="button" id="resume"><span><span class="label">Reprendre ma lecture</span><b>'+esc(lb[0])+' '+S.last.ch+'</b></span><span class="arrow">'+IC.go+'</span></button></section>';}
   h+='<section class="card"><span class="label">Comment est ton cœur ?</span><div class="hfeel">'+[0,6,4,1,9,2].map(function(i){return '<button class="feel" type="button" data-feel="'+i+'">'+esc(FEELS[i][0])+'</button>';}).join('')+'</div></section>';
-  h+='<a class="confide" href="#pray" style="text-decoration:none"><span class="pplus" style="font-size:22px">🙏</span><span><b>Prier pour les autres</b><small>'+flag(myPays())+' Les sujets du jour pour ton pays et pour le monde</small></span></a>';
+  h+='<a class="confide" href="#pray" style="text-decoration:none"><span class="pplus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/></svg></span><span><b>Prier pour les autres</b><small>'+flag(myPays())+' Les sujets du jour pour ton pays et pour le monde</small></span></a>';
   var ls=lastSaved();
   h+='<section class="card"><span class="label">Mes versets</span>'+(ls?'<p class="verse" style="font-size:19px">« '+esc(ls.text.length>160?ls.text.slice(0,160)+'…':ls.text)+' »</p><span class="vref">'+esc(ls.ref)+'</span>':'<p class="muted">Touche un verset dans la Bible pour le surligner, le commenter ou le garder ici.</p>')+
      '<button class="linkbtn" type="button" id="gomine">'+(nsaved?'Voir mes '+nsaved+' versets ›':'Ouvrir la Bible ›')+'</button></section>';
@@ -1035,10 +1050,10 @@ function renderMine(){
   for(var k in S.saved){var e=S.saved[k];items.push({t:e.t||0,ref:e.ref,text:e.text,note:e.note,fav:e.fav,b:e.b,ch:e.ch,v:e.vs&&e.vs[0],ref0:e.ref});}
   for(var hk in S.hl){var x=S.hl[hk],p=hk.split('|');items.push({t:x.t||0,ref:p[0]+' '+p[1]+':'+p[2],text:x.txt||'',c:x.c,b:x.b!=null?x.b:bookIndexByName(p[0]),ch:+p[1],v:+p[2]});}
   items=items.filter(function(i){return f==='all'||(f==='fav'&&i.fav)||(f==='note'&&i.note)||i.c===f;}).sort(function(a,b){return b.t-a.t;});
-  var h='<div class="filters">'+[['all','Tout'],['fav','♥ Gardés'],['note','✎ Notes']].map(function(x){return '<button class="mbtn" type="button" data-mf="'+x[0]+'" aria-pressed="'+(f===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+
+  var h='<div class="filters">'+[['all','Tout'],['fav','Gardés'],['note','Notes']].map(function(x){return '<button class="mbtn" type="button" data-mf="'+x[0]+'" aria-pressed="'+(f===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('')+
     ['y','g','b','p','v'].map(function(c){return '<button class="dot '+c+'" type="button" data-mf="'+c+'" aria-label="'+HLN[c]+'" aria-pressed="'+(f===c?'true':'false')+'"></button>';}).join('')+'</div>';
   if(!items.length)h+='<p class="muted">'+(f==='all'?'Rien encore. Ouvre un chapitre et touche un verset : tu pourras le surligner, écrire une note, le garder ou en faire une image.':'Aucun verset dans ce filtre.')+'</p>';
-  h+='<div class="mine">'+items.map(function(i){return '<button class="mitem" type="button" data-goto="'+(i.b!=null&&i.b>=0?i.b+'|'+i.ch+'|'+(i.v||1):'')+'" style="border-left-color:'+(i.c?HLC[i.c]:i.fav?'var(--oasis)':'var(--sand)')+'"><span class="r"><span>'+esc(i.ref)+'</span><span>'+(i.fav?'♥ ':'')+(i.note?'✎ ':'')+(i.t?new Date(i.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'')+'</span></span><span class="t">'+esc(i.text)+'</span>'+(i.note?'<span class="n">'+esc(i.note)+'</span>':'')+'</button>';}).join('')+'</div>';
+  h+='<div class="mine">'+items.map(function(i){return '<button class="mitem" type="button" data-goto="'+(i.b!=null&&i.b>=0?i.b+'|'+i.ch+'|'+(i.v||1):'')+'" style="border-left-color:'+(i.c?HLC[i.c]:i.fav?'var(--oasis)':'var(--sand)')+'"><span class="r"><span>'+esc(i.ref)+'</span><span>'+(i.fav?'Gardé · ':'')+(i.note?'Note · ':'')+(i.t?new Date(i.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'')+'</span></span><span class="t">'+esc(i.text)+'</span>'+(i.note?'<span class="n">'+esc(i.note)+'</span>':'')+'</button>';}).join('')+'</div>';
   return h;
 }
 
@@ -1068,9 +1083,9 @@ function renderAccount(){
   h+='<div class="gi"><span class="lab"><b>Animations douces</b><small>Mots qui apparaissent, photos qui respirent</small></span>'+swb('motion',!st.motion,'Animations')+'</div></div>';
   // prière et son
   h+='<p class="gtitle">Prière et son</p><div class="group"><div class="gi"><span class="lab"><b>Instrumental de prière</b><small>Démarre avec ta lettre du jour</small></span>'+swb('sound',S.sound,'Instrumental')+'</div>'+
-     '<div class="gi col"><span class="lab"><b>Volume de l’instrumental</b></span><div class="range"><span aria-hidden="true">🔈</span><input type="range" id="vol" min="0.1" max="1.5" step="0.1" value="'+(st.vol==null?1:st.vol)+'" aria-label="Volume"><span aria-hidden="true">🔊</span></div></div>'+
+     '<div class="gi col"><span class="lab"><b>Volume de l’instrumental</b></span><div class="range"><span style="font-size:13px">Bas</span><input type="range" id="vol" min="0.1" max="1.5" step="0.1" value="'+(st.vol==null?1:st.vol)+'" aria-label="Volume"><span style="font-size:13px">Fort</span></div></div>'+
      '<div class="gi col"><span class="lab"><b>Voix de lecture de la Bible</b><small>Vitesse</small></span><div class="segrow">'+[[0.8,'Posée'],[1,'Normale'],[1.2,'Rapide']].map(function(r){return '<button class="mbtn" type="button" data-set="rate:'+r[0]+'" aria-pressed="'+(st.rate===r[0]?'true':'false')+'">'+r[1]+'</button>';}).join('')+'</div></div>'+
-     '<div class="gi"><span class="lab"><b>Mon pays</b><small>Pour les sujets de prière de chez toi</small></span><select id="pays" aria-label="Mon pays">'+Object.keys(PAYS).sort(function(a,b){return PAYS[a].localeCompare(PAYS[b],'fr');}).map(function(c){return '<option value="'+c+'"'+(myPays()===c?' selected':'')+'>'+flag(c)+' '+esc(PAYS[c])+'</option>';}).join('')+'</select></div>'+
+     '<div class="gi"><span class="lab"><b>Mon pays</b><small>Pour les sujets de prière de chez toi</small></span><select id="pays" aria-label="Mon pays">'+Object.keys(PAYS).sort(function(a,b){return PAYS[a].localeCompare(PAYS[b],'fr');}).map(function(c){return '<option value="'+c+'"'+(myPays()===c?' selected':'')+'>'+flagE(c)+' '+esc(PAYS[c])+'</option>';}).join('')+'</select></div>'+
      '<div class="gi"><span class="lab"><b>Mon rendez-vous quotidien</b><small id="icsmsg">Un rappel chaque jour dans ton agenda</small></span><span class="row" style="flex-wrap:nowrap"><input id="rt" type="time" value="'+esc(S.remind)+'" aria-label="Heure du rappel"><button class="sbtn" type="button" id="ics" style="height:42px">Ajouter</button></span></div></div>';
   // bible
   var nf=0,nn=0;for(var k in S.saved){if(S.saved[k].fav)nf++;if(S.saved[k].note)nn++;}
@@ -1115,7 +1130,8 @@ app.addEventListener('click',function(e){
 var PAYS={TD:'Tchad',CM:'Cameroun',CF:'Centrafrique',CG:'Congo',CD:'RD Congo',GA:'Gabon',GQ:'Guinée équatoriale',NE:'Niger',NG:'Nigeria',SD:'Soudan',SS:'Soudan du Sud',LY:'Libye',ML:'Mali',BF:'Burkina Faso',SN:'Sénégal',CI:'Côte d’Ivoire',GN:'Guinée',BJ:'Bénin',TG:'Togo',GH:'Ghana',MR:'Mauritanie',RW:'Rwanda',BI:'Burundi',MG:'Madagascar',KM:'Comores',DJ:'Djibouti',ET:'Éthiopie',KE:'Kenya',UG:'Ouganda',TZ:'Tanzanie',ZA:'Afrique du Sud',MA:'Maroc',DZ:'Algérie',TN:'Tunisie',EG:'Égypte',HT:'Haïti',FR:'France',BE:'Belgique',CH:'Suisse',LU:'Luxembourg',CA:'Canada',US:'États-Unis',GB:'Royaume-Uni',DE:'Allemagne',IT:'Italie',ES:'Espagne'};
 var TZP={'Africa/Ndjamena':'TD','Africa/Douala':'CM','Africa/Bangui':'CF','Africa/Brazzaville':'CG','Africa/Kinshasa':'CD','Africa/Lubumbashi':'CD','Africa/Libreville':'GA','Africa/Malabo':'GQ','Africa/Niamey':'NE','Africa/Lagos':'NG','Africa/Khartoum':'SD','Africa/Juba':'SS','Africa/Tripoli':'LY','Africa/Bamako':'ML','Africa/Ouagadougou':'BF','Africa/Dakar':'SN','Africa/Abidjan':'CI','Africa/Conakry':'GN','Africa/Porto-Novo':'BJ','Africa/Lome':'TG','Africa/Accra':'GH','Africa/Nouakchott':'MR','Africa/Kigali':'RW','Africa/Bujumbura':'BI','Indian/Antananarivo':'MG','Indian/Comoro':'KM','Africa/Djibouti':'DJ','Africa/Addis_Ababa':'ET','Africa/Nairobi':'KE','Africa/Kampala':'UG','Africa/Dar_es_Salaam':'TZ','Africa/Johannesburg':'ZA','Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Tunis':'TN','Africa/Cairo':'EG','America/Port-au-Prince':'HT','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Luxembourg':'LU','America/Toronto':'CA','America/Montreal':'CA','America/New_York':'US','America/Chicago':'US','America/Los_Angeles':'US','Europe/London':'GB','Europe/Berlin':'DE','Europe/Rome':'IT','Europe/Madrid':'ES'};
 function myPays(){if(!S.set.pays){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}S.set.pays=TZP[tz]||'TD';}return S.set.pays;}
-function flag(c){return c&&/^[A-Z]{2}$/.test(c)?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):'🌍';}
+function flag(c){return '';}
+function flagE(c){return c&&/^[A-Z]{2}$/.test(c)?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):'';}
 function ago(t){var s=(Date.now()-Date.parse(t))/1000;if(s<3600)return 'il y a '+Math.max(1,Math.round(s/60))+' min';if(s<86400)return 'il y a '+Math.round(s/3600)+' h';var d=Math.round(s/86400);return d<30?'il y a '+d+' j':new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});}
 var PR={tab:'zoe',scope:'pays',list:null,err:false,admin:false,loading:false};
 function loadSujets(force){
@@ -1130,11 +1146,11 @@ function checkAdmin(){if(!sb||!USER){PR.admin=false;return;}sb.rpc('est_admin').
 function prayed(id){return !!(S.prs&&S.prs[id]);}
 function pcard(x){
   var mine=USER&&x.user_id===USER.id, p=prayed(x.id);
-  var h='<article class="pcard'+(x.type==='actu'?' actu':'')+'"><div class="phead"><span class="pwho">'+(x.type==='actu'?'<span class="zbadge">Z</span>Zoé · '+(x.portee==='pays'?flag(x.pays)+' '+esc(PAYS[x.pays]||x.pays):'🌍 Monde'):flag(x.pays)+' '+esc(x.auteur||'Anonyme'))+'</span><span class="pwhen">'+ago(x.cree_le)+'</span></div>';
+  var h='<article class="pcard'+(x.type==='actu'?' actu':'')+'"><div class="phead"><span class="pwho">'+(x.type==='actu'?'Zoé · '+(x.portee==='pays'?flag(x.pays)+' '+esc(PAYS[x.pays]||x.pays):'Monde'):flag(x.pays)+' '+esc(x.auteur||'Anonyme'))+'</span><span class="pwhen">'+ago(x.cree_le)+'</span></div>';
   h+='<h3 class="ptitle">'+esc(x.titre)+'</h3><p class="ptext">'+esc(x.texte)+'</p>';
   if(x.verset)h+='<button class="pverse" type="button" data-pv="'+esc(x.verset)+'">'+IC.note.replace('<svg','<svg width="14" height="14"')+esc(x.verset)+'</button>';
   if(x.statut!=='publie')h+='<p class="pstate">'+(x.statut==='en_attente'?'En relecture : visible par toi seul pour l’instant':'Masqué après signalements')+'</p>';
-  h+='<div class="pfoot"><button class="pray-btn" type="button" data-pray="'+x.id+'" aria-pressed="'+(p?'true':'false')+'"'+(x.statut!=='publie'?' disabled':'')+'><span class="hands" aria-hidden="true">🙏</span>'+(p?'J’ai prié':'Je prie')+'<b>'+x.prieres+'</b></button>'+
+  h+='<div class="pfoot"><button class="pray-btn" type="button" data-pray="'+x.id+'" aria-pressed="'+(p?'true':'false')+'"'+(x.statut!=='publie'?' disabled':'')+'><span class="hands" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/></svg></span>'+(p?'J’ai prié':'Je prie')+'<b>'+x.prieres+'</b></button>'+
      '<span class="row" style="gap:2px"><button class="picon" type="button" data-pshare="'+x.id+'" aria-label="Partager">'+IC.share+'</button>'+
      (mine||PR.admin?'<button class="picon" type="button" data-pdel="'+x.id+'" aria-label="Retirer">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>':'')+
      (!mine&&x.type==='communaute'&&x.statut==='publie'?'<button class="picon" type="button" data-prep="'+x.id+'" aria-label="Signaler">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>':'')+
@@ -1156,16 +1172,16 @@ function renderPray(){
     var tot=act.reduce(function(a,x){return a+x.prieres;},0);
     h+='<div class="pulse"><span class="dotlive" aria-hidden="true"></span><span><b>'+tot+'</b> prières offertes pour ces sujets</span></div>';
     h+='<p class="gtitle">'+flag(pays)+' '+esc(PAYS[pays]||'Mon pays')+'</p>'+(loc.length?loc.map(pcard).join(''):'<p class="muted">Les sujets pour ton pays arrivent bientôt. En attendant, prie pour le monde.</p>');
-    h+='<p class="gtitle">🌍 Pour le monde</p>'+monde.map(pcard).join('');
+    h+='<p class="gtitle">Pour le monde</p>'+monde.map(pcard).join('');
   } else if(t==='com'){
     var sc=PR.scope, com=L.filter(function(x){return x.type==='communaute'&&(x.statut==='publie'||(USER&&x.user_id===USER.id))&&(sc==='monde'||x.pays===pays);});
     h+='<button class="confide" type="button" id="pnew"><span class="pplus">+</span><span><b>Confier un sujet de prière</b><small>La communauté Zoé priera avec toi</small></span></button>';
-    h+='<div class="segrow"><button class="mbtn" type="button" data-pscope="pays" aria-pressed="'+(sc==='pays')+'">'+flag(pays)+' Mon pays</button><button class="mbtn" type="button" data-pscope="monde" aria-pressed="'+(sc==='monde')+'">🌍 Tout le monde</button></div>';
+    h+='<div class="segrow"><button class="mbtn" type="button" data-pscope="pays" aria-pressed="'+(sc==='pays')+'">'+' Mon pays</button><button class="mbtn" type="button" data-pscope="monde" aria-pressed="'+(sc==='monde')+'">Tout le monde</button></div>';
     h+=com.length?com.map(pcard).join(''):'<div class="card"><p class="muted">Personne n’a encore confié de sujet '+(sc==='pays'?'dans ton pays':'')+'. Sois le premier : ta demande peut encourager quelqu’un d’autre à prier.</p></div>';
   } else if(t==='mod'){
     var q=L.filter(function(x){return x.statut!=='publie';});
     h+='<button class="confide" type="button" id="pactu"><span class="pplus">+</span><span><b>Publier un sujet d’actualité</b><small>Visible dans « Avec Zoé »</small></span></button>';
-    h+='<p class="gtitle">À relire · '+q.length+'</p>'+(q.length?q.map(pcard).join(''):'<p class="muted">Rien à relire. 🙌</p>');
+    h+='<p class="gtitle">À relire · '+q.length+'</p>'+(q.length?q.map(pcard).join(''):'<p class="muted">Rien à relire.</p>');
   }
   app.innerHTML=h+'</div>';
   var pn=document.getElementById('pnew');if(pn)pn.onclick=openConfide;
@@ -1174,10 +1190,10 @@ function renderPray(){
 function renderMesSujets(){
   var L=Object.keys(S.pr).map(function(k){return S.pr[k];}).filter(function(x){return !x.del;}).sort(function(a,b){return (a.ok?1:0)-(b.ok?1:0)||b.t-a.t;});
   var ok=L.filter(function(x){return x.ok;}).length;
-  var h='<div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><span class="n">'+(L.length-ok)+'</span><small>sujets que je porte</small></div><div class="kpi"><span class="n">'+ok+' ✨</span><small>prières exaucées</small></div></div>';
+  var h='<div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><span class="n">'+(L.length-ok)+'</span><small>sujets que je porte</small></div><div class="kpi"><span class="n">'+ok+'</span><small>prières exaucées</small></div></div>';
   h+='<form class="card" id="myform"><span class="label">Nouveau sujet personnel</span><input id="mypr" maxlength="200" placeholder="Pour qui, pour quoi veux-tu prier ?" style="height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;padding:0 12px"><button class="sbtn" type="submit">Ajouter</button><p class="note">Privé : seul toi le vois. Il suit ton compte si tu en as un.</p></form>';
   h+=L.map(function(x){return '<div class="myp'+(x.ok?' ok':'')+'"><div style="min-width:0;flex:1"><p>'+esc(x.txt)+'</p><small>'+(x.ok?'Exaucé le '+new Date(x.ok).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'Depuis le '+new Date(x.t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+(x.n?' · prié '+x.n+' fois':''))+'</small></div>'+
-    (x.ok?'':'<button class="picon" type="button" data-mpray="'+x.id+'" aria-label="J’ai prié">🙏</button><button class="mbtn" type="button" data-mok="'+x.id+'">Exaucé</button>')+'<button class="picon" type="button" data-mdel="'+x.id+'" aria-label="Retirer">×</button></div>';}).join('');
+    (x.ok?'':'<button class="picon" type="button" data-mpray="'+x.id+'" aria-label="J’ai prié"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/></svg></button><button class="mbtn" type="button" data-mok="'+x.id+'">Exaucé</button>')+'<button class="picon" type="button" data-mdel="'+x.id+'" aria-label="Retirer">×</button></div>';}).join('');
   if(!L.length)h+='<p class="muted">Note ici les personnes et les situations que tu portes. Le jour où Dieu répond, touche « Exaucé » : tu garderas la trace de sa fidélité.</p>';
   return h;
 }
@@ -1186,7 +1202,7 @@ function openConfide(){
   var m=modal('<div class="shead"><b>Confier un sujet</b><button class="xbtn" type="button" data-close aria-label="Fermer">×</button></div>'+
     '<input id="ctitre" maxlength="90" placeholder="En quelques mots (ex. Guérison de ma mère)" style="height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;padding:0 12px">'+
     '<textarea id="ctexte" maxlength="700" placeholder="Partage ce que tu veux que l’on porte avec toi. Évite les noms complets et les détails trop personnels."></textarea>'+
-    '<div class="segrow"><button class="mbtn" type="button" data-cs="pays" aria-pressed="true">'+flag(pays)+' Mon pays</button><button class="mbtn" type="button" data-cs="monde" aria-pressed="false">🌍 Tout le monde</button></div>'+
+    '<div class="segrow"><button class="mbtn" type="button" data-cs="pays" aria-pressed="true">'+' Mon pays</button><button class="mbtn" type="button" data-cs="monde" aria-pressed="false">Tout le monde</button></div>'+
     '<label class="gi" style="padding:6px 0;border:0;min-height:0"><span class="lab"><b>Rester anonyme</b><small>Ton prénom ne sera pas affiché</small></span><input type="checkbox" id="canon" style="width:22px;height:22px;accent-color:var(--oasis)"></label>'+
     '<button class="sbtn" type="button" id="csend">Confier à la communauté</button><p class="note" id="cmsg">'+(USER?'Ton sujet sera visible tout de suite par la communauté.':'Sans compte, ton sujet est relu par l’équipe Zoé avant d’être publié.')+'</p>');
   var scope='pays';
@@ -1200,7 +1216,7 @@ function openConfide(){
     var row={type:'communaute',portee:scope,pays:pays,titre:ti,texte:tx,auteur:an?null:firstName(),statut:USER?'publie':'en_attente'};if(USER)row.user_id=USER.id;
     sb.from('sujets').insert(row).then(function(r){
       if(r.error){msg.textContent='L’envoi a échoué. Réessaie dans un instant.';document.getElementById('csend').disabled=false;return;}
-      track('sujet-confie','Sujet de prière confié',true);closeModal();toast(USER?'Ton sujet est publié. On prie avec toi 🙏':'Merci. Ton sujet sera publié après relecture 🙏');
+      track('sujet-confie','Sujet de prière confié',true);closeModal();toast(USER?'Ton sujet est publié. On prie avec toi':'Merci. Ton sujet sera publié après relecture');
       PR.tab='com';PR.scope=scope;loadSujets(true).then(function(){if(view==='pray')renderPray();});
     });
   };
@@ -1211,7 +1227,7 @@ function openActu(){
     '<input id="atitre" maxlength="90" placeholder="Titre" style="height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;padding:0 12px">'+
     '<textarea id="atexte" maxlength="700" placeholder="Contexte et ce pour quoi prier"></textarea>'+
     '<input id="averset" maxlength="60" placeholder="Verset (ex. Psaume 46:2)" style="height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;padding:0 12px">'+
-    '<div class="segrow"><button class="mbtn" type="button" data-as="pays" aria-pressed="true">'+flag(pays)+' '+esc(PAYS[pays]||pays)+'</button><button class="mbtn" type="button" data-as="monde" aria-pressed="false">🌍 Monde</button></div>'+
+    '<div class="segrow"><button class="mbtn" type="button" data-as="pays" aria-pressed="true">'+esc(PAYS[pays]||pays)+'</button><button class="mbtn" type="button" data-as="monde" aria-pressed="false">Monde</button></div>'+
     '<label class="note" for="aexp">Visible jusqu’au (facultatif)</label><input id="aexp" type="date" style="height:44px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;padding:0 12px">'+
     '<button class="sbtn" type="button" id="asend">Publier</button><p class="note" id="amsg2"></p>');
   var scope='pays';m.querySelector('[data-close]').onclick=closeModal;
@@ -1227,16 +1243,16 @@ app.addEventListener('click',function(e){
   if((b=g('data-ptab'))){PR.tab=b.getAttribute('data-ptab');renderPray();return;}
   if((b=g('data-pscope'))){PR.scope=b.getAttribute('data-pscope');renderPray();return;}
   if((b=g('data-pray'))){var id=b.getAttribute('data-pray'),x=findSujet(id);if(!x||prayed(id))return;S.prs=S.prs||{};S.prs[id]=Date.now();save();x.prieres++;buzz();
-    b.setAttribute('aria-pressed','true');b.innerHTML='<span class="hands" aria-hidden="true">🙏</span>J’ai prié<b>'+x.prieres+'</b>';b.classList.add('burst');
-    if(sb)sb.rpc('prier_pour',{sujet:id}).then(function(r){if(r.data)x.prieres=r.data;});track('prier-pour','Prière pour un sujet',true);toast('Amen. Ta prière compte 🙏');return;}
-  if((b=g('data-pshare'))){var s2=findSujet(b.getAttribute('data-pshare'));if(!s2)return;var tx='🙏 Sujet de prière : '+s2.titre+'\n\n'+s2.texte+(s2.verset?'\n\n'+s2.verset:'')+'\n\nPrie avec nous sur Zoé : '+ZURL;
+    b.setAttribute('aria-pressed','true');b.innerHTML='<span class="hands" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/></svg></span>J’ai prié<b>'+x.prieres+'</b>';b.classList.add('burst');
+    if(sb)sb.rpc('prier_pour',{sujet:id}).then(function(r){if(r.data)x.prieres=r.data;});track('prier-pour','Prière pour un sujet',true);toast('Amen. Ta prière compte');return;}
+  if((b=g('data-pshare'))){var s2=findSujet(b.getAttribute('data-pshare'));if(!s2)return;var tx='Sujet de prière : '+s2.titre+'\n\n'+s2.texte+(s2.verset?'\n\n'+s2.verset:'')+'\n\nPrie avec nous sur Zoé : '+ZURL;
     if(navigator.share)navigator.share({title:s2.titre,text:tx}).catch(function(){});else copyText(tx,'Sujet copié : partage-le où tu veux');return;}
   if((b=g('data-prep'))){var rid=b.getAttribute('data-prep');if(sb)sb.rpc('signaler_sujet',{sujet:rid});PR.list=PR.list.filter(function(x){return x.id!==rid;});renderPray();toast('Merci. L’équipe Zoé va regarder ce sujet.');return;}
   if((b=g('data-pdel'))){var did=b.getAttribute('data-pdel');sb.from('sujets').delete().eq('id',did).then(function(r){if(!r.error){PR.list=PR.list.filter(function(x){return x.id!==did;});renderPray();toast('Sujet retiré');}});return;}
   if((b=g('data-ppub'))){var pid=b.getAttribute('data-ppub');sb.from('sujets').update({statut:'publie',signalements:0}).eq('id',pid).then(function(r){if(!r.error){loadSujets(true).then(renderPray);toast('Publié');}});return;}
   if((b=g('data-pv'))){var r2=parseRef(b.getAttribute('data-pv').replace(/-\d+$/,''));if(r2){bibleNav.book=r2.book;bibleNav.ch=r2.ch;bibleNav.hit=r2.v;bibleNav.tab='books';location.hash='bible';}return;}
-  if((b=g('data-mok'))){var mo=S.pr[b.getAttribute('data-mok')];if(mo){mo.ok=Date.now();mo.t2=Date.now();save();buzz();toast('Gloire à Dieu ✨');renderPray();}return;}
-  if((b=g('data-mpray'))){var mp=S.pr[b.getAttribute('data-mpray')];if(mp){mp.n=(mp.n||0)+1;mp.t2=Date.now();save();buzz();toast('Amen 🙏');renderPray();}return;}
+  if((b=g('data-mok'))){var mo=S.pr[b.getAttribute('data-mok')];if(mo){mo.ok=Date.now();mo.t2=Date.now();save();buzz();toast('Gloire à Dieu');renderPray();}return;}
+  if((b=g('data-mpray'))){var mp=S.pr[b.getAttribute('data-mpray')];if(mp){mp.n=(mp.n||0)+1;mp.t2=Date.now();save();buzz();toast('Amen');renderPray();}return;}
   if((b=g('data-mdel'))){var md2=S.pr[b.getAttribute('data-mdel')];if(md2){md2.del=1;md2.t2=Date.now();save();renderPray();}return;}
 });
 app.addEventListener('submit',function(e){if(e.target.id!=='myform')return;e.preventDefault();var v=document.getElementById('mypr').value.trim();if(!v)return;var id='p'+Date.now().toString(36);S.pr[id]={id:id,txt:v,t:Date.now(),t2:Date.now()};save();track('sujet-perso','Sujet personnel ajouté',true);renderPray();});
