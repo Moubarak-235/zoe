@@ -491,6 +491,14 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 .bline{position:relative;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;max-width:300px;animation:labelIn .6s ease}
 .bcount{text-align:center;font-size:14px;color:var(--on-photo-2)}
 :root[data-motion="reduce"] .orb{transition:none}
+
+/* drapeaux en stickers */
+.fstk{display:inline-grid;place-items:center;width:28px;height:22px;border-radius:6px;background:#FFFFFF;font-size:17px;line-height:1;box-shadow:0 0 0 2px #FFFFFF,0 2px 6px rgba(0,0,0,.18);transform:rotate(-6deg);vertical-align:-4px;margin:0 4px 0 2px;overflow:hidden;flex:none}
+.fstk.gl{color:#3A4744;transform:rotate(5deg)}
+.fstk.gl svg{width:17px;height:17px}
+.gtitle .fstk{width:34px;height:26px;font-size:21px;margin-right:8px;vertical-align:-3px}
+.tome .fstk{width:24px;height:19px;font-size:14px}
+.mbtn .fstk{width:22px;height:17px;font-size:13px;box-shadow:0 0 0 1.5px #FFFFFF,0 1px 3px rgba(0,0,0,.2)}
 </style>
 
 <div id="splash" role="img" aria-label="Bienvenue dans Zoé">
@@ -1283,7 +1291,8 @@ app.addEventListener('click',function(e){
 var PAYS={TD:'Tchad',CM:'Cameroun',CF:'Centrafrique',CG:'Congo',CD:'RD Congo',GA:'Gabon',GQ:'Guinée équatoriale',NE:'Niger',NG:'Nigeria',SD:'Soudan',SS:'Soudan du Sud',LY:'Libye',ML:'Mali',BF:'Burkina Faso',SN:'Sénégal',CI:'Côte d’Ivoire',GN:'Guinée',BJ:'Bénin',TG:'Togo',GH:'Ghana',MR:'Mauritanie',RW:'Rwanda',BI:'Burundi',MG:'Madagascar',KM:'Comores',DJ:'Djibouti',ET:'Éthiopie',KE:'Kenya',UG:'Ouganda',TZ:'Tanzanie',ZA:'Afrique du Sud',MA:'Maroc',DZ:'Algérie',TN:'Tunisie',EG:'Égypte',HT:'Haïti',FR:'France',BE:'Belgique',CH:'Suisse',LU:'Luxembourg',CA:'Canada',US:'États-Unis',GB:'Royaume-Uni',DE:'Allemagne',IT:'Italie',ES:'Espagne'};
 var TZP={'Africa/Ndjamena':'TD','Africa/Douala':'CM','Africa/Bangui':'CF','Africa/Brazzaville':'CG','Africa/Kinshasa':'CD','Africa/Lubumbashi':'CD','Africa/Libreville':'GA','Africa/Malabo':'GQ','Africa/Niamey':'NE','Africa/Lagos':'NG','Africa/Khartoum':'SD','Africa/Juba':'SS','Africa/Tripoli':'LY','Africa/Bamako':'ML','Africa/Ouagadougou':'BF','Africa/Dakar':'SN','Africa/Abidjan':'CI','Africa/Conakry':'GN','Africa/Porto-Novo':'BJ','Africa/Lome':'TG','Africa/Accra':'GH','Africa/Nouakchott':'MR','Africa/Kigali':'RW','Africa/Bujumbura':'BI','Indian/Antananarivo':'MG','Indian/Comoro':'KM','Africa/Djibouti':'DJ','Africa/Addis_Ababa':'ET','Africa/Nairobi':'KE','Africa/Kampala':'UG','Africa/Dar_es_Salaam':'TZ','Africa/Johannesburg':'ZA','Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Tunis':'TN','Africa/Cairo':'EG','America/Port-au-Prince':'HT','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Luxembourg':'LU','America/Toronto':'CA','America/Montreal':'CA','America/New_York':'US','America/Chicago':'US','America/Los_Angeles':'US','Europe/London':'GB','Europe/Berlin':'DE','Europe/Rome':'IT','Europe/Madrid':'ES'};
 function myPays(){if(!S.set.pays){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}S.set.pays=TZP[tz]||'TD';}return S.set.pays;}
-function flag(c){return '';}
+function flag(c){return c&&/^[A-Z]{2}$/.test(c)?'<span class="fstk" aria-hidden="true">'+flagE(c)+'</span>':'';}
+function globe(){return '<span class="fstk gl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5M12 3.5C9.4 5.9 8.2 8.8 8.2 12s1.2 6.1 3.8 8.5"/></svg></span>';}
 function flagE(c){return c&&/^[A-Z]{2}$/.test(c)?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):'';}
 function ago(t){var s=(Date.now()-Date.parse(t))/1000;if(s<3600)return 'il y a '+Math.max(1,Math.round(s/60))+' min';if(s<86400)return 'il y a '+Math.round(s/3600)+' h';var d=Math.round(s/86400);return d<30?'il y a '+d+' j':new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});}
 var PR={tab:'zoe',scope:'pays',list:null,err:false,admin:false,loading:false};
@@ -1299,7 +1308,7 @@ function checkAdmin(){if(!sb||!USER){PR.admin=false;return;}sb.rpc('est_admin').
 function prayed(id){return !!(S.prs&&S.prs[id]);}
 function pcard(x){
   var mine=USER&&x.user_id===USER.id, p=prayed(x.id);
-  var h='<article class="pcard'+(x.type==='actu'?' actu':'')+'"><div class="phead"><span class="pwho">'+(x.type==='actu'?'Zoé · '+(x.portee==='pays'?flag(x.pays)+' '+esc(PAYS[x.pays]||x.pays):'Monde'):flag(x.pays)+' '+esc(x.auteur||'Anonyme'))+'</span><span class="pwhen">'+ago(x.cree_le)+'</span></div>';
+  var h='<article class="pcard'+(x.type==='actu'?' actu':'')+'"><div class="phead"><span class="pwho">'+(x.type==='actu'?'Zoé · '+(x.portee==='pays'?flag(x.pays)+' '+esc(PAYS[x.pays]||x.pays):globe()+' Monde'):flag(x.pays)+' '+esc(x.auteur||'Anonyme'))+'</span><span class="pwhen">'+ago(x.cree_le)+'</span></div>';
   h+='<h3 class="ptitle">'+esc(x.titre)+'</h3><p class="ptext">'+esc(x.texte)+'</p>';
   if(x.verset)h+='<button class="pverse" type="button" data-pv="'+esc(x.verset)+'">'+IC.note.replace('<svg','<svg width="14" height="14"')+esc(x.verset)+'</button>';
   if(x.statut!=='publie')h+='<p class="pstate">'+(x.statut==='en_attente'?'En relecture : visible par toi seul pour l’instant':'Masqué après signalements')+'</p>';
@@ -1325,11 +1334,11 @@ function renderPray(){
     var tot=act.reduce(function(a,x){return a+x.prieres;},0);
     h+='<div class="pulse"><span class="dotlive" aria-hidden="true"></span><span><b>'+tot+'</b> prières offertes pour ces sujets</span></div>';
     h+='<p class="gtitle">'+flag(pays)+' '+esc(PAYS[pays]||'Mon pays')+'</p>'+(loc.length?loc.map(pcard).join(''):'<p class="muted">Les sujets pour ton pays arrivent bientôt. En attendant, prie pour le monde.</p>');
-    h+='<p class="gtitle">Pour le monde</p>'+monde.map(pcard).join('');
+    h+='<p class="gtitle">'+globe()+' Pour le monde</p>'+monde.map(pcard).join('');
   } else if(t==='com'){
     var sc=PR.scope, com=L.filter(function(x){return x.type==='communaute'&&(x.statut==='publie'||(USER&&x.user_id===USER.id))&&(sc==='monde'||x.pays===pays);});
     h+='<button class="confide" type="button" id="pnew"><span class="pplus">+</span><span><b>Confier un sujet de prière</b><small>La communauté Zoé priera avec toi</small></span></button>';
-    h+='<div class="segrow"><button class="mbtn" type="button" data-pscope="pays" aria-pressed="'+(sc==='pays')+'">'+' Mon pays</button><button class="mbtn" type="button" data-pscope="monde" aria-pressed="'+(sc==='monde')+'">Tout le monde</button></div>';
+    h+='<div class="segrow"><button class="mbtn" type="button" data-pscope="pays" aria-pressed="'+(sc==='pays')+'">'+flag(pays)+' Mon pays</button><button class="mbtn" type="button" data-pscope="monde" aria-pressed="'+(sc==='monde')+'">'+globe()+' Tout le monde</button></div>';
     h+=com.length?com.map(pcard).join(''):'<div class="card"><p class="muted">Personne n’a encore confié de sujet '+(sc==='pays'?'dans ton pays':'')+'. Sois le premier : ta demande peut encourager quelqu’un d’autre à prier.</p></div>';
   } else if(t==='mod'){
     var q=L.filter(function(x){return x.statut!=='publie';});
@@ -1355,7 +1364,7 @@ function openConfide(){
   var m=modal('<div class="shead"><b>Confier un sujet</b><button class="xbtn" type="button" data-close aria-label="Fermer">×</button></div>'+
     '<input id="ctitre" maxlength="90" placeholder="En quelques mots (ex. Guérison de ma mère)" style="height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;padding:0 12px">'+
     '<textarea id="ctexte" maxlength="700" placeholder="Partage ce que tu veux que l’on porte avec toi. Évite les noms complets et les détails trop personnels."></textarea>'+
-    '<div class="segrow"><button class="mbtn" type="button" data-cs="pays" aria-pressed="true">'+' Mon pays</button><button class="mbtn" type="button" data-cs="monde" aria-pressed="false">Tout le monde</button></div>'+
+    '<div class="segrow"><button class="mbtn" type="button" data-cs="pays" aria-pressed="true">'+flag(pays)+' Mon pays</button><button class="mbtn" type="button" data-cs="monde" aria-pressed="false">'+globe()+' Tout le monde</button></div>'+
     '<label class="gi" style="padding:6px 0;border:0;min-height:0"><span class="lab"><b>Rester anonyme</b><small>Ton prénom ne sera pas affiché</small></span><input type="checkbox" id="canon" style="width:22px;height:22px;accent-color:var(--oasis)"></label>'+
     '<button class="sbtn" type="button" id="csend">Confier à la communauté</button><p class="note" id="cmsg">'+(USER?'Ton sujet sera visible tout de suite par la communauté.':'Sans compte, ton sujet est relu par l’équipe Zoé avant d’être publié.')+'</p>');
   var scope='pays';
