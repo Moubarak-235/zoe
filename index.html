@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Zoé, mon carnet spirituel : une lettre, la Parole, la Bible en un an et la prière, chaque jour de l'année.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zoé">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Zoé</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1E5C55">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : Aujourd'hui = parcours plein écran étape par étape sur photo ; autres onglets = colonne de lecture 620px ; barre de 5 onglets en bas */
+:root{
+  --paper:#FCFBF8; --sheet:#FFFFFF; --ink:#1B1F1E; --ink-2:#4F5856; --rule:#DCE2DF;
+  --oasis:#1E5C55; --oasis-soft:#EEF3F1; --oasis-ink:#FFFFFF; --sand:#B4874E;
+  --night:#0E1A18; --on-photo:#FFFFFF; --on-photo-2:rgba(255,255,255,.78); --glass:rgba(14,26,24,.46);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111615; --sheet:#171E1C; --ink:#E7ECEA; --ink-2:#9DAAA6; --rule:#2A3532;
+  --oasis:#6FB8AC; --oasis-soft:#1C2B28; --oasis-ink:#0E1413; --sand:#D2A86F; --glass:rgba(8,14,13,.58); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111615; --sheet:#171E1C; --ink:#E7ECEA; --ink-2:#9DAAA6; --rule:#2A3532;
+  --oasis:#6FB8AC; --oasis-soft:#1C2B28; --oasis-ink:#0E1413; --sand:#D2A86F; --glass:rgba(8,14,13,.58); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oasis);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+p{margin:0}
+
+.page{max-width:640px;margin:0 auto;padding-block:20px calc(96px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.32em;color:var(--oasis)}
+.tome{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--ink-2);text-transform:uppercase}
+.label{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oasis)}
+.muted{color:var(--ink-2)}
+.h1{font-family:var(--serif);font-size:34px;line-height:1.1}
+
+/* ---------- parcours plein écran ---------- */
+.journey{position:fixed;inset:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));overflow:hidden;background:var(--night)}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,15,.55) 0%,rgba(8,16,15,.25) 35%,rgba(8,16,15,.78) 100%)}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px));color:var(--on-photo)}
+.jtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jbrand{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.32em}
+.jtools{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:var(--on-photo);cursor:pointer;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.pill[aria-pressed="true"]{background:var(--on-photo);color:#12302C;border-color:var(--on-photo)}
+.jhead{display:flex;flex-direction:column;gap:2px;min-width:0}
+.jday{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1}
+.jtome{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-photo-2);font-weight:700}
+.sound{width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);display:grid;place-items:center;cursor:pointer;flex:none;backdrop-filter:blur(6px)}
+.sound[aria-pressed="true"]{background:var(--on-photo)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.eq i{width:3px;height:7px;border-radius:2px;background:var(--on-photo)}.eq i:nth-child(2){height:13px}.eq i:nth-child(3){height:9px}
+.sound[aria-pressed="true"] .eq i{background:#12302C}
+.prog{margin-top:14px;height:2px;border-radius:1px;background:rgba(255,255,255,.22);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--on-photo);transition:width .5s ease}
+.jstep{margin-top:8px;display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-photo-2);font-weight:700}
+.todaylink{background:none;border:0;color:var(--on-photo);font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding-block:18px;min-height:0}
+.panel{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.jlabel{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-photo-2)}
+.jtitle{font-family:var(--serif);font-size:clamp(30px,8vw,44px);line-height:1.06}
+.jverse{font-family:var(--serif);font-style:italic;font-size:clamp(23px,6vw,30px);line-height:1.3}
+.jref{font-size:13px;font-weight:600;color:var(--on-photo-2)}
+.jtext{font-size:17px;line-height:1.7}
+.letter{background:rgba(252,251,248,.95);color:#1B1F1E;border-radius:6px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;transform:rotate(-.6deg)}
+.letter .to{font-family:var(--serif);font-size:30px;font-weight:600;color:#1E5C55}
+.letter p{font-family:var(--serif);font-size:21px;line-height:1.45}
+.letter .sign{font-family:var(--serif);font-style:italic;font-size:24px;text-align:right;color:#1E5C55}
+.letter .src{font-size:11px;letter-spacing:.06em;color:#4F5856;font-family:var(--sans)}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
+.jfield{display:flex;flex-direction:column;gap:6px}
+.jfield label{font-weight:700;font-size:15px}
+.jfield textarea,.free{width:100%;min-height:110px;resize:vertical;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.94);color:#1B1F1E;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px}
+.free{min-height:220px}
+.jchecks{display:flex;flex-wrap:wrap;gap:8px}
+.jchip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border-radius:21px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:var(--on-photo);cursor:pointer;font-weight:700;font-size:14px}
+.jchip .box{width:16px;height:16px;border-radius:4px;border:1.5px solid currentColor;display:grid;place-items:center;flex:none}
+.jchip[aria-pressed="true"]{background:var(--on-photo);color:#12302C;border-color:var(--on-photo)}
+.jchip[aria-pressed="true"] .box::after{content:"";width:8px;height:5px;border:2px solid #12302C;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.linkp{color:var(--on-photo);font-weight:700;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.song{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.94);color:#1B1F1E;text-decoration:none}
+.song .play{width:46px;height:46px;border-radius:23px;background:#C4302B;display:grid;place-items:center;flex:none}
+.song b{display:block;font-size:16px}
+.song span{font-size:13px;color:#4F5856}
+.jfoot{display:flex;gap:10px;align-items:center}
+.btn{height:50px;border-radius:25px;border:0;padding:0 22px;font-weight:700;font-size:16px;cursor:pointer}
+.btn.primary{flex:1;background:var(--on-photo);color:#12302C}
+.btn.ghost{background:rgba(255,255,255,.12);color:var(--on-photo);border:1px solid rgba(255,255,255,.35);width:50px;padding:0}
+.credit{font-size:10px;color:rgba(255,255,255,.55);text-align:center;margin-top:6px}
+.welcome input{width:100%;height:52px;border-radius:12px;border:0;padding:0 14px;font:inherit;font-size:18px;background:rgba(255,255,255,.95);color:#1B1F1E}
+
+/* ---------- composants des autres onglets ---------- */
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 13px;border-radius:19px;border:1.5px solid var(--rule);background:var(--sheet);cursor:pointer;font-size:13.5px;font-weight:600}
+.chip .box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ink-2);display:grid;place-items:center;flex:none}
+.chip[aria-pressed="true"]{border-color:var(--oasis);background:var(--oasis);color:var(--oasis-ink)}
+.chip[aria-pressed="true"] .box{border-color:var(--oasis-ink);background:var(--oasis-ink)}
+.chip[aria-pressed="true"] .box::after{content:"";width:8px;height:5px;border:2px solid var(--oasis);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.bar{height:10px;border-radius:5px;background:var(--oasis-soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--oasis);border-radius:5px}
+.big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--oasis);font-variant-numeric:tabular-nums}
+.months{display:flex;gap:6px;flex-wrap:wrap}
+.mbtn,.seg{padding:6px 12px;border-radius:16px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;font-size:13px;font-weight:600}
+.mbtn[aria-pressed="true"],.seg[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prow{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:start}
+.prow.today{background:linear-gradient(90deg,var(--oasis-soft),transparent);border-radius:8px}
+.pdate{font-size:12px;color:var(--ink-2);line-height:1.2;padding-top:4px;font-variant-numeric:tabular-nums}
+.pdate b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.linkbtn{background:none;border:0;padding:0;color:var(--oasis);font-weight:700;cursor:pointer;text-align:left}
+.verse{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35}
+.care{border-left:3px solid var(--sand);padding:8px 12px;font-size:14px}
+.feelgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.feel{padding:14px 12px;border-radius:12px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;text-align:left;font-weight:600}
+.feel[aria-pressed="true"]{border-color:var(--oasis);background:var(--oasis-soft)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.stat .n{font-family:var(--serif);font-size:38px;line-height:1;color:var(--oasis);font-variant-numeric:tabular-nums}
+.books{display:flex;flex-wrap:wrap;gap:6px}
+.book{font-size:12px;padding:4px 10px;border-radius:12px;background:var(--oasis-soft)}
+.book.done{background:var(--oasis);color:var(--oasis-ink);font-weight:700}
+.heat{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:2px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--oasis-soft)}
+.heat i.l1{background:color-mix(in srgb,var(--oasis) 45%,var(--oasis-soft))}
+.heat i.l2{background:var(--oasis)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{height:46px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;padding:0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbtn{height:44px;border-radius:22px;border:0;padding:0 18px;background:var(--oasis);color:var(--oasis-ink);font-weight:700;cursor:pointer}
+.sbtn.alt{background:var(--oasis-soft);color:var(--ink)}
+.note{font-size:13px;color:var(--ink-2)}
+
+/* Bible */
+.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.bk{padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;text-align:left;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.bk small{color:var(--ink-2);font-weight:500;font-variant-numeric:tabular-nums}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.ch{height:46px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums;position:relative}
+.ch.read{background:var(--oasis);color:var(--oasis-ink);border-color:var(--oasis)}
+.ch sup{position:absolute;top:3px;right:5px;font-size:10px;font-weight:600}
+.reader{font-family:var(--serif);font-size:21px;line-height:1.6;max-width:64ch}
+.reader .v{display:inline}
+.reader sup{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--oasis);margin:0 3px 0 6px;vertical-align:super}
+.reader .v.hit{background:color-mix(in srgb,var(--sand) 30%,transparent)}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* barre d'onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--sheet);border-top:1px solid var(--rule);height:calc(64px + env(safe-area-inset-bottom,0px));
+  padding:4px max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink-2);text-decoration:none;font-size:10.5px;font-weight:600;text-align:center;line-height:1.1}
+.tabs a[aria-current="page"]{color:var(--oasis)}
+.tabs svg{width:22px;height:22px}
+@media (prefers-reduced-motion:no-preference){
+  .bg{animation:drift 38s ease-in-out infinite alternate}
+  .panel.in-next{animation:inNext .5s cubic-bezier(.2,.7,.2,1) both}
+  .panel.in-prev{animation:inPrev .5s cubic-bezier(.2,.7,.2,1) both}
+  .panel.in-fade{animation:inFade .7s ease both}
+  .letter .w{opacity:0;animation:wordIn .55s ease forwards;animation-delay:calc(var(--i)*55ms + .2s)}
+  .letter .sign{opacity:0;animation:wordIn .8s ease forwards;animation-delay:var(--sd)}
+  .sound[aria-pressed="true"] .eq i{animation:eq 1.1s ease-in-out infinite}
+  .sound[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.25s}
+  .sound[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.5s}
+  .btn.primary{transition:transform .15s ease}.btn.primary:active{transform:scale(.97)}
+}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+@keyframes inNext{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes inFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wordIn{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@keyframes eq{0%,100%{height:5px}50%{height:16px}}
+</style>
+
+<div id="app"><div class="page"><div class="top"><span class="brand">ZOÉ</span></div><p class="muted">Ouverture du carnet…</p></div></div>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#today" data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Aujourd'hui</a>
+  <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14l2 2 4-4"/></svg>Bible en un an</a>
+  <a href="#bible" data-view="bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M12 6v6M9.5 8.5h5"/></svg>Bible</a>
+  <a href="#feel" data-view="feel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Je me sens</a>
+  <a href="#progress" data-view="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Parcours</a>
+</nav>
+
+<script>
+(function(){
+'use strict';
+var KEY='zoe.v2', NOW=new Date(), MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var JOURS=null, TOMES=[], PLAN=[], BIBLE=null, view='today', cur=1, step=0, planMonth=0, feelSel=null;
+var bibleNav={book:null,ch:null,query:''}, bookCache={};
+
+// ---------- contextes : image réelle, dégradé de secours, louange ----------
+var IMG='https://img.magnific.com/free-photo/';
+var CTX=[
+ {r:[1,3],  img:'road-going-through-desert-captured-kenya_181624-8844.jpg', g:'#3B2A1A,#B4874E', song:['Way Maker','Sinach']},
+ {r:[4,10], img:'natural-landscape-with-sunrise-trees_23-2149134286.jpg', g:'#1E3B3A,#C98B4E', song:['Oceans (Where Feet May Fail)','Hillsong United']},
+ {r:[11,17],img:'medium-shot-young-man-praying-outdoors_23-2150870097.jpg', g:'#1C2D3A,#6FB8AC', song:['I Know Who I Am','Sinach']},
+ {r:[18,24],img:'drought-land_658691-86.jpg', g:'#2E2418,#8C6B45', song:['Graves into Gardens','Elevation Worship']},
+ {r:[25,31],img:'vertical-shot-road-surrounded-by-green-trees-beautiful-blue-sky_181624-15467.jpg', g:'#123B2E,#5FA37E', song:['Goodness of God','Bethel Music']},
+ {r:[32,38],img:'african-senior-woman-portrait_23-2148833051.jpg', g:'#3A1E24,#C97B6B', song:['Reckless Love','Cory Asbury']},
+ {r:[39,45],img:'medium-shot-young-woman-praying_23-2150755529.jpg', g:'#2A1E3A,#B48AC9', song:['What a Beautiful Name','Hillsong Worship']},
+ {r:[46,52],img:'diversity-concept-with-hands_23-2149176203.jpg', g:'#1E2F3A,#7AA6C9', song:['Build My Life','Housefires']},
+ {r:[53,59],img:'vertical-shot-pathway-grassy-field-with-breathtaking-view-sunset_181624-10295.jpg', g:'#2D2A1A,#D2A86F', song:['Lord I Need You','Matt Maher']},
+ {r:[60,66],img:'vertical-shot-road-middle-desert-mountains-captured-morocco_181624-7214.jpg', g:'#3A2A1A,#C9A15F', song:['Here I Am to Worship','Tim Hughes']},
+ {r:[67,73],img:'hands-holy-bible-prayer-open-bible-closeup-religion-concept_169016-66803.jpg', g:'#2B2216,#A8875A', song:['Raise a Hallelujah','Bethel Music']},
+ {r:[74,80],img:'beautiful-scenery-countryside-nature-with-hills-trees-cloudy-blue-sky_181624-3792.jpg', g:'#14303A,#6FA9C9', song:['Shine, Jesus, Shine','Graham Kendrick']},
+ {r:[81,86],img:'vertical-shot-sandy-hills-desert-with-breathtaking-sunset_181624-7379.jpg', g:'#2A1414,#9E4F3A', song:['At the Cross (Love Ran Red)','Chris Tomlin']},
+ {r:[87,90],img:'early-morning-sunrise-dunes-maspalomas_181624-13774.jpg', g:'#3A2A12,#F2C46B', song:['À toi la gloire, ô Ressuscité','Hymne de Pâques']}
+];
+var MCTX={
+ 3:{img:'vertical-shot-road-surrounded-by-green-trees-beautiful-blue-sky_181624-15467.jpg',g:'#16352B,#7FB98A',songs:[['Living Hope','Phil Wickham'],['Christ Is Risen','Matt Maher']]},
+ 4:{img:'medium-shot-young-man-praying-outdoors_23-2150870097.jpg',g:'#1B2B45,#E0A458',songs:[['Holy Spirit','Francesca Battistelli'],['Spirit Break Out','Kim Walker-Smith']]},
+ 5:{img:'beautiful-scenery-countryside-nature-with-hills-trees-cloudy-blue-sky_181624-3792.jpg',g:'#1E3B24,#9CC36B',songs:[['Trust In God','Elevation Worship'],['Goodness of God','Bethel Music']]},
+ 6:{img:'road-going-through-desert-captured-kenya_181624-8844.jpg',g:'#3B2A1A,#C9A15F',songs:[['Waiting Here for You','Passion'],['Do It Again','Elevation Worship']]},
+ 7:{img:'drought-land_658691-86.jpg',g:'#2B1E18,#A8664A',songs:[['It Is Well with My Soul','Hymne'],['Blessed Be Your Name','Matt Redman']]},
+ 8:{img:'vertical-shot-pathway-grassy-field-with-breathtaking-view-sunset_181624-10295.jpg',g:'#1A3330,#6FB8AC',songs:[['Promises','Maverick City Music'],['Faithful Now','Vertical Worship']]},
+ 9:{img:'hands-holy-bible-prayer-open-bible-closeup-religion-concept_169016-66803.jpg',g:'#3A2C12,#D9A441',songs:[['10,000 Reasons (Bless the Lord)','Matt Redman'],['Way Maker','Sinach']]},
+ 10:{img:'african-senior-woman-portrait_23-2148833051.jpg',g:'#3A1E14,#D98A4E',songs:[['Give Thanks','Don Moen'],['Goodness of God','Bethel Music']]},
+ 11:{img:'early-morning-sunrise-dunes-maspalomas_181624-13774.jpg',g:'#1A1A3A,#E8C26B',songs:[['O Holy Night','Cantique de Noël'],['Il est né le divin enfant','Chant de Noël']]}
+};
+function ctxOf(n){if(n<=90){for(var i=0;i<CTX.length;i++)if(n>=CTX[i].r[0]&&n<=CTX[i].r[1])return CTX[i];return CTX[0];}
+  var d=JOURS[n-1],m=new Date(d.date+'T12:00:00').getMonth(),c=MCTX[m]||MCTX[3],wk=Math.floor((n-1)/7);return {img:c.img,g:c.g,song:c.songs[wk%2]};}
+
+// ---------- stockage local ----------
+var S={name:'',days:{},plan:{},ch:{},remind:'06:30',sound:true};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
+function dayState(n){return S.days[n]||(S.days[n]={});}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function frDate(s){var d=new Date(s+'T12:00:00');return (d.getDate()===1?'1er':d.getDate())+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
+function firstName(){return (S.name||'').trim()||'Mon enfant';}
+function box(){return '<span class="box" aria-hidden="true"></span>';}
+function chip(id,label,on,cls){return '<button class="'+(cls||'chip')+'" type="button" data-toggle="'+esc(id)+'" aria-pressed="'+(on?'true':'false')+'">'+box()+esc(label)+'</button>';}
+
+// ---------- plan, chapitres, livres ----------
+var CHAPS=0, BOOKS={};
+function indexPlan(){PLAN.forEach(function(p){[p[2],p[3]].forEach(function(part){part.forEach(function(c){CHAPS++;(BOOKS[c[0]]=BOOKS[c[0]]||{total:0}).total++;});});});}
+function chRead(b,c){return (S.ch[b+'|'+c]||0)>0;}
+function partDone(n,k){var e=S.plan[n];if(e&&e[k])return true;var p=PLAN[n-1];if(!p)return false;var part=k==='a'?p[2]:p[3];return part.length>0&&part.every(function(c){return chRead(c[0],c[1]);});}
+function partOf(n,k){var p=PLAN[n-1];return k==='a'?p[2]:p[3];}
+function chaptersRead(){var c=0;for(var key in S.ch)if(S.ch[key]>0)c++;PLAN.forEach(function(p){['a','b'].forEach(function(k){if(S.plan[p[0]]&&S.plan[p[0]][k])partOf(p[0],k).forEach(function(x){if(!chRead(x[0],x[1]))c++;});});});return c;}
+function bookRead(name){var n=0,tot=BOOKS[name]?BOOKS[name].total:0;PLAN.forEach(function(p){['a','b'].forEach(function(k){partOf(p[0],k).forEach(function(x){if(x[0]===name&&(chRead(x[0],x[1])||(S.plan[p[0]]&&S.plan[p[0]][k])))n++;});});});return {read:n,total:tot};}
+function splitLib(lib){var x=lib.split(' · ');return [x[0],x[1]||''];}
+
+// ---------- jour courant ----------
+var WD=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function md(d){var m=d.getMonth()+1,j=d.getDate();if(m===2&&j===29)j=28;return String(m).padStart(2,'0')+'-'+String(j).padStart(2,'0');}
+function todayIndex(){var k=md(new Date());for(var i=0;i<JOURS.length;i++)if(JOURS[i].date.slice(5)===k)return JOURS[i].jour;return 1;}
+function todayLabel(){var d=new Date();var t=WD[d.getDay()]+' '+(d.getDate()===1?'1er':d.getDate())+' '+MONTHS[d.getMonth()];return t.charAt(0).toUpperCase()+t.slice(1);}
+var lastKey=md(new Date());
+setInterval(function(){var k=md(new Date());if(k!==lastKey&&JOURS){lastKey=k;cur=todayIndex();step=0;shellDay=null;if(view==='today')renderToday();}},60000);
+
+// ---------- lettre personnelle ----------
+var OPEN=['ce matin, avant même que tu ouvres ce carnet, je pensais à toi.','je connais ce que tu portes aujourd’hui. Pose-le un instant ici, avec moi.','tu n’arrives jamais trop tard chez moi. Je t’attendais.','je vois ce que les autres ne voient pas. Ta fatigue, tes efforts, ton cœur.','aujourd’hui encore, j’ai choisi de marcher à côté de toi.','écoute-moi bien, rien que pour toi :','tu n’as rien à prouver ce matin. Viens comme tu es.','j’ai mis quelque chose sur ton chemin aujourd’hui. Ouvre les yeux.','je ne suis pas loin. Je suis là, dans ce moment précis.','même tes silences, je les entends.','je me réjouis de toi. Oui, de toi.','avant les bruits de la journée, laisse-moi te dire ceci :'];
+var CLOSE=['Je marche avec toi aujourd’hui.','Tu n’es pas seul. Pas une seconde.','Viens, on avance ensemble.','Je ne lâche pas ta main.','Tu es précieux à mes yeux.','Je suis fier de toi quand tu reviens vers moi.','Ce que j’ai commencé en toi, je le terminerai.'];
+function letter(d){
+  var n=d.jour, body;
+  if(d.type==='bilan_dimanche') body=((n===todayIndex()&&new Date().getDay()!==0)?'prends un temps de pause avec moi aujourd’hui':'c’est dimanche')+'. Repose-toi en moi et regarde le chemin parcouru cette semaine. Je n’ai pas manqué un seul de tes pas.';
+  else body=OPEN[(n*7)%OPEN.length]+' '+d.a_retenir;
+  if(n===87) body='je suis vivant. Le tombeau est vide, et ma vie est en toi. Ce matin, rien n’est fini pour toi : tout recommence.';
+  if(n===136) body='aujourd’hui, mon Esprit souffle encore. Ouvre les fenêtres de ton cœur. Je veux te remplir, pas à moitié : jusqu’à déborder.';
+  if(n===359) body='aujourd’hui je suis né pour toi. Je suis venu dans une crèche pour être proche de toi, pas au-dessus de toi. Joyeux Noël.';
+  if(n===365) body='nous avons marché ensemble trois cent soixante-cinq matins. Je n’ai manqué aucun d’eux. L’année se termine, mon amour pour toi ne se termine pas.';
+  if(n===1) body='bienvenue dans cette année avec moi. Ton désert n’est pas une impasse, c’est un chantier. Je vais faire une chose nouvelle, et je veux la faire avec toi.';
+  return {to:firstName(),body:body,close:CLOSE[(n*5)%CLOSE.length]};
+}
+
+// ---------- instrumental gospel de prière : piano, nappe et basse, une pièce différente chaque jour ----------
+// Si un fichier audio/playlist.json existe (version GitHub), l'app joue de vraies pistes instrumentales libres de droits.
+var audio=null, PLAYLIST=null;
+fetch('audio/playlist.json').then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.length)PLAYLIST=j;}).catch(function(){});
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+// accords gospel : [basse, voix de main droite] en demi-tons depuis la tonique
+var CH={I:[0,[4,7,11,14]],Imaj:[0,[7,11,14,16]],I3:[4,[0,7,11,14]],ii9:[2,[5,9,12,16]],iii7:[4,[7,11,14,19]],IV:[5,[9,12,16,19]],IVV:[7,[9,12,17,21]],V7s:[7,[12,14,17,21]],V7:[7,[11,14,17,21]],vi9:[9,[12,16,19,23]],bVII:[10,[14,17,21,26]]};
+var PROGS=[['I','vi9','ii9','V7s'],['IV','iii7','vi9','ii9','IVV','I'],['I','I3','IV','IVV'],['vi9','IV','I','V7s'],['IV','I3','ii9','V7s','I','IVV'],['I','bVII','IV','I'],['ii9','V7s','I','vi9','IV','IVV']];
+var KEYS=[138.59,155.56,174.61,130.81,116.54,146.83]; // Ré bémol, Mi bémol, Fa, Do, Si bémol, Ré (octave grave)
+function startSound(n){
+  stopSound();
+  if(PLAYLIST){try{var a=new Audio(PLAYLIST[(n-1)%PLAYLIST.length]);a.loop=true;a.volume=0;a.play().catch(function(){});var v=0,f=setInterval(function(){v=Math.min(.55,v+.05);a.volume=v;if(v>=.55)clearInterval(f);},200);audio={el:a,day:n};return true;}catch(e){}}
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+    var ac=new AC(), r=rng(n*7919+13), key=KEYS[Math.floor(r()*KEYS.length)], prog=PROGS[Math.floor(r()*PROGS.length)];
+    var bpm=58+Math.floor(r()*12), beat=60/bpm, barsPer=2, pattern=Math.floor(r()*3);
+    var master=ac.createGain(); master.gain.value=0; master.gain.linearRampToValueAtTime(0.42,ac.currentTime+3);
+    var comp=ac.createDynamicsCompressor(); comp.threshold.value=-20; comp.ratio.value=3;
+    var verb=ac.createConvolver(), len=ac.sampleRate*3.2, ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(var c=0;c<2;c++){var ch=ir.getChannelData(c);for(var i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    verb.buffer=ir; var wet=ac.createGain(); wet.gain.value=0.45; var dry=ac.createGain(); dry.gain.value=0.75;
+    var bus=ac.createGain(); bus.connect(dry); bus.connect(verb); verb.connect(wet); dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(ac.destination);
+    function hz(semi){return key*Math.pow(2,semi/12);}
+    function piano(semi,t,vel){
+      var f=hz(semi), dur=Math.max(1.6,4.2-semi/14), g=ac.createGain(), lp=ac.createBiquadFilter();
+      lp.type='lowpass'; lp.frequency.value=Math.min(5200,f*7); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vel,t+0.006); g.gain.exponentialRampToValueAtTime(vel*0.35,t+0.35); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      [[1,1,'triangle'],[2,0.32,'sine'],[3,0.12,'sine'],[4.02,0.05,'sine']].forEach(function(h){var o=ac.createOscillator(),og=ac.createGain();o.type=h[2];o.frequency.value=f*h[0];o.detune.value=(r()-.5)*4;og.gain.value=h[1];o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+0.05);});
+      lp.connect(g); g.connect(bus);
+    }
+    function pad(notes,t,d){
+      var g=ac.createGain(), lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=650; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.022,t+d*0.4); g.gain.linearRampToValueAtTime(0,t+d*1.05);
+      notes.forEach(function(s){[-6,6].forEach(function(dt){var o=ac.createOscillator();o.type='sawtooth';o.frequency.value=hz(s+12);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d*1.1);});});
+      lp.connect(g); g.connect(bus);
+    }
+    function organBass(semi,t,d){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz(semi-12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.16,t+0.08);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+0.05);}
+    var ci=0, nextT=ac.currentTime+0.25;
+    function scheduleChord(t){
+      var c=CH[prog[ci%prog.length]], bass=c[0], v=c[1], span=beat*4*barsPer; ci++;
+      organBass(bass,t,span*0.9); piano(bass,t,0.09); pad(v,t,span);
+      v.forEach(function(s,i){piano(s+12,t+i*0.018,0.05);});
+      for(var b=0;b<4*barsPer;b++){
+        var bt=t+b*beat; if(b===0)continue;
+        if(pattern===0){ if(b%2===0)piano(v[(b/2)%v.length]+24,bt,0.045); else if(r()<0.5)piano(v[Math.floor(r()*v.length)]+12,bt+beat/2,0.03); }
+        else if(pattern===1){ var s=v[b%v.length]+(b%4<2?12:24); if(r()<0.25)piano(s-1,bt-0.06,0.02); piano(s,bt,0.04); }
+        else { if(b===4){v.forEach(function(s,i){piano(s+12,bt+i*0.02,0.035);});} else if(r()<0.6)piano(v[Math.floor(r()*v.length)]+24,bt+(r()<.5?0:beat/2),0.032); }
+      }
+      return span;
+    }
+    nextT+=scheduleChord(nextT);
+    var timer=setInterval(function(){if(ac.currentTime>nextT-1.5){nextT+=scheduleChord(nextT);}},250);
+    audio={ac:ac,master:master,timer:timer,day:n}; return true;
+  }catch(e){return false;}
+}
+function stopSound(){if(!audio)return;var a=audio;audio=null;
+  if(a.el){var v=a.el.volume,f=setInterval(function(){v=Math.max(0,v-.06);a.el.volume=v;if(v<=0){clearInterval(f);a.el.pause();}},120);return;}
+  clearInterval(a.timer);try{a.master.gain.cancelScheduledValues(a.ac.currentTime);a.master.gain.setValueAtTime(a.master.gain.value,a.ac.currentTime);a.master.gain.linearRampToValueAtTime(0,a.ac.currentTime+1.5);setTimeout(function(){a.ac.close();},1700);}catch(e){}}
+
+// ---------- étapes du parcours ----------
+function steps(d){
+  var s=[{k:'lettre',t:'Une lettre pour toi'},{k:'parole',t:'Recevoir'},{k:'medite',t:d.type==='bilan_dimanche'?'Relis ta semaine':'Médite'},{k:'lecture',t:'Lecture du jour'},
+         {k:'repondre',t:d.type==='bilan_dimanche'?'Ton bilan':'Répondre'},{k:'prie',t:'Prie'}];
+  if(d.type!=='bilan_dimanche') s.push({k:'pas',t:'Ton pas du jour'});
+  s.push({k:'louange',t:'Louange'},{k:'journal',t:'Mon journal du jour'},{k:'fin',t:'Amen'});
+  return s;
+}
+var app=document.getElementById('app');
+
+var shellDay=null;
+function renderToday(){
+  if(!S.name){shellDay=null;return renderWelcome();}
+  if(shellDay!==cur||!document.getElementById('journey')){
+    var d=JOURS[cur-1], c=ctxOf(cur), isToday=cur===todayIndex();
+    var h='<div class="journey" id="journey"><div class="bg" style="background-image:url(\''+IMG+c.img+'\'),linear-gradient(160deg,'+c.g+')"></div><div class="stage">';
+    h+='<div class="jtop"><div class="jhead"><span class="jday">'+(isToday?esc(todayLabel()):esc(d.jour_semaine.charAt(0).toUpperCase()+d.jour_semaine.slice(1))+' '+esc(frDate(d.date).replace(' 2027','')))+'</span><span class="jtome">Zoé · Tome '+d.tome+' · '+esc(d.tome_titre)+'</span></div>'+
+       '<button class="sound" id="snd" type="button" aria-label="Instrumental de prière" aria-pressed="'+(audio?'true':'false')+'"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></div>';
+    h+='<div class="prog"><i id="progbar" style="width:0"></i></div><div class="jstep"><span id="steplabel"></span>'+(isToday?'':'<button class="todaylink" id="backtoday" type="button">Revenir à aujourd’hui</button>')+'</div>';
+    h+='<div class="scroll" id="scroll"></div>';
+    h+='<div class="jfoot"><button class="btn ghost" id="back" type="button" aria-label="Étape précédente" hidden>‹</button><button class="btn primary" id="fwd" type="button">Continuer</button></div>';
+    h+='<div class="credit">Photo : Freepik</div></div></div>';
+    app.innerHTML=h; shellDay=cur; bindJourney(); renderStep('fade');
+  } else renderStep('fade');
+}
+function renderStep(dir){
+  var d=JOURS[cur-1], st=dayState(cur), ss=steps(d); step=Math.min(step,ss.length-1);
+  var sp=ss[step], c=ctxOf(cur), plan=PLAN[cur-1], lib=splitLib(plan[4]), h='', nextLabel='Continuer';
+  switch(sp.k){
+    case 'lettre': var L=letter(d), words=(L.body+' '+L.close+' Je t’aime.').split(' '), k=0;
+      var wrap=function(t){return t.split(' ').map(function(w){return '<span class="w" style="--i:'+(k++)+'">'+esc(w)+'</span>';}).join(' ');};
+      h='<div class="letter"><span class="to">'+esc(L.to)+',</span><p>'+wrap(L.body)+'</p><p>'+wrap(L.close)+'</p><p>'+wrap('Je t’aime.')+'</p><span class="sign" style="--sd:'+(k*55+500)+'ms">Jésus</span><span class="src">Lettre inspirée de '+esc(d.reference)+'</span></div>';
+      nextLabel='Recevoir sa Parole'; break;
+    case 'parole':
+      h='<span class="jlabel">'+esc(d.mois_theme)+' · '+esc(d.semaine)+'</span><h1 class="jtitle">'+(d.type==='bilan_dimanche'?'Bilan · ':'')+esc(d.titre)+'</h1>';
+      h+='<p class="jverse">« '+esc(d.verset)+' »</p><span class="jref">'+esc(d.reference)+' · '+esc(d.version||'Louis Segond')+'</span>';
+      nextLabel=d.type==='bilan_dimanche'?'Relire ma semaine':'Méditer'; break;
+    case 'medite':
+      (d.meditation||[d.introduction]).forEach(function(p){h+='<p class="jtext">'+esc(p)+'</p>';});
+      nextLabel='Lecture du jour'; break;
+    case 'lecture':
+      h='<h2 class="jtitle" style="font-size:30px">'+esc(lib[0])+'<br>'+esc(lib[1])+'</h2>';
+      h+='<p class="jtext">Environ quinze minutes avec la Parole. Ouvre chaque passage, lis-le jusqu’au bout, il se coche tout seul.</p>';
+      h+='<div class="jchecks">'+chip('plan:'+cur+':a',lib[0],partDone(cur,'a'),'jchip')+chip('plan:'+cur+':b',lib[1],partDone(cur,'b'),'jchip')+'</div>';
+      h+='<div class="glass"><button class="linkp" type="button" data-read="'+cur+':a">Lire '+esc(lib[0])+' dans la Bible ›</button><button class="linkp" type="button" data-read="'+cur+':b">Lire '+esc(lib[1])+' dans la Bible ›</button></div>';
+      nextLabel='Répondre'; break;
+    case 'repondre':
+      if(d.type==='bilan_dimanche'){[['q1','Où ai-je vu Dieu cette semaine ?'],['q2','Ce que je garde'],['q3','Ce que je lâche']].forEach(function(q){h+='<div class="jfield"><label for="'+q[0]+'">'+esc(q[1])+'</label><textarea id="'+q[0]+'" data-field="'+q[0]+'">'+esc(st[q[0]]||'')+'</textarea></div>';});}
+      else{h='<span class="jlabel">À retenir</span><p class="jtitle" style="font-size:30px">'+esc(d.a_retenir)+'</p>';
+        d.questions.forEach(function(q,i){var f='q'+(i+1);h+='<div class="jfield"><label for="'+f+'">'+esc(q)+'</label><textarea id="'+f+'" data-field="'+f+'">'+esc(st[f]||'')+'</textarea></div>';});}
+      nextLabel='Prier'; break;
+    case 'prie':
+      if(d.priere) h='<p class="jverse">'+esc(d.priere)+'</p>';
+      h+='<div class="jfield"><label for="q4">'+(d.priere?'Continue avec tes propres mots':'Ma prière pour la semaine qui vient')+'</label><textarea id="q4" data-field="q4">'+esc(st.q4||'')+'</textarea></div>';
+      h+='<div class="jchecks">'+chip('day:prie','Amen, j’ai prié',st.prie,'jchip')+'</div>';
+      nextLabel=d.type==='bilan_dimanche'?'Louer':'Mon pas du jour'; break;
+    case 'pas':
+      h='<p class="jtitle" style="font-size:30px">'+esc(d.pas_du_jour)+'</p><p class="jtext" style="color:var(--on-photo-2)">Moins de quinze minutes. Un petit pas réel vaut mieux qu’une grande résolution.</p>';
+      h+='<div class="jchecks">'+chip('day:pas','Je le fais aujourd’hui',st.pas,'jchip')+'</div>'; nextLabel='Louer'; break;
+    case 'louange':
+      h='<h2 class="jtitle" style="font-size:30px">Prends un moment pour l’adorer.</h2>';
+      h+='<a class="song" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.song[0]+' '+c.song[1])+'" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width:0"><b>'+esc(c.song[0])+'</b><span>'+esc(c.song[1])+' · ouvrir sur YouTube</span></span></a>';
+      h+='<p class="jtext" style="color:var(--on-photo-2);font-size:15px">L’instrumental de prière se met en pause pendant que tu écoutes.</p>'; nextLabel='Mon journal'; break;
+    case 'journal':
+      h='<p class="jverse" style="font-size:22px">Ce que j’ai vécu, ressenti, entendu de Dieu. Cette page est à toi.</p>';
+      h+='<label for="journal" style="position:absolute;left:-9999px">Mon journal</label><textarea id="journal" class="free" data-field="journal">'+esc(st.journal||'')+'</textarea><span class="jref" id="savedmsg"></span>';
+      nextLabel='Terminer'; break;
+    case 'fin':
+      st.done=true; save();
+      h='<h1 class="jtitle">'+esc(firstName())+', merci d’être venu.</h1><p class="jtext">Garde cette phrase avec toi aujourd’hui :</p><p class="jverse">'+esc(d.a_retenir||d.verset)+'</p>';
+      if(cur<JOURS.length) h+='<p class="jtext" style="color:var(--on-photo-2)">Demain : « '+esc(JOURS[cur].titre)+' »</p>';
+      nextLabel='Revoir la lettre'; break;
+  }
+  var sc=document.getElementById('scroll');
+  sc.innerHTML='<div class="panel in-'+dir+'">'+h+'</div>'; sc.scrollTop=0;
+  document.getElementById('fwd').textContent=nextLabel;
+  document.getElementById('back').hidden=step===0;
+  document.getElementById('progbar').style.width=Math.round((step+1)/ss.length*100)+'%';
+  document.getElementById('steplabel').textContent=sp.t;
+  var song=sc.querySelector('.song'); if(song)song.addEventListener('click',function(){stopSound();syncSound();});
+}
+function syncSound(){var b=document.getElementById('snd');if(b)b.setAttribute('aria-pressed',audio?'true':'false');}
+function go(delta){var n=steps(JOURS[cur-1]).length;if(delta>0&&!audio&&S.sound&&step===0){startSound(cur);syncSound();}
+  if(delta>0){step=step>=n-1?0:step+1;}else{if(step===0)return;step--;}renderStep(delta>0?'next':'prev');}
+function bindJourney(){
+  document.getElementById('fwd').onclick=function(){go(1);};
+  document.getElementById('back').onclick=function(){go(-1);};
+  document.getElementById('snd').onclick=function(){if(audio){stopSound();S.sound=false;}else{S.sound=true;startSound(cur);}save();syncSound();};
+  var bt=document.getElementById('backtoday'); if(bt)bt.onclick=function(){cur=todayIndex();step=0;shellDay=null;renderToday();};
+  var j=document.getElementById('journey'), x0=null, y0=0;
+  j.addEventListener('touchstart',function(e){if(e.target.closest('textarea,input,a'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  j.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);},{passive:true});
+}
+document.addEventListener('keydown',function(e){if(view!=='today'||!document.getElementById('journey')||e.target.closest('textarea,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+
+function renderWelcome(){
+  var c=CTX[0];
+  app.innerHTML='<div class="journey"><div class="bg" style="background-image:url(\''+IMG+c.img+'\'),linear-gradient(160deg,'+c.g+')"></div><div class="stage"><div class="jtop"><span class="jbrand">ZOÉ</span></div>'+
+   '<div class="scroll"><form class="panel welcome" id="wf"><span class="jlabel">Bienvenue</span><h1 class="jtitle">Chaque matin, une lettre t’attend.</h1>'+
+   '<p class="jtext">Zoé veut dire « vie ». Pendant toute une année, Dieu te parle, tu lui réponds, et tu lis sa Parole jour après jour.</p>'+
+   '<label class="jlabel" for="nm">Comment t’appelles-tu ?</label><input id="nm" autocomplete="given-name" placeholder="Ton prénom" maxlength="40" required>'+
+   '<button class="btn primary" type="submit">Commencer</button><p class="jref">Ton prénom reste sur ce téléphone.</p></form></div></div></div>';
+  document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(!v)return;S.name=v.charAt(0).toUpperCase()+v.slice(1);save();step=0;shellDay=null;renderToday();});
+}
+
+// ---------- Bible en un an ----------
+function renderPlan(){
+  var read=chaptersRead(), pct=Math.min(100,Math.round(read/CHAPS*1000)/10), t=iso(NOW);
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">2027</span></div><h1 class="h1">La Bible en un an</h1>';
+  h+='<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:baseline;gap:10px"><span class="big">'+read+'</span><span class="muted">chapitres lus sur '+CHAPS+' · '+String(pct).replace('.',',')+' %</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+  h+='<p class="note">Une lecture dans l’Ancien Testament, une dans le Nouveau Testament ou les Psaumes. Lis le passage dans l’onglet Bible, il se coche tout seul. Un retard se rattrape en un geste.</p></div>';
+  h+='<div class="months" role="group" aria-label="Mois">'+MONTHS.map(function(m,i){return '<button class="mbtn" type="button" data-month="'+i+'" aria-pressed="'+(i===planMonth?'true':'false')+'">'+(m.length>5?m.slice(0,4)+'.':m)+'</button>';}).join('')+'</div><div>';
+  PLAN.forEach(function(p){var d=new Date(p[1]+'T12:00:00');if(d.getMonth()!==planMonth)return;var lib=splitLib(p[4]);
+    h+='<div class="prow'+(p[1].slice(5)===md(new Date())?' today':'')+'"><div class="pdate"><b>'+d.getDate()+'</b>J'+p[0]+'</div><div class="checks">'+chip('plan:'+p[0]+':a',lib[0],partDone(p[0],'a'))+chip('plan:'+p[0]+':b',lib[1],partDone(p[0],'b'))+
+      '<button class="linkbtn" type="button" data-read="'+p[0]+':a" style="font-size:13px">Lire ›</button></div></div>';});
+  app.innerHTML=h+'</div></div>';
+}
+
+// ---------- Bible intégrée ----------
+function loadBook(i){if(bookCache[i])return Promise.resolve(bookCache[i]);return fetch('bible/'+String(i+1).padStart(2,'0')+'.json').then(function(r){return r.json();}).then(function(j){bookCache[i]=j;return j;});}
+function bookIndexByName(n){for(var i=0;i<BIBLE.length;i++)if(BIBLE[i][0]===n)return i;return -1;}
+function parseRef(q){var m=q.trim().match(/^(.+?)\s+(\d+)(?:[:.,](\d+))?$/);if(!m)return null;var name=m[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  for(var i=0;i<BIBLE.length;i++){var b=BIBLE[i][0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(b===name||b.indexOf(name)===0||(name==='psaumes'&&b==='psaume'))return {book:i,ch:+m[2],v:m[3]?+m[3]:null};}return null;}
+var readTimer=null, openedAt=0;
+function renderBible(){
+  clearTimeout(readTimer);
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Bible · Darby 1885</span></div>';
+  if(bibleNav.book===null){
+    h+='<h1 class="h1">La Bible</h1><form class="row" id="bsf"><input id="bq" class="field" style="flex:1;min-width:0;height:46px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;padding:0 12px" placeholder="Aller à… ex. Jean 3 ou Psaume 23" value="'+esc(bibleNav.query)+'"><button class="sbtn" type="submit">Ouvrir</button></form><p class="note" id="bmsg"></p>';
+    [['Ancien Testament',0,39],['Nouveau Testament',39,66]].forEach(function(g){
+      h+='<span class="label">'+g[0]+'</span><div class="bookgrid">';
+      for(var i=g[1];i<g[2];i++){var b=BIBLE[i],n=0;for(var c=1;c<=b[1];c++)if(chRead(b[0],c))n++;
+        h+='<button class="bk" type="button" data-book="'+i+'">'+esc(b[0]==='Psaume'?'Psaumes':b[0])+'<small>'+n+'/'+b[1]+'</small></button>';}
+      h+='</div>';});
+    app.innerHTML=h+'</div>';
+    document.getElementById('bsf').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('bq').value;bibleNav.query=q;var r=parseRef(q);
+      if(!r||r.ch<1||r.ch>BIBLE[r.book][1]){document.getElementById('bmsg').textContent='Je n’ai pas trouvé ce passage. Essaie « Jean 3 » ou « Psaume 23 ».';return;}
+      bibleNav.book=r.book;bibleNav.ch=r.ch;bibleNav.hit=r.v;renderBible();});
+    return;
+  }
+  var b=BIBLE[bibleNav.book];
+  if(bibleNav.ch===null){
+    h+='<button class="linkbtn" type="button" id="bback">‹ Tous les livres</button><h1 class="h1">'+esc(b[0]==='Psaume'?'Psaumes':b[0])+'</h1><div class="chgrid">';
+    for(var c=1;c<=b[1];c++){var k=S.ch[b[0]+'|'+c]||0;h+='<button class="ch'+(k?' read':'')+'" type="button" data-ch="'+c+'">'+c+(k>1?'<sup>×'+k+'</sup>':'')+'</button>';}
+    app.innerHTML=h+'</div><p class="note">Un chapitre foncé est lu. Le petit chiffre dit combien de fois.</p></div>';
+    document.getElementById('bback').onclick=function(){bibleNav.book=null;renderBible();};
+    return;
+  }
+  var ch=bibleNav.ch, key=b[0]+'|'+ch, count=S.ch[key]||0;
+  h+='<div class="rbar"><button class="linkbtn" type="button" id="bback">‹ '+esc(b[0]==='Psaume'?'Psaumes':b[0])+'</button><span class="note">Lu '+count+' fois</span></div>';
+  h+='<h1 class="h1">'+esc(b[0])+' '+ch+'</h1><div class="reader" id="reader"><p class="muted">Chargement…</p></div>';
+  h+='<div class="rbar"><button class="sbtn alt" type="button" id="cprev"'+(ch<=1?' disabled':'')+'>‹ Chapitre '+(ch-1)+'</button><button class="sbtn" type="button" id="markread">'+(count?'Relu, je l’ajoute':'Marquer comme lu')+'</button><button class="sbtn alt" type="button" id="cnext"'+(ch>=b[1]?' disabled':'')+'>Chapitre '+(ch+1)+' ›</button></div>';
+  h+='<p class="note">Bible J. N. Darby, traduction française de 1885, domaine public. Le chapitre se valide tout seul quand tu le lis jusqu’au bout.</p></div>';
+  app.innerHTML=h;
+  document.getElementById('bback').onclick=function(){bibleNav.ch=null;renderBible();};
+  document.getElementById('cprev').onclick=function(){bibleNav.ch--;bibleNav.hit=null;renderBible();window.scrollTo(0,0);};
+  document.getElementById('cnext').onclick=function(){bibleNav.ch++;bibleNav.hit=null;renderBible();window.scrollTo(0,0);};
+  document.getElementById('markread').onclick=function(){markChapter(b[0],ch,true);};
+  loadBook(bibleNav.book).then(function(bk){
+    var vs=bk[ch-1]||[];var el=document.getElementById('reader');if(!el)return;
+    el.innerHTML=vs.map(function(t,i){return '<span class="v'+(bibleNav.hit===i+1?' hit':'')+'" id="v'+(i+1)+'"><sup>'+(i+1)+'</sup>'+esc(t)+' </span>';}).join('');
+    if(bibleNav.hit){var hv=document.getElementById('v'+bibleNav.hit);if(hv)hv.scrollIntoView({block:'center'});}
+    openedAt=Date.now(); var need=Math.min(180000,vs.length*4000);
+    function check(){var r=el.getBoundingClientRect();if(r.bottom<=window.innerHeight+40&&Date.now()-openedAt>=need&&!(S.ch[key]>count)){markChapter(b[0],ch,false);}}
+    window.onscroll=check; readTimer=setTimeout(check,need+200);
+  }).catch(function(){var el=document.getElementById('reader');if(el)el.innerHTML='<p class="muted">Ce livre n’a pas pu se charger. Vérifie ta connexion.</p>';});
+}
+function markChapter(name,ch,manual){var key=name+'|'+ch;S.ch[key]=(S.ch[key]||0)+1;save();if(view==='bible')renderBible();}
+
+// ---------- Je me sens ----------
+var FEELS=[['Anxieux',[42,26]],['Seul',[36,6],1],['Découragé',[22,30],1],['Coupable',[15,56]],['Fatigué',[28,23]],['En colère',[54,50]],
+ ['Reconnaissant',[37,3]],['Perdu',[26,65]],['Rejeté',[12,35],1],['Inquiet pour demain',[1,16]],['Pas à la hauteur',[63,11]],['Dans l’attente',[86,23]]];
+function renderFeel(){
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span></div><h1 class="h1">'+esc(firstName())+', comment est ton cœur ?</h1><p class="muted">Choisis ce qui te ressemble maintenant. Zoé t’ouvre la Parole pour ce moment.</p><div class="feelgrid">';
+  FEELS.forEach(function(f,i){h+='<button class="feel" type="button" data-feel="'+i+'" aria-pressed="'+(feelSel===i?'true':'false')+'">'+esc(f[0])+'</button>';});
+  h+='</div>';
+  if(feelSel!=null){var f=FEELS[feelSel];
+    if(f[2])h+='<p class="care">Ce que tu vis compte. Parle aussi à une personne de confiance : un ami, un responsable de ton église, quelqu’un de ta famille. Tu n’as pas à porter ça seul.</p>';
+    f[1].forEach(function(n){var d=JOURS[n-1];h+='<div class="card"><span class="label">'+esc(d.reference)+'</span><p class="verse">« '+esc(d.verset)+' »</p>'+(d.a_retenir?'<p style="font-weight:700">'+esc(d.a_retenir)+'</p>':'')+'<button class="linkbtn" type="button" data-open="'+n+'">Vivre la journée « '+esc(d.titre)+' » ›</button></div>';});}
+  app.innerHTML=h+'</div>';
+}
+
+// ---------- Parcours et réglages ----------
+function renderProgress(){
+  var n=JOURS.length, lived=0, prie=0, cells='';
+  for(var i=1;i<=n;i++){var s=S.days[i]||{};if(s.prie)prie++;var sc=(s.done?2:0)+(s.prie?1:0)+(partDone(i,'a')?1:0)+(partDone(i,'b')?1:0);if(s.done)lived++;cells+='<i class="'+(sc>=3?'l2':sc>0?'l1':'')+'" title="Jour '+i+'"></i>';}
+  var started=Object.keys(BOOKS).map(function(b){var x=bookRead(b);x.name=b==='Psaume'?'Psaumes':b;return x;}).filter(function(x){return x.read>0;});
+  var done=started.filter(function(x){return x.read>=x.total;}).length;
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">'+esc(firstName())+'</span></div><h1 class="h1">Mon parcours</h1>';
+  h+='<div class="stats"><div class="stat"><span class="n">'+lived+'</span><span class="muted">journées vécues jusqu’au bout</span></div><div class="stat"><span class="n">'+chaptersRead()+'</span><span class="muted">chapitres de la Bible lus</span></div>'+
+     '<div class="stat"><span class="n">'+prie+'</span><span class="muted">jours de prière</span></div><div class="stat"><span class="n">'+done+'</span><span class="muted">livres terminés</span></div></div>';
+  h+='<section class="card"><span class="label">L’année jour par jour</span><div class="heat">'+cells+'</div><p class="note">Chaque case est un jour de l’année. Plus elle est foncée, plus tu y as passé de temps.</p></section>';
+  h+='<section class="card"><span class="label">Livres ouverts</span>'+(started.length?'<div class="books">'+started.map(function(b){return '<span class="book'+(b.read>=b.total?' done':'')+'">'+esc(b.name)+' · '+b.read+'/'+b.total+'</span>';}).join('')+'</div>':'<p class="muted">Ta première lecture fera apparaître tes livres ici.</p>')+'</section>';
+  h+='<section class="card"><span class="label">Mon rendez-vous quotidien</span><div class="field"><label for="rt" style="font-weight:700">À quelle heure veux-tu retrouver Dieu ?</label><input id="rt" type="time" value="'+esc(S.remind)+'"></div>'+
+     '<div class="row"><button class="sbtn" type="button" id="ics">Ajouter le rappel à mon agenda</button></div><p class="note" id="icsmsg">Le rappel s’ajoute à l’agenda de ton téléphone et sonne chaque jour à cette heure. Ce bouton fonctionne dans l’app installée ; l’aperçu ici bloque les téléchargements.</p></section>';
+  h+='<section class="card"><span class="label">Mon prénom</span><div class="row"><input id="pn" class="field" style="flex:1;min-width:0;height:46px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;padding:0 12px" value="'+esc(S.name)+'" maxlength="40"><button class="sbtn alt" type="button" id="pnsave">Enregistrer</button></div></section>';
+  h+='<section class="card"><p class="note">Tes réponses, ton journal et tes lectures restent sur ce téléphone. Photos : Freepik. Bible : Darby 1885, domaine public. Versets du carnet : Louis Segond 1910 (janvier à mars), Darby (avril à décembre).</p><button class="linkbtn" type="button" id="resetAsk">Effacer mes données…</button>'+
+     '<div id="resetBox" hidden><p>Tout effacer ? Tes réponses, ton journal et tes lectures seront supprimés de ce téléphone.</p><div class="checks" style="margin-top:8px"><button class="chip" type="button" id="resetYes">Oui, tout effacer</button><button class="chip" type="button" id="resetNo">Annuler</button></div></div></section></div>';
+  app.innerHTML=h;
+  document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
+  document.getElementById('ics').onclick=downloadIcs;
+  document.getElementById('pnsave').onclick=function(){var v=document.getElementById('pn').value.trim();if(v){S.name=v;save();renderProgress();}};
+  document.getElementById('resetAsk').onclick=function(){document.getElementById('resetBox').hidden=false;};
+  document.getElementById('resetNo').onclick=function(){document.getElementById('resetBox').hidden=true;};
+  document.getElementById('resetYes').onclick=function(){S={name:'',days:{},plan:{},ch:{},remind:'06:30',sound:true};save();location.hash='today';};
+}
+function downloadIcs(){
+  var t=(S.remind||'06:30').split(':'), d=new Date(); d.setDate(d.getDate()+1);
+  var ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'), stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SEMEA Editions//Zoe//FR','BEGIN:VEVENT','UID:zoe-rappel-quotidien@semea','DTSTAMP:'+stamp,'DTSTART:'+ds+'T'+t[0]+t[1]+'00','DURATION:PT20M','RRULE:FREQ=DAILY',
+    'SUMMARY:Zoé · Ton rendez-vous avec Dieu','DESCRIPTION:'+firstName()+'\\, une lettre t’attend dans Zoé.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Zoé t’attend','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='zoe-rappel.ics';document.body.appendChild(a);a.click();a.remove();
+    document.getElementById('icsmsg').textContent='Ouvre le fichier zoe-rappel.ics puis accepte l’ajout à ton agenda. Si rien ne se passe, tu es dans l’aperçu : le bouton fonctionnera dans l’app installée.';}catch(e){}
+}
+
+// ---------- interactions ----------
+app.addEventListener('click',function(e){
+  var t=e.target.closest('[data-toggle]');
+  if(t){var k=t.getAttribute('data-toggle').split(':');
+    if(k[0]==='plan'){var e2=S.plan[k[1]]||(S.plan[k[1]]={});var was=partDone(+k[1],k[2]);e2[k[2]]=!was;if(was)partOf(+k[1],k[2]).forEach(function(c){delete S.ch[c[0]+'|'+c[1]];});}
+    else{var s=dayState(cur);s[k[1]]=!s[k[1]];}
+    save();t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');
+    if(view==='plan'){var y=window.scrollY;renderPlan();window.scrollTo(0,y);}return;}
+  var rd=e.target.closest('[data-read]');if(rd){var q=rd.getAttribute('data-read').split(':'),c=partOf(+q[0],q[1])[0];if(c){bibleNav.book=bookIndexByName(c[0]);bibleNav.ch=c[1];bibleNav.hit=null;location.hash='bible';}return;}
+  var m=e.target.closest('[data-month]');if(m){planMonth=+m.getAttribute('data-month');renderPlan();return;}
+  var f=e.target.closest('[data-feel]');if(f){feelSel=+f.getAttribute('data-feel');renderFeel();return;}
+  var o=e.target.closest('[data-open]');if(o){cur=+o.getAttribute('data-open');step=0;shellDay=null;location.hash='today';return;}
+  var bk=e.target.closest('[data-book]');if(bk){bibleNav.book=+bk.getAttribute('data-book');bibleNav.ch=null;renderBible();window.scrollTo(0,0);return;}
+  var ch=e.target.closest('[data-ch]');if(ch){bibleNav.ch=+ch.getAttribute('data-ch');bibleNav.hit=null;renderBible();window.scrollTo(0,0);return;}
+});
+var timer;
+app.addEventListener('input',function(e){var f=e.target.getAttribute('data-field');if(!f)return;var s=dayState(cur);s[f]=e.target.value;if(f==='journal'||f.charAt(0)==='q')s.ecrit=true;
+  clearTimeout(timer);timer=setTimeout(function(){var ok=save();var m=document.getElementById('savedmsg');if(m)m.textContent=ok?'Enregistré sur ce téléphone':'Ton navigateur bloque l’enregistrement ici';},400);});
+
+function route(){
+  var h=(location.hash||'#today').slice(1);if(['today','plan','bible','feel','progress'].indexOf(h)<0)h='today';
+  if(h!=='bible'){window.onscroll=null;clearTimeout(readTimer);}
+  view=h;document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('data-view')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(!JOURS)return;({today:renderToday,plan:renderPlan,bible:renderBible,feel:renderFeel,progress:renderProgress})[h]();if(h!=='today')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+// prénom demandé une seule fois : repris du profil quand il est disponible, sinon saisi au premier lancement puis gardé
+try{if(window.claude&&window.claude.use){window.claude.use('user').then(function(u){return u?u.me():null;}).then(function(me){
+  if(me&&me.name&&!S.name){S.name=me.name.trim().split(/\s+/)[0];save();shellDay=null;if(view==='today'&&JOURS)renderToday();}}).catch(function(){});}}catch(e){}
+Promise.all(['tome1.json','tome2.json','tome3.json','tome4.json','plan.json','bible/index.json'].map(function(u){return fetch(u).then(function(r){return r.json();});})).then(function(r){
+  TOMES=r.slice(0,4);JOURS=[];TOMES.forEach(function(t){t.jours.forEach(function(d){d.tome=t.tome;d.tome_titre=t.titre;JOURS.push(d);});});PLAN=r[4];BIBLE=r[5];indexPlan();cur=todayIndex();
+  var pm=PLAN.findIndex(function(p){return p[1].slice(5)===md(new Date());});planMonth=pm>=0?new Date(PLAN[pm][1]+'T12:00:00').getMonth():0;route();
+}).catch(function(){app.innerHTML='<div class="page"><p class="muted">Le carnet n’a pas pu se charger. Vérifie ta connexion puis rouvre la page.</p></div>';});
+route();
+})();
+</script>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
