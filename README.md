@@ -32,4 +32,8 @@ Remplace les fichiers modifiés dans le dépôt (même méthode qu'à l'étape 3
 | `bible/` | Bible J. N. Darby, traduction française de 1885, domaine public |
 | `audio/` | Facultatif : instrumentaux gospel libres de droits (voir `audio/LISEZ-MOI.md`) |
 
-Photos de fond : Freepik. Les données personnelles (prénom, réponses, journal, lectures) restent sur le téléphone de chaque utilisateur.
+Photos de fond : Freepik.
+
+## Comptes Zoé
+
+Le compte est facultatif. Sans compte, tout reste sur le téléphone. Avec un compte (Google, Facebook ou lien magique par email), le carnet entier, journal compris, est sauvegardé dans Supabase (projet `zoe`, Paris) et protégé par RLS : chacun ne lit que son propre carnet. Réglages à faire une fois : voir `GUIDE-COMPTES.md`. Politique : `confidentialite.html`.

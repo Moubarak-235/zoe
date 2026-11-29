@@ -107,6 +107,21 @@ p{margin:0}
 .btn.primary{flex:1;background:var(--on-photo);color:#12302C}
 .btn.ghost{background:rgba(255,255,255,.12);color:var(--on-photo);border:1px solid rgba(255,255,255,.35);width:50px;padding:0}
 .credit{font-size:10px;color:rgba(255,255,255,.55);text-align:center;margin-top:6px}
+.auth{display:flex;flex-direction:column;gap:10px}
+.abtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:25px;border:0;font-weight:700;font-size:15.5px;cursor:pointer;background:#FFFFFF;color:#1B1F1E}
+.abtn.fb{background:#1877F2;color:#FFFFFF}
+.abtn.mail{background:rgba(255,255,255,.12);color:var(--on-photo);border:1px solid rgba(255,255,255,.4)}
+.abtn[disabled]{opacity:.5;cursor:default}
+.abtn svg{width:20px;height:20px;flex:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--on-photo-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
+.page .abtn{background:var(--sheet);border:1px solid var(--rule);color:var(--ink)}
+.page .abtn.fb{background:#1877F2;color:#FFFFFF;border-color:#1877F2}
+.page .abtn.mail{background:var(--oasis-soft);color:var(--ink);border-color:var(--oasis-soft)}
+.mailbox{display:flex;gap:8px;flex-wrap:wrap}
+.mailbox input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--rule);padding:0 12px;font:inherit;font-size:16px;background:#FFFFFF;color:#1B1F1E}
+.amsg{font-size:13.5px;min-height:1em}
+.auth .btn{min-height:50px;flex:none}
 .welcome input{width:100%;height:52px;border-radius:12px;border:0;padding:0 14px;font:inherit;font-size:18px;background:rgba(255,255,255,.95);color:#1B1F1E}
 
 /* ---------- composants des autres onglets ---------- */
@@ -201,6 +216,7 @@ p{margin:0}
   <a href="#progress" data-view="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Parcours</a>
 </nav>
 
+<script src="supabase.js"></script>
 <script>
 (function(){
 'use strict';
@@ -243,8 +259,95 @@ function ctxOf(n){if(n<=90){for(var i=0;i<CTX.length;i++)if(n>=CTX[i].r[0]&&n<=C
 // ---------- stockage local ----------
 var S={name:'',days:{},plan:{},ch:{},remind:'06:30',sound:true};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k];}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
+function save(){var ok=true;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){ok=false;}if(typeof pushSoon==='function')pushSoon();return ok;}
 function dayState(n){return S.days[n]||(S.days[n]={});}
+
+// ---------- comptes Zoé (facultatifs) et sauvegarde en ligne ----------
+var SB_URL='https://digawtsdyqrwqtfgheql.supabase.co', SB_KEY='sb_publishable_y-wgQH__JSJ-DutIp-C0Zg_qgqo1HfZ';
+var sb=null, USER=null, PROVIDERS={google:false,facebook:false,email:true}, syncState='', syncTimer=null, syncedAt=null;
+try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});}catch(e){sb=null;}
+if(sb){fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(function(r){return r.json();}).then(function(j){var x=j.external||{};PROVIDERS={google:!!x.google,facebook:!!x.facebook,email:x.email!==false};refreshAuthUI();}).catch(function(){});}
+function redirectUrl(){return location.origin+location.pathname;}
+function signIn(provider){
+  if(!sb)return authMsg('La connexion demande internet. Réessaie une fois connecté.');
+  if(!PROVIDERS[provider])return authMsg('La connexion avec '+(provider==='google'?'Google':'Facebook')+' arrive très bientôt. Utilise ton email en attendant.');
+  track('compte-tentative','Connexion · '+provider,true);
+  sb.auth.signInWithOAuth({provider:provider,options:{redirectTo:redirectUrl()}}).then(function(r){if(r.error)authMsg('La connexion n’a pas abouti. Réessaie dans un instant.');});
+}
+function signInEmail(email){
+  if(!sb)return authMsg('La connexion demande internet. Réessaie une fois connecté.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authMsg('Cette adresse email ne semble pas complète.');
+  authMsg('Envoi du lien…');
+  sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:redirectUrl(),data:{prenom:S.name||''}}}).then(function(r){
+    if(r.error)authMsg(/rate|limit/i.test(r.error.message)?'Trop de demandes pour le moment. Réessaie dans quelques minutes.':'L’envoi a échoué. Vérifie ton adresse et réessaie.');
+    else{authMsg('C’est envoyé. Ouvre l’email de Zoé et touche le lien : tu seras connecté.');track('compte-tentative','Connexion · email',true);}
+  });
+}
+function authMsg(t){var els=document.querySelectorAll('.amsg');els.forEach(function(e){e.textContent=t;});}
+function stamp(d){d._t=Date.now();}
+function mergeState(loc,rem){
+  var out=JSON.parse(JSON.stringify(loc));
+  if(!rem)return out;
+  out.name=loc.name||rem.name||'';
+  out.plan=out.plan||{}; for(var n in (rem.plan||{})){var a=out.plan[n]||(out.plan[n]={}),b=rem.plan[n];for(var k in b)a[k]=a[k]||b[k];}
+  out.ch=out.ch||{}; for(var c in (rem.ch||{}))out.ch[c]=Math.max(out.ch[c]||0,rem.ch[c]||0);
+  out.days=out.days||{};
+  for(var d in (rem.days||{})){
+    var L=out.days[d], R=rem.days[d];
+    if(!L){out.days[d]=R;continue;}
+    var newer=(R._t||0)>(L._t||0)?R:L, older=newer===R?L:R, m={};
+    [older,newer].forEach(function(o){for(var key in o){var v=o[key];if(typeof v==='boolean')m[key]=m[key]||v;else if(v!==''&&v!=null)m[key]=v;}});
+    m._t=Math.max(L._t||0,R._t||0); out.days[d]=m;
+  }
+  return out;
+}
+function pushSoon(){if(!USER||!sb)return;clearTimeout(syncTimer);syncState='pending';syncTimer=setTimeout(pushNow,2500);}
+function pushNow(){if(!USER||!sb)return;syncState='saving';refreshSyncLabel();
+  sb.from('carnets').upsert({user_id:USER.id,donnees:S,maj_le:new Date().toISOString()}).then(function(r){syncState=r.error?'error':'ok';if(!r.error)syncedAt=new Date();refreshSyncLabel();});}
+function pullAndMerge(){
+  return sb.from('carnets').select('donnees').eq('user_id',USER.id).maybeSingle().then(function(r){
+    if(r.error)return;
+    var merged=mergeState(S,r.data&&r.data.donnees);
+    S=merged;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+    pushNow();
+  });
+}
+function onSignedIn(user,isNew){
+  USER=user;
+  var meta=user.user_metadata||{};
+  sb.from('profils').select('prenom,cree_le').eq('id',user.id).maybeSingle().then(function(r){
+    var p=r.data||{};
+    if(!S.name){var nm=(p.prenom||meta.prenom||meta.given_name||meta.full_name||meta.name||'').trim().split(/\s+/)[0];if(nm)S.name=nm.charAt(0).toUpperCase()+nm.slice(1);}
+    if(S.name&&p.prenom!==S.name)sb.from('profils').update({prenom:S.name,vu_le:new Date().toISOString()}).eq('id',user.id).then(function(){});
+    else sb.from('profils').update({vu_le:new Date().toISOString()}).eq('id',user.id).then(function(){});
+    if(p.cree_le&&Date.now()-Date.parse(p.cree_le)<10*60000&&isNew)track('compte-cree','Compte Zoé créé · '+((user.app_metadata||{}).provider||'email'),true);
+    return pullAndMerge();
+  }).then(function(){shellDay=null;route();});
+}
+function signOut(){if(!sb)return;pushNow();setTimeout(function(){sb.auth.signOut().then(function(){USER=null;route();});},400);}
+function deleteOnline(){if(!USER||!sb)return;sb.from('carnets').delete().eq('user_id',USER.id).then(function(){authMsg('Ta sauvegarde en ligne a été supprimée. Ton carnet reste sur ce téléphone.');});}
+function deleteAccount(){if(!USER||!sb)return;sb.rpc('supprimer_mon_compte').then(function(r){if(r.error){authMsg('La suppression n’a pas abouti. Réessaie avec internet.');return;}track('compte-supprime','Compte supprimé',true);sb.auth.signOut().then(function(){USER=null;route();});});}
+function refreshSyncLabel(){var el=document.getElementById('synclabel');if(!el)return;
+  el.textContent=syncState==='saving'?'Sauvegarde en cours…':syncState==='error'?'Sauvegarde en attente : elle reprendra dès que tu seras connecté à internet.':syncedAt?'Carnet sauvegardé à '+String(syncedAt.getHours()).padStart(2,'0')+' h '+String(syncedAt.getMinutes()).padStart(2,'0'):'Carnet synchronisé';}
+function refreshAuthUI(){
+  document.querySelectorAll('[data-auth="google"]').forEach(function(b){b.disabled=false;b.title=PROVIDERS.google?'':'Bientôt disponible';});
+  document.querySelectorAll('[data-auth="facebook"]').forEach(function(b){b.disabled=false;b.title=PROVIDERS.facebook?'':'Bientôt disponible';});
+}
+var G_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.4-.2-2.1H12v4h6c-.1 1-.8 2.6-2.4 3.6v3h3.8c2.2-2 3.2-5 3.2-8.5z"/><path fill="#34A853" d="M12 23c3.2 0 5.9-1.1 7.9-2.9l-3.8-3c-1 .7-2.4 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.4v3.1C3.4 20.4 7.4 23 12 23z"/><path fill="#FBBC05" d="M5.3 13.3c-.2-.7-.4-1.4-.4-2.3s.1-1.6.4-2.3V5.6H1.4C.5 7.2 0 9 0 11s.5 3.8 1.4 5.4l3.9-3.1z"/><path fill="#EA4335" d="M12 4.4c1.8 0 3 .8 3.7 1.4l2.7-2.6C16.7 1.6 14.6.7 12 .7 7.4.7 3.4 3.3 1.4 7.2l3.9 3.1c.9-2.9 3.6-5.9 6.7-5.9z"/></svg>';
+var F_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
+function authBlock(prefix){
+  return '<div class="auth"><button class="abtn" type="button" data-auth="google">'+G_ICON+'Continuer avec Google</button>'+
+    '<button class="abtn fb" type="button" data-auth="facebook">'+F_ICON+'Continuer avec Facebook</button>'+
+    '<div class="mailbox"><label for="'+prefix+'em" style="position:absolute;left:-9999px">Ton adresse email</label><input id="'+prefix+'em" type="email" autocomplete="email" inputmode="email" placeholder="Ton adresse email"><button class="abtn mail" type="button" data-auth="email" style="padding:0 18px">Recevoir un lien</button></div>'+
+    '<p class="amsg" role="status"></p></div>';
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-auth]');if(!b)return;var k=b.getAttribute('data-auth');
+  if(k==='email'){var inp=b.parentNode.querySelector('input');signInEmail((inp&&inp.value||'').trim());}else signIn(k);});
+if(sb){
+  sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s&&!USER)onSignedIn(s.user,false);});
+  sb.auth.onAuthStateChange(function(ev,session){if(ev==='SIGNED_IN'&&session&&(!USER||USER.id!==session.user.id))onSignedIn(session.user,true);if(ev==='SIGNED_OUT')USER=null;});
+  window.addEventListener('online',function(){if(USER)pushNow();});
+}
 
 function qv(t){return String(t||'').replace(/«\s?/g,'“').replace(/\s?»/g,'”');}
 // ---------- statistiques anonymes (GoatCounter) : aucune donnée personnelle, aucun texte écrit ----------
@@ -418,7 +521,7 @@ function renderStep(dir){
       h+='<label for="journal" style="position:absolute;left:-9999px">Mon journal</label><textarea id="journal" class="free" data-field="journal">'+esc(st.journal||'')+'</textarea><span class="jref" id="savedmsg"></span>';
       nextLabel='Terminer'; break;
     case 'fin':
-      if(!st.done)track('journee-vecue','Journée vécue jusqu’au bout · jour '+d.jour,true);
+      if(!st.done){track('journee-vecue','Journée vécue jusqu’au bout · jour '+d.jour,true);stamp(st);}
       st.done=true; save();
       h='<h1 class="jtitle">'+esc(firstName())+', merci d’être venu.</h1><p class="jtext">Garde cette phrase avec toi aujourd’hui :</p><p class="jverse">'+esc(d.a_retenir||d.verset)+'</p>';
       if(cur<JOURS.length) h+='<p class="jtext" style="color:var(--on-photo-2)">Demain : « '+esc(JOURS[cur].titre)+' »</p>';
@@ -449,14 +552,15 @@ document.addEventListener('keydown',function(e){if(view!=='today'||!document.get
 function renderWelcome(){
   var c=CTX[0];
   app.innerHTML='<div class="journey"><div class="bg" style="background-image:url(\''+IMG+c.img+'\'),linear-gradient(160deg,'+c.g+')"></div><div class="stage"><div class="jtop"><span class="jbrand">ZOÉ</span></div>'+
-   '<div class="scroll"><form class="panel welcome" id="wf"><span class="jlabel">Bienvenue</span><h1 class="jtitle">Chaque matin, une lettre t’attend.</h1>'+
+   '<div class="scroll"><div class="panel welcome"><span class="jlabel">Bienvenue</span><h1 class="jtitle">Chaque matin, une lettre t’attend.</h1>'+
    '<p class="jtext">Zoé veut dire « vie ». Pendant toute une année, Dieu te parle, tu lui réponds, et tu lis sa Parole jour après jour.</p>'+
-   '<label class="jlabel" for="nm">Comment t’appelles-tu ?</label><input id="nm" autocomplete="given-name" placeholder="Ton prénom" maxlength="40" required>'+
-   '<button class="btn primary" type="submit">Commencer</button><p class="jref">Ton prénom reste sur ce téléphone.</p></form></div></div></div>';
-  document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(!v)return;S.name=v.charAt(0).toUpperCase()+v.slice(1);save();track('nouvel-utilisateur','Nouvel utilisateur',true);step=0;shellDay=null;renderToday();});
+   '<p class="jtext" style="font-size:15px;color:var(--on-photo-2)">Crée ton compte pour retrouver ton carnet sur tous tes téléphones :</p>'+authBlock('w')+
+   '<div class="or">ou</div><form id="wf" class="auth"><label class="jlabel" for="nm">Continuer sans compte : comment t’appelles-tu ?</label><input id="nm" autocomplete="given-name" placeholder="Ton prénom" maxlength="40" required>'+
+   '<button class="btn primary" type="submit">Commencer sans compte</button><p class="jref">Sans compte, ton carnet reste uniquement sur ce téléphone. Tu pourras créer un compte plus tard dans Parcours.</p></form></div></div></div></div>';
+  refreshAuthUI();
+  document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(!v)return;S.name=v.charAt(0).toUpperCase()+v.slice(1);save();track('nouvel-utilisateur','Nouvel utilisateur · sans compte',true);step=0;shellDay=null;renderToday();});
 }
 
-// ---------- Bible en un an ----------
 function renderPlan(){
   var read=chaptersRead(), pct=Math.min(100,Math.round(read/CHAPS*1000)/10), t=iso(NOW);
   var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">2027</span></div><h1 class="h1">La Bible en un an</h1>';
@@ -546,10 +650,24 @@ function renderProgress(){
   h+='<section class="card"><span class="label">Livres ouverts</span>'+(started.length?'<div class="books">'+started.map(function(b){return '<span class="book'+(b.read>=b.total?' done':'')+'">'+esc(b.name)+' · '+b.read+'/'+b.total+'</span>';}).join('')+'</div>':'<p class="muted">Ta première lecture fera apparaître tes livres ici.</p>')+'</section>';
   h+='<section class="card"><span class="label">Mon rendez-vous quotidien</span><div class="field"><label for="rt" style="font-weight:700">À quelle heure veux-tu retrouver Dieu ?</label><input id="rt" type="time" value="'+esc(S.remind)+'"></div>'+
      '<div class="row"><button class="sbtn" type="button" id="ics">Ajouter le rappel à mon agenda</button></div><p class="note" id="icsmsg">Le rappel s’ajoute à l’agenda de ton téléphone et sonne chaque jour à cette heure. Ce bouton fonctionne dans l’app installée ; l’aperçu ici bloque les téléchargements.</p></section>';
+  if(USER){
+    var em=USER.email||'', prov=(USER.app_metadata||{}).provider||'email', pl={google:'Google',facebook:'Facebook',email:'email'}[prov]||prov;
+    h+='<section class="card"><span class="label">Mon compte Zoé</span><p><b>'+esc(firstName())+'</b>'+(em?' · '+esc(em):'')+'</p><p class="note">Connecté avec '+esc(pl)+'. Ton carnet, ton journal et tes lectures sont sauvegardés et visibles seulement par toi.</p><p class="note" id="synclabel"></p>'+
+       '<div class="row"><button class="sbtn alt" type="button" id="syncnow">Sauvegarder maintenant</button><button class="sbtn alt" type="button" id="logout">Se déconnecter</button></div>'+
+       '<button class="linkbtn" type="button" id="delonline" style="font-size:13px">Supprimer ma sauvegarde en ligne</button> · <button class="linkbtn" type="button" id="delacc" style="font-size:13px">Supprimer mon compte</button><div id="delaccask" hidden><p class="note">Ton compte et ta sauvegarde en ligne seront effacés pour toujours. Ton carnet reste sur ce téléphone.</p><button class="sbtn" type="button" id="delaccyes">Oui, supprimer mon compte</button></div><p class="amsg note"></p></section>';
+  } else {
+    h+='<section class="card"><span class="label">Sauvegarde ton carnet</span><p class="note">Crée ton compte Zoé gratuit pour ne jamais perdre ton journal et retrouver ta progression sur un autre téléphone.</p>'+authBlock('p')+'</section>';
+  }
   h+='<section class="card"><span class="label">Mon prénom</span><div class="row"><input id="pn" class="field" style="flex:1;min-width:0;height:46px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;padding:0 12px" value="'+esc(S.name)+'" maxlength="40"><button class="sbtn alt" type="button" id="pnsave">Enregistrer</button></div></section>';
-  h+='<section class="card"><p class="note">Tes réponses, ton journal et tes lectures restent sur ce téléphone. Photos : Freepik. Bible : Darby 1885, domaine public. Versets du carnet : Louis Segond 1910 (janvier à mars), Darby (avril à décembre).</p><button class="linkbtn" type="button" id="resetAsk">Effacer mes données…</button>'+
+  h+='<section class="card"><p class="note">'+(USER?'Ton carnet est enregistré sur ce téléphone et dans ton compte Zoé.':'Tes réponses, ton journal et tes lectures restent sur ce téléphone.')+' <a href="confidentialite.html">Confidentialité</a>. Photos : Freepik. Bible : Darby 1885, domaine public. Versets du carnet : Louis Segond 1910 (janvier à mars), Darby (avril à décembre).</p><button class="linkbtn" type="button" id="resetAsk">Effacer mes données…</button>'+
      '<div id="resetBox" hidden><p>Tout effacer ? Tes réponses, ton journal et tes lectures seront supprimés de ce téléphone.</p><div class="checks" style="margin-top:8px"><button class="chip" type="button" id="resetYes">Oui, tout effacer</button><button class="chip" type="button" id="resetNo">Annuler</button></div></div></section></div>';
   app.innerHTML=h;
+  refreshAuthUI(); refreshSyncLabel();
+  var sn=document.getElementById('syncnow'); if(sn)sn.onclick=pushNow;
+  var lo=document.getElementById('logout'); if(lo)lo.onclick=signOut;
+  var dl=document.getElementById('delonline'); if(dl)dl.onclick=deleteOnline;
+  var da=document.getElementById('delacc'); if(da)da.onclick=function(){document.getElementById('delaccask').hidden=false;};
+  var dy=document.getElementById('delaccyes'); if(dy)dy.onclick=deleteAccount;
   document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
   document.getElementById('ics').onclick=downloadIcs;
   document.getElementById('pnsave').onclick=function(){var v=document.getElementById('pn').value.trim();if(v){S.name=v;save();renderProgress();}};
@@ -571,7 +689,7 @@ app.addEventListener('click',function(e){
   var t=e.target.closest('[data-toggle]');
   if(t){var k=t.getAttribute('data-toggle').split(':');
     if(k[0]==='plan'){var e2=S.plan[k[1]]||(S.plan[k[1]]={});var was=partDone(+k[1],k[2]);e2[k[2]]=!was;if(was)partOf(+k[1],k[2]).forEach(function(c){delete S.ch[c[0]+'|'+c[1]];});}
-    else{var s=dayState(cur);s[k[1]]=!s[k[1]];}
+    else{var s=dayState(cur);s[k[1]]=!s[k[1]];stamp(s);}
     save();t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');
     if(view==='plan'){var y=window.scrollY;renderPlan();window.scrollTo(0,y);}return;}
   var rd=e.target.closest('[data-read]');if(rd){var q=rd.getAttribute('data-read').split(':'),c=partOf(+q[0],q[1])[0];if(c){bibleNav.book=bookIndexByName(c[0]);bibleNav.ch=c[1];bibleNav.hit=null;location.hash='bible';}return;}
@@ -582,7 +700,7 @@ app.addEventListener('click',function(e){
   var ch=e.target.closest('[data-ch]');if(ch){bibleNav.ch=+ch.getAttribute('data-ch');bibleNav.hit=null;renderBible();window.scrollTo(0,0);return;}
 });
 var timer;
-app.addEventListener('input',function(e){var f=e.target.getAttribute('data-field');if(!f)return;var s=dayState(cur);s[f]=e.target.value;if(f==='journal'||f.charAt(0)==='q')s.ecrit=true;
+app.addEventListener('input',function(e){var f=e.target.getAttribute('data-field');if(!f)return;var s=dayState(cur);s[f]=e.target.value;stamp(s);if(f==='journal'||f.charAt(0)==='q')s.ecrit=true;
   clearTimeout(timer);timer=setTimeout(function(){var ok=save();var m=document.getElementById('savedmsg');if(m)m.textContent=ok?'Enregistré sur ce téléphone':'Ton navigateur bloque l’enregistrement ici';},400);});
 
 function route(){
