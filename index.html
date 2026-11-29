@@ -471,6 +471,26 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 @keyframes inNext2{from{opacity:0;transform:translateX(40px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes inPrev2{from{opacity:0;transform:translateX(-40px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes fadeIn{from{opacity:0}}
+
+/* méditation en trois temps */
+.mstep{font-size:13px;font-weight:700;color:var(--on-photo-2);letter-spacing:.02em}
+.words{text-align:left}
+.words .wd{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .25s ease,color .25s ease}
+.words .wd.picked{background:rgba(217,180,107,.92);color:#1B1F1E;font-style:normal}
+.mnote{border-left:2px solid rgba(255,255,255,.5);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:6px}
+.mnote b{font-size:13px;color:var(--on-photo-2)}
+.mnote p{font-size:17px;line-height:1.55}
+.mword{font-size:15px;color:var(--on-photo-2)}
+.mword b{font-family:var(--serif);font-style:italic;font-size:22px;color:#E8C98A;font-weight:600}
+.mask{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;color:var(--on-photo);border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+.breath{position:relative;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.orb{position:absolute;width:150px;height:150px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,.04) 70%);border:1px solid rgba(255,255,255,.35);transition:transform 4.4s cubic-bezier(.45,0,.55,1),opacity 4.4s ease;opacity:.6}
+.breath.in .orb{transform:translate(-50%,-50%) scale(1.45);opacity:1}
+.breath.out .orb{transform:translate(-50%,-50%) scale(.7);opacity:.6}
+.bphase{position:relative;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--on-photo-2)}
+.bline{position:relative;font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;max-width:300px;animation:labelIn .6s ease}
+.bcount{text-align:center;font-size:14px;color:var(--on-photo-2)}
+:root[data-motion="reduce"] .orb{transition:none}
 </style>
 
 <div id="splash" role="img" aria-label="Bienvenue dans Zoé">
@@ -745,13 +765,27 @@ function stopSound(){if(!audio)return;var a=audio;audio=null;
 
 // ---------- étapes du parcours ----------
 function steps(d){
-  var s=[{k:'lettre',t:'Une lettre pour toi'},{k:'parole',t:'Recevoir'},{k:'medite',t:d.type==='bilan_dimanche'?'Relis ta semaine':'Médite'},{k:'lecture',t:'Lecture du jour'},
-         {k:'repondre',t:d.type==='bilan_dimanche'?'Ton bilan':'Répondre'},{k:'prie',t:'Prie'}];
+  var s=[{k:'lettre',t:'Une lettre pour toi'},{k:'parole',t:'Recevoir'}];
+  if(d.type==='bilan_dimanche')s.push({k:'medite',t:'Relis ta semaine'});
+  else s.push({k:'lire',t:'Lire lentement'},{k:'medite',t:'Méditer'},{k:'garder',t:'Murmurer la Parole'});
+  s.push({k:'lecture',t:'Lecture du jour'},
+         {k:'repondre',t:d.type==='bilan_dimanche'?'Ton bilan':'Répondre'},{k:'prie',t:'Prie'});
   if(d.type!=='bilan_dimanche') s.push({k:'pas',t:'Ton pas du jour'});
   s.push({k:'louange',t:'Louange'},{k:'journal',t:'Mon journal du jour'},{k:'fin',t:'Amen'});
   return s;
 }
 var app=document.getElementById('app');
+var breathT=null;
+function startBreath(){clearInterval(breathT);var b=document.getElementById('breath');if(!b)return;var n=0,ph=0,A=b.getAttribute('data-a'),B=b.getAttribute('data-b');
+  function tick(){var bp=document.getElementById('bphase'),bl=document.getElementById('bline'),bc=document.getElementById('bcount');if(!bp){clearInterval(breathT);return;}
+    if(ph===0){b.classList.remove('out');b.classList.add('in');bp.textContent='Inspire';bl.textContent=A;}
+    else{b.classList.remove('in');b.classList.add('out');bp.textContent='Expire';bl.textContent=B;n++;bc.textContent=n<3?(n===1?'Une respiration':'Deux respirations'):'Garde cette phrase avec toi toute la journée.';if(n>=3){setTimeout(function(){clearInterval(breathT);},4000);}}
+    ph=1-ph;}
+  tick();breathT=setInterval(tick,4500);}
+app.addEventListener('click',function(e){var w=e.target.closest('[data-word]');if(!w)return;var st=dayState(cur),word=w.textContent.replace(/[.,;:!?«»“”()]/g,'');
+  document.querySelectorAll('.wd.picked').forEach(function(x){x.classList.remove('picked');});
+  if(st.mot===word){delete st.mot;}else{st.mot=word;w.classList.add('picked');buzz();}stamp(st);save();});
+
 
 var shellDay=null;
 function renderToday(){
@@ -779,9 +813,25 @@ function renderStep(dir){
     case 'parole':
       h='<span class="jlabel">'+esc(d.mois_theme)+' · '+esc(d.semaine)+'</span><h1 class="jtitle">'+(d.type==='bilan_dimanche'?'Bilan · ':'')+esc(d.titre)+'</h1>';
       h+='<p class="jverse">« '+esc(qv(d.verset))+' »</p><span class="jref">'+esc(d.reference)+' · '+esc(d.version||'Louis Segond')+'</span>';
-      nextLabel=d.type==='bilan_dimanche'?'Relire ma semaine':'Méditer'; break;
+      nextLabel=d.type==='bilan_dimanche'?'Relire ma semaine':'Lire lentement'; break;
+    case 'lire':
+      var wi=0;
+      h='<span class="mstep">1 sur 3 · Lire</span><p class="jtext" style="color:var(--on-photo-2);font-size:16px">Lis ce verset deux fois, lentement, à voix basse. Puis touche le mot qui te parle aujourd’hui.</p>';
+      h+='<p class="jverse words">« '+qv(d.verset).split(/\s+/).map(function(w){var i=wi++;return '<span class="wd'+(st.mot===w.replace(/[.,;:!?«»“”()]/g,'')?' picked':'')+'" data-word="'+i+'">'+esc(w)+'</span>';}).join(' ')+' »</p><span class="jref">'+esc(d.reference)+'</span>';
+      if(d.meditation&&d.meditation[0])h+='<div class="mnote"><b>Ce que dit le texte</b><p>'+esc(d.meditation[0])+'</p></div>';
+      nextLabel='Méditer'; break;
     case 'medite':
-      (d.meditation||[d.introduction]).forEach(function(p){h+='<p class="jtext">'+esc(p)+'</p>';});
+      if(d.type==='bilan_dimanche'){(d.meditation&&d.meditation.length?d.meditation:[d.introduction]).forEach(function(p){h+='<p class="jtext">'+esc(p)+'</p>';});nextLabel='Lecture du jour';break;}
+      h='<span class="mstep">2 sur 3 · Méditer</span>';
+      if(st.mot)h+='<p class="mword">Ton mot : <b>« '+esc(st.mot)+' »</b></p>';
+      h+='<p class="jtext">'+esc((d.meditation&&d.meditation[1])||'')+'</p>';
+      h+='<p class="mask">Que te dit Dieu à travers ce verset ? Reste un instant en silence avec cette question.</p>';
+      nextLabel='Murmurer la Parole'; break;
+    case 'garder':
+      var ph=d.a_retenir||'', cut=ph.search(/[:;,]\s/), a1, a2;
+      if(cut>8){a1=ph.slice(0,cut+1);a2=ph.slice(cut+2);}else{var ww=ph.split(' '),mid=Math.ceil(ww.length/2);a1=ww.slice(0,mid).join(' ');a2=ww.slice(mid).join(' ');}
+      h='<span class="mstep">3 sur 3 · Murmurer</span><p class="jtext" style="color:var(--on-photo-2);font-size:16px">« Il médite sa loi jour et nuit » (Psaume 1:2). Respire avec la Parole : inspire sur la première moitié, expire sur la seconde.</p>';
+      h+='<div class="breath" id="breath" data-a="'+esc(a1)+'" data-b="'+esc(a2)+'"><div class="orb"></div><p class="bphase" id="bphase">Inspire</p><p class="bline" id="bline">'+esc(a1)+'</p></div><p class="bcount" id="bcount">Trois respirations</p>';
       nextLabel='Lecture du jour'; break;
     case 'lecture':
       h='<h2 class="jtitle" style="font-size:30px">'+esc(lib[0])+'<br>'+esc(lib[1])+'</h2>';
@@ -826,6 +876,7 @@ function renderStep(dir){
   var sn=document.getElementById('stepn');if(sn)sn.textContent='· '+(step+1)+'/'+ss.length;
   var sl=document.getElementById('steplabel');if(sl){sl.classList.remove('swap');void sl.offsetWidth;sl.classList.add('swap');}
   document.getElementById('steplabel').textContent=sp.t;
+  startBreath();
   var song=sc.querySelector('.song'); if(song)song.addEventListener('click',function(){track('louange-youtube','Louange ouverte sur YouTube',true);stopSound();syncSound();});
 }
 function syncSound(){var b=document.getElementById('snd');if(b)b.setAttribute('aria-pressed',audio?'true':'false');}
