@@ -53,8 +53,8 @@ p{margin:0}
 /* ---------- parcours plein écran ---------- */
 .journey{position:fixed;inset:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));overflow:hidden;background:var(--night)}
 .bg{position:absolute;inset:-4%;background-size:cover;background-position:center}
-.bg{filter:saturate(.8) brightness(.68) contrast(1.08)}
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 50%,rgba(8,16,15,.45) 0%,rgba(8,16,15,.2) 70%),linear-gradient(180deg,rgba(8,16,15,.82) 0%,rgba(8,16,15,.66) 35%,rgba(8,16,15,.72) 65%,rgba(8,16,15,.94) 100%)}
+.bg{filter:saturate(.8) brightness(.57) contrast(1.12)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 50%,rgba(8,16,15,.5) 0%,rgba(8,16,15,.28) 70%),linear-gradient(180deg,rgba(8,16,15,.86) 0%,rgba(8,16,15,.72) 35%,rgba(8,16,15,.78) 65%,rgba(8,16,15,.95) 100%)}
 .jtitle,.jverse,.jtext,.jday,.jlabel,.jref,.jstep,.jtome{text-shadow:0 1px 14px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;
   padding:calc(14px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 14px max(18px,env(safe-area-inset-left,0px));color:var(--on-photo)}
@@ -219,8 +219,8 @@ p{margin:0}
 
 /* ---------- Accueil ---------- */
 .hero{position:relative;border-radius:26px;overflow:hidden;min-height:380px;background:var(--night);color:var(--on-photo);isolation:isolate;box-shadow:var(--shadow)}
-.hero .hbg{position:absolute;inset:-4%;background-size:cover;background-position:center;filter:saturate(.85) brightness(.7) contrast(1.08);z-index:-1}
-.hero .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,15,.7) 0%,rgba(8,16,15,.4) 40%,rgba(8,16,15,.92) 100%)}
+.hero .hbg{position:absolute;inset:-4%;background-size:cover;background-position:center;filter:saturate(.85) brightness(.6) contrast(1.12);z-index:-1}
+.hero .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,15,.76) 0%,rgba(8,16,15,.5) 40%,rgba(8,16,15,.94) 100%)}
 .hero-in{position:relative;min-height:380px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hero .jbrand{font-family:var(--serif);font-size:22px;letter-spacing:.32em;font-weight:600}
