@@ -24,4 +24,4 @@ Jamais de tiret long. Ton affirmé, chaleureux, sans formules hésitantes. Guill
 - `ambiance` : paix, joie, esperance, lamentation, force, intimite, adoration, noel (musique du jour).
 - `theme` : banque d'images (desert, nuit, priere, chemin, eau, moisson, communaute, lumiere, montagne, bougie).
 - `louange` : [titre, artiste], adapté au verset, jamais deux jours de suite identiques.
-- Mois faits : 01 02 03 04 (fusion.py après chaque mois)
+- Mois faits : 01-11 (fusion.py après chaque mois)

@@ -1,0 +1,710 @@
+{
+"334": {
+"ambiance": "noel",
+"theme": "nuit",
+"louange": [
+"O Come, All Ye Faithful",
+"Chant de Noël"
+]
+},
+"335": {
+"ambiance": "noel",
+"theme": "bougie",
+"louange": [
+"Light of the World",
+"Lauren Daigle"
+]
+},
+"336": {
+"ambiance": "adoration",
+"theme": "lumiere",
+"louange": [
+"Wonderful, Merciful Savior",
+"Selah"
+]
+},
+"337": {
+"ambiance": "noel",
+"theme": "nuit",
+"louange": [
+"O Little Town of Bethlehem",
+"Chant de Noël"
+]
+},
+"338": {
+"ambiance": "esperance",
+"theme": "priere",
+"louange": [
+"Do It Again",
+"Elevation Worship"
+]
+},
+"339": {
+"bilan": {
+"ouverture": [
+"Deuxième dimanche de l'Avent. La lumière qui vient dans la nuit, les noms de Jésus, Bethléhem la petite, la prière ancienne de Zacharie.",
+"Prépare ton cœur. Je viens bientôt, et Je viens pour toi."
+],
+"envoi": "{nom}, un enfant t'est né. Il s'appelle Admirable, Conseiller, Prince de paix."
+},
+"priere_adresse": "Emmanuel,",
+"prieres": [
+"Merci pour cette semaine d'Avent.",
+"Que Tes noms deviennent réalité dans ma vie.",
+"Viens naître dans ma petitesse.",
+"Je T'attends avec joie."
+],
+"ambiance": "noel",
+"theme": "bougie",
+"louange": [
+"Joy to the World",
+"Chant de Noël"
+]
+},
+"340": {
+"ambiance": "intimite",
+"theme": "priere",
+"louange": [
+"Mary, Did You Know?",
+"Pentatonix"
+]
+},
+"341": {
+"med": {
+"ouverture": [
+"Certaines situations semblent fermées pour toujours. Un corps stérile, une famille brisée, une maladie sans remède.",
+"Tu as peut-être rangé ton impossible dans un tiroir."
+],
+"ancrage": "Écoute ce que l'ange a dit à Marie :",
+"image": "L'ange donne un signe à Marie : Élisabeth, la stérile, est enceinte de six mois. Avant de croire pour elle-même, Marie voit Dieu agir chez une autre.",
+"invitation": "Alors aujourd'hui, regarde ce que J'ai fait pour quelqu'un d'autre, et laisse ta foi grandir pour toi.",
+"temoin": "Pense à Élisabeth, âgée, qu'on appelait stérile. Elle avait cessé d'espérer. Au sixième mois, elle portait le plus grand des prophètes.",
+"envoi": "{nom}, rien n'est impossible à Dieu. Même ce que tu as rangé dans un tiroir."
+},
+"priere_adresse": "Emmanuel,",
+"prieres": [
+"Je ressors mon impossible devant Toi.",
+"Merci pour ce que Tu as fait chez les autres.",
+"Fais grandir ma foi pour moi-même.",
+"Rien n'est impossible à Toi."
+],
+"ambiance": "esperance",
+"theme": "lumiere",
+"louange": [
+"Nothing Is Impossible",
+"Planetshakers"
+]
+},
+"342": {
+"med": {
+"ouverture": [
+"On garde parfois les bonnes nouvelles pour soi, par peur d'être jugé ou incompris.",
+"Tu as peut-être besoin de quelqu'un avec qui partager ce que Dieu fait."
+],
+"ancrage": "Regarde ce qui s'est passé quand Marie a rendu visite à Élisabeth :",
+"image": "Deux femmes enceintes se rencontrent, l'une trop vieille, l'autre trop jeune. Avant même qu'elles parlent, l'enfant tressaille. La joie se reconnaît.",
+"invitation": "Alors aujourd'hui, va voir ou appelle quelqu'un avec qui partager ce que Dieu fait dans ta vie.",
+"temoin": "Pense à Marie, partie en hâte vers les montagnes de Juda. Elle portait un secret trop lourd pour être porté seule. Élisabeth l'a bénie avant qu'elle n'explique quoi que ce soit.",
+"envoi": "{nom}, la joie partagée se multiplie. Cherche quelqu'un qui tressaille avec toi."
+},
+"priere_adresse": "Esprit Saint,",
+"prieres": [
+"Donne-moi une Élisabeth pour partager ma joie.",
+"Que je sois une Élisabeth pour quelqu'un.",
+"Fais tressaillir mon cœur à Ta présence.",
+"Bénis ceux qui portent Tes promesses avec moi."
+],
+"ambiance": "joie",
+"theme": "communaute",
+"louange": [
+"Joy",
+"Planetshakers"
+]
+},
+"343": {
+"med": {
+"ouverture": [
+"On pense souvent que Dieu préfère les puissants, les riches, les importants. Le monde fonctionne ainsi.",
+"Tu te sens peut-être trop petit pour compter."
+],
+"ancrage": "Écoute le chant de Marie :",
+"image": "Une jeune fille pauvre de Nazareth chante que Dieu renverse les puissants de leurs trônes et élève les humbles. Son chant est révolutionnaire.",
+"invitation": "Alors chante aujourd'hui ton propre Magnificat : écris ce que Dieu a fait de grand pour toi, toi le petit.",
+"temoin": "Pense à Anne, la mère de Samuel, qui avait chanté un cantique semblable mille ans plus tôt. Les deux femmes célèbrent le Dieu qui relève le pauvre de la poussière.",
+"envoi": "{nom}, Je regarde la bassesse de Ma servante, de Mon serviteur. Je fais pour toi de grandes choses."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Mon âme exalte le Seigneur.",
+"Mon esprit se réjouit en Dieu, mon Sauveur.",
+"Merci de regarder les petits.",
+"Fais pour moi de grandes choses."
+],
+"ambiance": "joie",
+"theme": "lumiere",
+"louange": [
+"Magnificat",
+"Chant de Marie"
+]
+},
+"344": {
+"med": {
+"ouverture": [
+"Il y a des situations où l'on se sent trahi, humilié, sans comprendre. On cherche à se protéger sans faire de mal.",
+"Tu es peut-être face à une décision où justice et miséricorde semblent s'opposer."
+],
+"ancrage": "Écoute ce que dit l'Évangile de Joseph :",
+"image": "Joseph aurait pu exposer Marie publiquement. Il a choisi la discrétion. Sa justice était pleine de bonté.",
+"invitation": "Alors aujourd'hui, si tu dois prendre une décision difficile, cherche la voie qui protège l'autre autant que toi.",
+"temoin": "Pense à Joseph, charpentier de Nazareth, fiancé à une jeune fille enceinte d'un enfant qui n'était pas de lui. Il a choisi la bonté avant même que l'ange ne lui parle.",
+"envoi": "{nom}, la vraie justice est pleine de bonté. Elle protège même quand elle a mal."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Donne-moi la justice pleine de bonté de Joseph.",
+"Que je protège ceux qui me blessent.",
+"Guide mes décisions difficiles.",
+"Merci pour les hommes justes de ma vie."
+],
+"ambiance": "paix",
+"theme": "priere",
+"louange": [
+"Joseph's Lullaby",
+"MercyMe"
+]
+},
+"345": {
+"med": {
+"ouverture": [
+"La peur fait souvent changer de chemin. On renonce, on se protège, on choisit la sécurité.",
+"Tu as peut-être peur de t'engager là où Dieu t'appelle."
+],
+"ancrage": "Écoute ce que l'ange a dit à Joseph en songe :",
+"image": "Joseph a peur, et l'ange ne nie pas sa peur. Il lui dit seulement : ne crains pas. Puis Joseph se lève, et il obéit.",
+"invitation": "Alors nomme aujourd'hui ta peur, et fais quand même le pas que Dieu te demande.",
+"temoin": "Pense à Joseph, qui s'est réveillé et a fait ce que l'ange avait ordonné. Il a pris Marie chez lui, il a donné un nom à l'enfant, il a protégé la famille en Égypte. Sa foi était dans ses actes.",
+"envoi": "{nom}, ne crains pas. Je suis avec toi dans ce que Je te demande."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Tu connais ma peur.",
+"Donne-moi le courage d'obéir quand même.",
+"Que je me lève comme Joseph.",
+"Merci d'être avec moi dans mes engagements."
+],
+"ambiance": "paix",
+"theme": "nuit",
+"louange": [
+"Do Not Fear",
+"Hillsong Worship"
+]
+},
+"346": {
+"bilan": {
+"ouverture": [
+"Troisième dimanche de l'Avent. Le oui de Marie, la visite à Élisabeth, le Magnificat, la justice de Joseph.",
+"Qu'est-ce que Dieu t'a demandé cette semaine ? Lui as-tu dit oui ?"
+],
+"envoi": "{nom}, qu'il te soit fait selon Ma parole. Ton oui ouvre la porte à Mes merveilles."
+},
+"priere_adresse": "Emmanuel,",
+"prieres": [
+"Qu'il me soit fait selon Ta parole.",
+"Merci pour ce temps de l'Avent.",
+"Que mon oui soit sincère.",
+"Viens, Seigneur Jésus."
+],
+"ambiance": "noel",
+"theme": "bougie",
+"louange": [
+"Angels We Have Heard on High",
+"Chant de Noël"
+]
+},
+"347": {
+"med": {
+"ouverture": [
+"Un nom dit beaucoup. Il porte une histoire, une promesse, une mission.",
+"Tu ne mesures peut-être pas tout ce que contient le nom de Jésus."
+],
+"ancrage": "Écoute ce que l'ange a annoncé à Joseph :",
+"image": "Jésus veut dire « Dieu sauve ». Chaque fois qu'on prononce Son nom, on dit sans le savoir : Dieu sauve.",
+"invitation": "Alors prononce aujourd'hui ce nom lentement, plusieurs fois, en pensant à ce qu'il signifie pour toi.",
+"temoin": "Pense au mendiant Bartimée, assis au bord du chemin, qui criait : Jésus, fils de David, aie pitié de moi. On voulait le faire taire. Il criait le nom plus fort. Il a recouvré la vue.",
+"envoi": "{nom}, Mon nom est Jésus : Dieu sauve. Je suis venu pour te sauver."
+},
+"priere_adresse": "Jésus,",
+"prieres": [
+"Ton nom est Dieu sauve.",
+"Sauve-moi de ce qui m'enchaîne.",
+"Je prononce Ton nom avec foi.",
+"Que Ton nom soit au-dessus de tout nom dans ma vie."
+],
+"ambiance": "adoration",
+"theme": "lumiere",
+"louange": [
+"What a Beautiful Name",
+"Hillsong Worship"
+]
+},
+"348": {
+"med": {
+"ouverture": [
+"On peut s'habituer à Noël au point d'oublier qui vient. Un bébé dans une crèche, un décor, des chants.",
+"Tu as peut-être réduit Jésus à une jolie scène."
+],
+"ancrage": "Écoute ce que l'ange a annoncé à Marie :",
+"image": "Le bébé de la crèche est le Fils du Très-Haut. Le trône de David lui est promis, et Son règne n'aura pas de fin.",
+"invitation": "Alors aujourd'hui, contemple la crèche en sachant qui y est couché : le Roi éternel.",
+"temoin": "Pense aux mages qui, en entrant dans la maison, se sont prosternés devant un petit enfant. Ils voyaient un bébé, ils adoraient un Roi.",
+"envoi": "{nom}, l'enfant de la crèche est le Fils du Très-Haut. Son règne n'aura pas de fin."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Tu es le Fils du Très-Haut.",
+"Pardonne-moi d'avoir réduit Noël à un décor.",
+"Règne sur ma vie, Toi le Roi éternel.",
+"Je me prosterne devant Toi."
+],
+"ambiance": "adoration",
+"theme": "bougie",
+"louange": [
+"King of Kings",
+"Hillsong Worship"
+]
+},
+"349": {
+"med": {
+"ouverture": [
+"Il y a des nuits qui semblent sans fin. On ne voit plus l'horizon, on oublie à quoi ressemble la lumière.",
+"Tu es peut-être assis dans les ténèbres."
+],
+"ancrage": "Écoute ce que Zacharie a chanté à la naissance de son fils :",
+"image": "Le soleil levant ne demande pas la permission pour se lever. Il monte, et la nuit recule. Ainsi Dieu nous a visités d'en haut.",
+"invitation": "Alors demain matin, regarde le lever du soleil, et dis : le Soleil levant m'a visité.",
+"temoin": "Pense à Zacharie, muet pendant neuf mois pour n'avoir pas cru. Le jour où sa bouche s'est ouverte, il a chanté le soleil levant. Son silence avait préparé son chant.",
+"envoi": "{nom}, le Soleil levant te visite. La nuit recule."
+},
+"priere_adresse": "Soleil levant,",
+"prieres": [
+"Visite-moi dans mes ténèbres.",
+"Éclaire ceux qui sont dans l'ombre de la mort.",
+"Dirige mes pas dans le chemin de la paix.",
+"Que ma bouche s'ouvre pour Te louer."
+],
+"ambiance": "esperance",
+"theme": "lumiere",
+"louange": [
+"Light of the World",
+"Lauren Daigle"
+]
+},
+"350": {
+"med": {
+"ouverture": [
+"On subit parfois des décisions venues de loin. Une loi, une crise économique, une mutation, un déplacement forcé.",
+"Tu te sens peut-être ballotté par des forces que tu ne contrôles pas."
+],
+"ancrage": "Écoute comment commence le récit de Noël :",
+"image": "Un empereur à Rome signe un décret. Il ne pense qu'aux impôts. Il ne sait pas qu'il accomplit une prophétie vieille de sept siècles : le Messie naîtra à Bethléhem.",
+"invitation": "Alors aujourd'hui, remets-Moi une décision subie, en croyant que Je peux m'en servir.",
+"temoin": "Pense à Joseph et Marie, obligés de marcher des jours jusqu'à Bethléhem, Marie enceinte jusqu'au cou. Ce voyage forcé les a conduits exactement là où le Messie devait naître.",
+"envoi": "{nom}, même les décrets des puissants servent Mes plans. Je suis au contrôle."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Je Te remets ce que je subis.",
+"Merci parce que rien n'échappe à Ta souveraineté.",
+"Fais servir mes déplacements à Ton plan.",
+"Je marche avec confiance vers ma Bethléhem."
+],
+"ambiance": "paix",
+"theme": "chemin",
+"louange": [
+"Sovereign",
+"Chris Tomlin"
+]
+},
+"351": {
+"med": {
+"ouverture": [
+"On pense parfois que l'Évangile est pour certains peuples, certaines cultures, certaines langues.",
+"Tu te demandes peut-être si Jésus est aussi pour ton peuple."
+],
+"ancrage": "Écoute la promesse faite par Ésaïe :",
+"image": "Une lampe posée au sommet d'une colline éclaire tous les villages alentour, sans choisir lesquels. Jésus est la lumière des nations.",
+"invitation": "Alors prie aujourd'hui pour un peuple de ton pays ou d'ailleurs qui n'a pas encore entendu l'Évangile.",
+"temoin": "Pense aux mages venus d'Orient, des étrangers, des païens. Ils ont été parmi les premiers à adorer l'enfant. La lumière les avait trouvés de loin.",
+"envoi": "{nom}, Je suis la lumière des nations. Ton peuple aussi est dans Ma lumière."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Tu es la lumière des nations.",
+"Éclaire chaque peuple de mon pays.",
+"Porte Ton salut jusqu'aux extrémités de la terre.",
+"Fais de moi un porteur de Ta lumière."
+],
+"ambiance": "noel",
+"theme": "nuit",
+"louange": [
+"Light of the World",
+"Tim Hughes"
+]
+},
+"352": {
+"med": {
+"ouverture": [
+"Noël est souvent saturé. Les courses, les visites, les dépenses, les obligations. Il ne reste plus de place.",
+"Ton cœur est peut-être une hôtellerie pleine."
+],
+"ancrage": "Écoute ce que dit Luc :",
+"image": "Le Roi du monde naît dans une mangeoire, parce qu'il n'y avait pas de place. Personne n'a fermé la porte par méchanceté. C'était juste plein.",
+"invitation": "Alors fais aujourd'hui de la place : annule une chose, libère un moment, pour accueillir Jésus.",
+"temoin": "Pense à l'aubergiste sans nom. Il n'avait pas de chambre, mais il a offert l'étable. Ce n'était pas grand-chose. C'est là que le Fils de Dieu est né.",
+"envoi": "{nom}, fais-Moi de la place. Même une étable Me suffit."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Pardonne-moi pour l'hôtellerie pleine de mon cœur.",
+"Je fais de la place pour Toi.",
+"Viens, même dans l'étable de ma vie.",
+"Que ce Noël ne soit pas trop plein pour Toi."
+],
+"ambiance": "noel",
+"theme": "bougie",
+"louange": [
+"Away in a Manger",
+"Chant de Noël"
+]
+},
+"353": {
+"bilan": {
+"ouverture": [
+"Quatrième et dernier dimanche de l'Avent. Le nom de Jésus, le Fils du Très-Haut, le soleil levant, la lumière des nations, la place à faire.",
+"Noël est dans quelques jours. Ton cœur est-il prêt ?"
+],
+"envoi": "{nom}, la lumière vient. Elle vient pour toi."
+},
+"priere_adresse": "Emmanuel,",
+"prieres": [
+"Merci pour ces quatre semaines d'Avent.",
+"Fais de la place dans mon cœur.",
+"Que la lumière de Noël éclaire ma maison.",
+"Viens, Seigneur Jésus."
+],
+"ambiance": "noel",
+"theme": "bougie",
+"louange": [
+"O Holy Night",
+"Chant de Noël"
+]
+},
+"354": {
+"med": {
+"ouverture": [
+"On lit l'Ancien Testament comme un vieux livre sans lien avec Noël. Des lois, des guerres, des prophètes compliqués.",
+"Tu ne vois peut-être pas que tout pointait vers ce moment."
+],
+"ancrage": "Écoute ce que Pierre écrit des prophètes :",
+"image": "Les prophètes ressemblent à des guetteurs sur une colline, qui voyaient venir de loin un voyageur. Ils ne savaient pas l'heure exacte, mais ils savaient qu'il viendrait.",
+"invitation": "Alors relis aujourd'hui une prophétie de Noël : Michée 5:1 ou Ésaïe 9:5, et émerveille-toi.",
+"temoin": "Pense à Siméon et Anne, au Temple, qui avaient lu et relu les prophètes. Ils ont reconnu l'enfant parmi des dizaines d'autres bébés présentés ce jour-là.",
+"envoi": "{nom}, les prophètes ont annoncé ce que tu vis. Toute l'Écriture parle de Moi."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Merci pour la fidélité des prophètes.",
+"Ouvre mes yeux sur Ta grande histoire.",
+"Que je reconnaisse Jésus dans toute l'Écriture.",
+"Je m'émerveille de Ton plan."
+],
+"ambiance": "adoration",
+"theme": "nuit",
+"louange": [
+"Ancient Words",
+"Michael W. Smith"
+]
+},
+"355": {
+"med": {
+"ouverture": [
+"On pense que Dieu se révèle d'abord aux importants. Aux rois, aux prêtres, aux savants.",
+"Tu te sens peut-être trop ordinaire pour recevoir une visite du ciel."
+],
+"ancrage": "Écoute à qui la bonne nouvelle a été annoncée en premier :",
+"image": "Des bergers, travailleurs de nuit, mal considérés, qui sentaient la bête. C'est à eux que le ciel s'est ouvert en premier.",
+"invitation": "Alors aujourd'hui, crois que Dieu peut te visiter dans ton travail ordinaire, même de nuit.",
+"temoin": "Pense aux bergers qui gardaient leurs troupeaux. Ils sont allés en hâte à Bethléhem, ont trouvé l'enfant, puis sont repartis en glorifiant Dieu. Ils sont devenus les premiers témoins de Noël.",
+"envoi": "{nom}, la bonne nouvelle est d'abord pour les humbles. Elle est pour toi."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Merci de visiter les humbles.",
+"Ouvre le ciel au-dessus de mon travail ordinaire.",
+"Que je coure vers Toi comme les bergers.",
+"Que je repartes en Te glorifiant."
+],
+"ambiance": "noel",
+"theme": "nuit",
+"louange": [
+"While Shepherds Watched Their Flocks",
+"Chant de Noël"
+]
+},
+"356": {
+"med": {
+"ouverture": [
+"La peur accompagne souvent les grandes nouvelles. On a peur de ce qui change, de ce qui dérange, de ce qui demande.",
+"Tu as peut-être peur, même devant une bonne nouvelle."
+],
+"ancrage": "Écoute ce que l'ange a dit aux bergers :",
+"image": "La gloire du Seigneur a resplendi, et les bergers ont été saisis d'une grande frayeur. Le premier mot du ciel a été : ne craignez point.",
+"invitation": "Alors aujourd'hui, à chaque peur, réponds par la bonne nouvelle : un Sauveur m'est né.",
+"temoin": "Pense aux bergers, tremblant dans la lumière. L'ange ne les a pas grondés pour leur peur. Il leur a donné une nouvelle plus grande que leur peur.",
+"envoi": "{nom}, ne crains point. La nouvelle que Je t'apporte est une grande joie."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Ôte la peur qui accompagne mes grandes nouvelles.",
+"Remplis-moi de la grande joie de Noël.",
+"Que cette joie soit pour tout mon peuple.",
+"Je ne crains plus, car un Sauveur est né."
+],
+"ambiance": "noel",
+"theme": "lumiere",
+"louange": [
+"Hark! The Herald Angels Sing",
+"Chant de Noël"
+]
+},
+"357": {
+"med": {
+"ouverture": [
+"On cherche la paix partout. Dans les accords politiques, dans les vacances, dans le calme d'une soirée.",
+"Tu as peut-être cherché la paix sans la trouver."
+],
+"ancrage": "Écoute ce que Michée annonce :",
+"image": "Michée ne dit pas : il apportera la paix. Il dit : il sera lui-même la paix. La paix n'est pas un objet que Je donne, c'est Moi.",
+"invitation": "Alors aujourd'hui, cherche-Moi Moi, plutôt que la paix. Elle viendra avec Moi.",
+"temoin": "Pense aux disciples, qui ont vécu trois ans avec Moi au milieu des menaces et des tempêtes. Ils ont connu la paix, non parce que tout était calme, mais parce que J'étais là.",
+"envoi": "{nom}, Je suis ta paix. Pas une paix qui dépend des circonstances, une paix qui est une Personne."
+},
+"priere_adresse": "Prince de paix,",
+"prieres": [
+"Tu es ma paix.",
+"Viens habiter ma maison et mon cœur.",
+"Donne la paix à mon pays et à ma famille.",
+"Que je Te cherche, Toi, plus que la paix."
+],
+"ambiance": "paix",
+"theme": "bougie",
+"louange": [
+"Prince of Peace",
+"Hillsong United"
+]
+},
+"358": {
+"med": {
+"ouverture": [
+"La veille de Noël, tout le monde s'agite. Les derniers préparatifs, les courses, les plats, les visites.",
+"Tu risques peut-être de manquer l'essentiel au milieu de tout cela."
+],
+"ancrage": "Écoute l'annonce de l'ange :",
+"image": "Aujourd'hui. Pas hier, pas un jour lointain. Le ciel parle au présent. Le Sauveur est né aujourd'hui, pour toi.",
+"invitation": "Alors ce soir, avant la fête, prends dix minutes seul, en silence, pour accueillir Celui qui vient.",
+"temoin": "Pense à Marie, la nuit de la naissance, épuisée et émerveillée. Pendant que les bergers racontaient tout ce qu'ils avaient vu, elle gardait tout dans son cœur.",
+"envoi": "{nom}, aujourd'hui, un Sauveur t'est né. Il est le Christ, le Seigneur."
+},
+"priere_adresse": "Emmanuel,",
+"prieres": [
+"Aujourd'hui, Tu es né pour moi.",
+"Calme l'agitation de mes préparatifs.",
+"Que je garde tout dans mon cœur comme Marie.",
+"Je T'accueille, Sauveur du monde."
+],
+"ambiance": "noel",
+"theme": "nuit",
+"louange": [
+"Silent Night",
+"Chant de Noël"
+]
+},
+"359": {
+"med": {
+"ouverture": [
+"Joyeux Noël. Aujourd'hui, Dieu n'est plus une idée lointaine, une force mystérieuse, un juge distant.",
+"Tu te demandes peut-être ce que Noël change vraiment pour toi."
+],
+"ancrage": "Écoute comment Jean raconte Noël :",
+"image": "La Parole a été faite chair. Dieu a pris un corps, des mains de bébé, une voix qui pleure. Il a planté Sa tente au milieu de nous, dans notre quartier.",
+"invitation": "Alors aujourd'hui, au milieu de la fête, regarde chaque visage et souviens-toi : Dieu s'est fait homme pour habiter avec nous.",
+"temoin": "Pense à Marie qui tenait dans ses bras le Créateur du monde, tout petit, dépendant d'elle. Elle a dû Le nourrir, Le changer, Le bercer. Dieu s'était fait si proche.",
+"envoi": "{nom}, Joyeux Noël. Je suis venu habiter parmi vous. Je suis venu habiter avec toi."
+},
+"priere_adresse": "Emmanuel,",
+"prieres": [
+"Gloire à Toi, Parole faite chair.",
+"Merci d'être venu habiter parmi nous.",
+"Habite ma maison, ma famille, ma vie.",
+"Joyeux Noël, Seigneur Jésus."
+],
+"ambiance": "noel",
+"theme": "bougie",
+"louange": [
+"Il est né, le divin Enfant",
+"Chant de Noël"
+]
+},
+"360": {
+"bilan": {
+"ouverture": [
+"Le lendemain de Noël. Les anges ont chanté gloire à Dieu et paix sur la terre.",
+"Fais ton bilan de cette semaine sainte de l'Avent. Qu'est-ce qui est né en toi ?"
+],
+"envoi": "{nom}, gloire à Dieu au plus haut des cieux, et paix sur la terre. Paix dans ta vie."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Gloire à Toi au plus haut des cieux.",
+"Paix sur la terre, paix dans ma famille.",
+"Merci pour ce Noël.",
+"Garde vivant ce qui est né en moi."
+],
+"ambiance": "noel",
+"theme": "lumiere",
+"louange": [
+"Go Tell It on the Mountain",
+"Chant traditionnel"
+]
+},
+"361": {
+"med": {
+"ouverture": [
+"On cherche parfois Dieu au mauvais endroit. Dans les palais, chez les puissants, dans les lieux attendus.",
+"Tu as peut-être suivi une étoile sans savoir où elle mène."
+],
+"ancrage": "Écoute ce qui est arrivé aux mages :",
+"image": "Des étrangers venus de loin ont suivi une étoile pendant des mois. Ils sont d'abord allés au palais d'Hérode. L'étoile les a conduits ailleurs : dans une maison simple.",
+"invitation": "Alors aujourd'hui, suis ton étoile, même si elle te conduit loin de ce que tu attendais.",
+"temoin": "Pense aux mages, savants, riches, étrangers. En voyant l'enfant, ils se sont prosternés et ont ouvert leurs trésors : or, encens et myrrhe. Ils sont repartis par un autre chemin.",
+"envoi": "{nom}, ceux qui Me cherchent Me trouvent. Et après Moi, on rentre toujours par un autre chemin."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Je veux Te chercher comme les mages.",
+"Conduis-moi par Ton étoile.",
+"Je T'offre mes trésors.",
+"Fais-moi rentrer par un autre chemin."
+],
+"ambiance": "joie",
+"theme": "nuit",
+"louange": [
+"We Three Kings",
+"Chant de Noël"
+]
+},
+"362": {
+"med": {
+"ouverture": [
+"On attend parfois toute une vie la même chose. Une réponse, une promesse, une rencontre.",
+"Tu te demandes peut-être si tu verras ce que tu attends."
+],
+"ancrage": "Écoute ce qu'a dit le vieux Siméon :",
+"image": "Un vieil homme tient un bébé de quarante jours. Il a attendu toute sa vie ce moment. Et il dit : maintenant, je peux partir en paix.",
+"invitation": "Alors aujourd'hui, regarde ce que tu as vu de Dieu cette année, et dis : mes yeux ont vu Ton salut.",
+"temoin": "Pense à Siméon, homme juste et pieux, à qui l'Esprit avait promis qu'il ne mourrait pas avant de voir le Christ. Poussé par l'Esprit, il est venu au Temple le bon jour, à la bonne heure.",
+"envoi": "{nom}, tes yeux ont vu Mon salut cette année. Repose-toi en paix."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Mes yeux ont vu Ton salut.",
+"Merci pour tout ce que j'ai vu de Toi cette année.",
+"Que je parte en paix dans l'année nouvelle.",
+"Tu es la lumière des nations."
+],
+"ambiance": "paix",
+"theme": "priere",
+"louange": [
+"Nunc Dimittis",
+"Cantique de Siméon"
+]
+},
+"363": {
+"med": {
+"ouverture": [
+"La fin d'année est un temps de bilan. On compte les réussites, les échecs, les pertes, les gains.",
+"Tu regardes peut-être en arrière avec un mélange de fatigue et de reconnaissance."
+],
+"ancrage": "Écoute ce que Samuel a dit en dressant une pierre :",
+"image": "Jusqu'ici. Ce petit mot regarde en arrière avec gratitude et en avant avec confiance. Celui qui a secouru jusqu'ici continuera.",
+"invitation": "Alors dresse aujourd'hui ta pierre de l'année : écris « jusqu'ici l'Éternel m'a secouru », et liste trois secours.",
+"temoin": "Pense à Samuel, après une victoire inespérée sur les Philistins. Il a dressé une pierre entre Mitspa et Schen et l'a appelée Ében-Ézer. Chaque passant s'en souviendrait.",
+"envoi": "{nom}, jusqu'ici Je t'ai secouru. Et Je continuerai."
+},
+"priere_adresse": "Éternel,",
+"prieres": [
+"Jusqu'ici Tu m'as secouru.",
+"Merci pour chaque secours de cette année.",
+"Je dresse ma pierre de reconnaissance.",
+"Je Te confie l'année qui vient."
+],
+"ambiance": "adoration",
+"theme": "montagne",
+"louange": [
+"Come Thou Fount of Every Blessing",
+"Hymne"
+]
+},
+"364": {
+"med": {
+"ouverture": [
+"L'année a commencé avec une promesse : voici, je vais faire une chose nouvelle. Elle se termine avec une autre.",
+"Tu te demandes peut-être ce que l'année qui vient te réserve."
+],
+"ancrage": "Écoute Celui qui est assis sur le trône :",
+"image": "Le livre de l'année se referme, mais l'auteur n'a pas posé Sa plume. Il commence un nouveau chapitre, et Il dit : toutes choses nouvelles.",
+"invitation": "Alors écris aujourd'hui une prière pour l'année qui vient, et remets-la entre Mes mains.",
+"temoin": "Pense à Jean, exilé sur l'île de Patmos, vieux, seul, persécuté. C'est là qu'il a vu le ciel ouvert et entendu cette promesse pour toute l'histoire.",
+"envoi": "{nom}, voici, Je fais toutes choses nouvelles. Y compris ton année qui vient."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Merci pour l'année qui s'achève.",
+"Je T'ouvre l'année qui vient.",
+"Fais toutes choses nouvelles dans ma vie.",
+"Je crois en Tes promesses pour demain."
+],
+"ambiance": "esperance",
+"theme": "lumiere",
+"louange": [
+"All Things New",
+"Elevation Worship"
+]
+},
+"365": {
+"med": {
+"ouverture": [
+"Dernier jour de l'année. Trois cent soixante-cinq matins. Tu es venu certains jours avec joie, d'autres avec fatigue, d'autres pas du tout.",
+"Peut-être que tu te demandes si tu as été assez fidèle."
+],
+"ancrage": "Écoute Ma dernière parole de l'année, comme une lettre que tu garderas :",
+"image": "Un amour éternel n'a pas de date d'expiration. Il ne s'arrête pas le 31 décembre, il ne recommence pas le 1er janvier. Il continue, simplement.",
+"invitation": "Alors ce soir, avant de dormir, relis une page de ton journal de l'année, et remercie.",
+"temoin": "Pense à Jérémie, qui a prononcé ces mots à un peuple en exil, au milieu des ruines. Je t'aime d'un amour éternel. C'était vrai alors, c'est vrai pour toi ce soir.",
+"envoi": "{nom}, Je t'aime d'un amour éternel. Ce carnet se termine, Mon amour pour toi, jamais."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Merci pour chaque matin de cette année.",
+"Merci pour Ton amour éternel.",
+"Garde dans mon cœur ce que Tu as semé.",
+"Je commence l'année nouvelle dans Tes bras."
+],
+"ambiance": "adoration",
+"theme": "lumiere",
+"louange": [
+"Goodness of God",
+"Bethel Music"
+]
+}
+}

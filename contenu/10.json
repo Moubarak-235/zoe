@@ -1,0 +1,788 @@
+{
+"274": {
+"med": {
+"ouverture": [
+"On sème toute une année sans toujours voir le résultat. Des prières, des efforts, des larmes, des gestes d'amour.",
+"Tu te demandes peut-être si tout cela a servi à quelque chose."
+],
+"ancrage": "Écoute la promesse de Paul pour cette dernière saison de l'année :",
+"image": "En octobre, au Tchad, les champs de mil jaunissent. Les épis se courbent sous le poids des grains. Ce qui a été semé dans la boue de juin se récolte maintenant.",
+"invitation": "Alors lève les yeux aujourd'hui et cherche un épi mûr dans ta vie : un fruit de ce que tu as semé cette année.",
+"temoin": "Pense à Joseph en Égypte, qui avait engrangé le blé pendant sept années d'abondance. Quand la famine est venue, il a nourri des nations entières.",
+"envoi": "{nom}, c'est le temps de la moisson. Tu récolteras, parce que tu ne t'es pas lassé."
+},
+"priere_adresse": "Seigneur de la moisson,",
+"prieres": [
+"Merci pour tout ce que j'ai semé cette année.",
+"Ouvre mes yeux sur les épis déjà mûrs.",
+"Donne-moi la joie de la récolte.",
+"Que cette saison soit remplie de reconnaissance."
+],
+"ambiance": "joie",
+"theme": "moisson",
+"louange": [
+"Thank You Lord",
+"Don Moen"
+]
+},
+"275": {
+"med": {
+"ouverture": [
+"On pense souvent que la moisson, c'est pour plus tard. Quand on sera prêt, formé, plus mûr.",
+"Tu ne vois peut-être pas les champs déjà mûrs autour de toi."
+],
+"ancrage": "Écoute ce que J'ai dit à Mes disciples près du puits de Samarie :",
+"image": "Les disciples parlaient de nourriture. Moi, Je voyais arriver toute une ville, attirée par le témoignage d'une seule femme. Les champs blanchissaient déjà.",
+"invitation": "Alors lève les yeux aujourd'hui sur les personnes autour de toi. Qui est prêt à entendre ?",
+"temoin": "Pense à la Samaritaine, qui a laissé sa cruche au puits pour courir en ville. Une femme rejetée est devenue la première évangéliste de Samarie.",
+"envoi": "{nom}, lève les yeux. Les champs sont déjà prêts autour de toi."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Ouvre mes yeux sur les champs prêts autour de moi.",
+"Montre-moi qui est prêt à entendre.",
+"Donne-moi l'audace de la Samaritaine.",
+"Envoie des ouvriers dans Ta moisson."
+],
+"ambiance": "joie",
+"theme": "moisson",
+"louange": [
+"Send Me",
+"Jenn Johnson"
+]
+},
+"276": {
+"bilan": {
+"ouverture": [
+"Deux jours dans la saison de la moisson. Tu as levé les yeux sur la récolte de ta vie, et sur les champs prêts autour de toi.",
+"Reste attentif. Les épis mûrs se voient quand on les cherche."
+],
+"envoi": "{nom}, nous moissonnerons au temps convenable. Ce temps est venu."
+},
+"priere_adresse": "Seigneur de la moisson,",
+"prieres": [
+"Merci pour cette saison qui commence.",
+"Rends-moi attentif aux fruits.",
+"Prépare mon cœur à récolter.",
+"Je Te rends grâce d'avance."
+],
+"ambiance": "joie",
+"theme": "moisson",
+"louange": [
+"Give Thanks",
+"Don Moen"
+]
+},
+"277": {
+"med": {
+"ouverture": [
+"On aimerait que chaque effort porte du fruit. Mais la vie nous apprend que beaucoup de semences se perdent.",
+"Tu as peut-être semé sans voir de résultat."
+],
+"ancrage": "Écoute la parabole du semeur :",
+"image": "Le semeur de la parabole ne trie pas le sol avant de jeter la graine. Il sème largement, généreusement, partout. Il sait que la bonne terre rendra au centuple.",
+"invitation": "Alors sème aujourd'hui largement, sans calculer où la graine tombera.",
+"temoin": "Pense à Paul, qui a prêché à Athènes devant des philosophes moqueurs. La plupart ont ri. Quelques-uns ont cru, dont Denys et une femme nommée Damaris. Il avait semé largement.",
+"envoi": "{nom}, sème généreusement. Une partie tombera dans la bonne terre."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Apprends-moi à semer largement.",
+"Libère-moi du besoin de voir chaque résultat.",
+"Fais tomber ma semence dans la bonne terre.",
+"Merci pour le centuple que Tu promets."
+],
+"ambiance": "esperance",
+"theme": "moisson",
+"louange": [
+"Seasons",
+"Hillsong Worship"
+]
+},
+"278": {
+"med": {
+"ouverture": [
+"On entend parfois la Parole sans vraiment l'écouter. Un sermon, un verset, et quelques minutes plus tard, c'est oublié.",
+"Ton cœur ressemble peut-être à un chemin battu."
+],
+"ancrage": "Écoute ce que J'ai expliqué du bord du chemin :",
+"image": "Sur un chemin de terre battue, la graine reste en surface. Les oiseaux la voient et la mangent avant qu'elle ne germe.",
+"invitation": "Alors aujourd'hui, après avoir lu, prends une minute pour redire le verset avec tes mots. Enfouis-le.",
+"temoin": "Pense à Marie, la mère de Jésus, qui gardait toutes ces choses et les méditait dans son cœur. Elle ne laissait pas la Parole en surface.",
+"envoi": "{nom}, ne laisse pas Ma Parole sur le chemin. Garde-la et médite-la."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Ameublis la terre dure de mon cœur.",
+"Que Ta Parole ne reste pas en surface.",
+"Garde-la des oiseaux qui viennent la voler.",
+"Apprends-moi à méditer comme Marie."
+],
+"ambiance": "intimite",
+"theme": "chemin",
+"louange": [
+"Ancient Words",
+"Michael W. Smith"
+]
+},
+"279": {
+"med": {
+"ouverture": [
+"On peut recevoir la Parole avec un grand enthousiasme. Un culte puissant, une conférence, une émotion forte. Puis la difficulté arrive, et tout s'évapore.",
+"Ta foi a peut-être manqué de racines."
+],
+"ancrage": "Écoute ce que J'ai dit du sol pierreux :",
+"image": "Sur un sol pierreux, la graine germe vite, parce que la terre est mince et chaude. Mais au premier soleil fort, la plante sèche. Elle n'avait pas de racines.",
+"invitation": "Alors aujourd'hui, approfondis une seule chose : une habitude de prière, un passage de la Bible, une relation de foi.",
+"temoin": "Pense à la foule du dimanche des Rameaux, qui criait hosanna avec enthousiasme. Cinq jours plus tard, une partie criait : crucifie-le. L'émotion n'avait pas de racines.",
+"envoi": "{nom}, Je veux une foi qui dure, pas seulement une émotion. Laisse tes racines descendre."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Garde ma foi d'être seulement émotionnelle.",
+"Fais descendre mes racines en Toi.",
+"Que je tienne quand vient l'épreuve.",
+"Donne-moi une foi profonde."
+],
+"ambiance": "force",
+"theme": "desert",
+"louange": [
+"Deep Roots",
+"Kim Walker-Smith"
+]
+},
+"280": {
+"med": {
+"ouverture": [
+"Les épines ne tuent pas la plante d'un coup. Elles poussent à côté, lentement, et finissent par l'étouffer.",
+"Tes soucis prennent peut-être toute la place."
+],
+"ancrage": "Écoute ce que J'ai dit des épines :",
+"image": "Les soucis d'argent, de travail, d'avenir ressemblent à des épines qui poussent plus vite que le bon grain. Il faut désherber régulièrement.",
+"invitation": "Alors arrache aujourd'hui une épine : un souci que tu Me remets, ou une distraction que tu coupes.",
+"temoin": "Pense au jeune homme riche, venu Me demander comment avoir la vie éternelle. Il avait tout pour bien faire. Ses richesses l'ont étouffé, et il est reparti triste.",
+"envoi": "{nom}, ne laisse pas les épines étouffer Ma Parole. Désherbe ton cœur."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Tu vois les épines qui m'étouffent.",
+"Aide-moi à arracher mes soucis.",
+"Libère-moi de la séduction des richesses.",
+"Que Ta Parole grandisse librement en moi."
+],
+"ambiance": "paix",
+"theme": "chemin",
+"louange": [
+"Seek Ye First",
+"Karen Lafferty"
+]
+},
+"281": {
+"med": {
+"ouverture": [
+"Après les mauvais terrains, on peut se décourager. Est-ce que j'ai jamais été une bonne terre ?",
+"Tu doutes peut-être de pouvoir porter du fruit."
+],
+"ancrage": "Écoute ce que J'ai dit de la bonne terre :",
+"image": "Cent, soixante, trente. Pas tout le monde au même rendement. Mais toute bonne terre porte du fruit, chacune selon sa mesure.",
+"invitation": "Alors aujourd'hui, ne te compare pas au rendement des autres. Porte ton fruit, à ta mesure.",
+"temoin": "Pense à Lydie, marchande de pourpre à Philippes. Le Seigneur a ouvert son cœur pour qu'elle soit attentive. Elle a cru, a été baptisée, et sa maison est devenue la première église d'Europe.",
+"envoi": "{nom}, tu peux être une bonne terre. Cent, soixante ou trente : chaque fruit compte."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Fais de mon cœur une bonne terre.",
+"Que j'entende et que je comprenne Ta Parole.",
+"Libère-moi de la comparaison.",
+"Fais-moi porter du fruit à ma mesure."
+],
+"ambiance": "joie",
+"theme": "moisson",
+"louange": [
+"Fruitful",
+"Elevation Worship"
+]
+},
+"282": {
+"med": {
+"ouverture": [
+"On aime contrôler la croissance. Vérifier chaque jour, mesurer, s'inquiéter si rien ne bouge.",
+"Tu t'inquiètes peut-être de ce qui ne pousse pas assez vite."
+],
+"ancrage": "Écoute la parabole de la semence qui pousse toute seule :",
+"image": "Le semeur dort, se lève, vaque à ses occupations. Pendant ce temps, la graine germe et grandit sans qu'il sache comment. La croissance ne dépend pas de son inquiétude.",
+"invitation": "Alors aujourd'hui, fais ta part, puis dors en paix. Je fais pousser.",
+"temoin": "Pense à l'Église de Jérusalem après la mort d'Étienne, dispersée par la persécution. Les croyants fuyaient partout. Et partout où ils allaient, la semence germait.",
+"envoi": "{nom}, la semence pousse même quand tu dors. Je m'en occupe."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Je fais ma part, et je Te confie le reste.",
+"Libère-moi de l'inquiétude de la croissance.",
+"Fais pousser ce que j'ai semé.",
+"Donne-moi de dormir en paix."
+],
+"ambiance": "paix",
+"theme": "nuit",
+"louange": [
+"Rest on Us",
+"Upperroom"
+]
+},
+"283": {
+"bilan": {
+"ouverture": [
+"Le chemin, les pierres, les épines, la bonne terre. Cette semaine, tu as examiné le sol de ton cœur.",
+"Quel terrain as-tu reconnu en toi ? Lequel veux-tu labourer cette semaine ?"
+],
+"envoi": "{nom}, Je peux transformer n'importe quel sol en bonne terre."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Merci de m'avoir montré le sol de mon cœur.",
+"Laboure ce qui est dur, arrache ce qui étouffe.",
+"Fais de moi une bonne terre.",
+"Que je porte du fruit pour Toi."
+],
+"ambiance": "paix",
+"theme": "moisson",
+"louange": [
+"Good Grace",
+"Hillsong United"
+]
+},
+"284": {
+"med": {
+"ouverture": [
+"On veut souvent parler de Dieu aux autres avant d'avoir laissé Sa Parole travailler en soi.",
+"Tu sèmes peut-être chez les autres ce que tu n'as pas planté en toi."
+],
+"ancrage": "Écoute ce que dit le psalmiste :",
+"image": "On ne peut pas donner du mil qu'on n'a pas engrangé. Le grenier se remplit avant les jours de partage.",
+"invitation": "Alors serre aujourd'hui un verset dans ton cœur. Apprends-le par cœur, répète-le dans la journée.",
+"temoin": "Pense à Timothée, qui connaissait les Écritures depuis son enfance grâce à sa mère Eunice et sa grand-mère Loïs. Ce qui avait été serré dans son cœur l'a rendu capable d'enseigner.",
+"envoi": "{nom}, serre Ma Parole dans ton cœur. Elle te gardera et nourrira les autres."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Je serre Ta Parole dans mon cœur.",
+"Qu'elle me garde de pécher.",
+"Remplis mon grenier avant que je partage.",
+"Merci pour ceux qui m'ont transmis Ta Parole."
+],
+"ambiance": "intimite",
+"theme": "priere",
+"louange": [
+"Thy Word",
+"Amy Grant"
+]
+},
+"285": {
+"med": {
+"ouverture": [
+"On a peur des questions sur la foi. On ne sait pas quoi répondre, on craint de mal faire, alors on se tait.",
+"Tu évites peut-être les conversations sur Dieu."
+],
+"ancrage": "Écoute ce que Pierre demande :",
+"image": "On ne te demande pas d'avoir réponse à tout. On te demande de raconter pourquoi tu espères. Comme on raconte pourquoi on aime quelqu'un.",
+"invitation": "Alors prépare aujourd'hui en deux phrases la raison de ton espérance. Avec douceur et respect.",
+"temoin": "Pense à l'aveugle guéri, interrogé par les pharisiens. Il ne savait pas répondre à leurs questions théologiques. Il a simplement dit : je sais une chose, j'étais aveugle et maintenant je vois.",
+"envoi": "{nom}, tu n'as pas besoin de tout savoir. Raconte ce que tu sais."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Prépare-moi à rendre compte de mon espérance.",
+"Donne-moi des mots simples et vrais.",
+"Que je parle avec douceur et respect.",
+"Ôte la peur qui me fait taire."
+],
+"ambiance": "force",
+"theme": "communaute",
+"louange": [
+"Amazing Grace (My Chains Are Gone)",
+"Chris Tomlin"
+]
+},
+"286": {
+"med": {
+"ouverture": [
+"Une parole juste au mauvais moment peut blesser. Une parole simple au bon moment peut sauver.",
+"Tu te demandes peut-être quand et comment parler."
+],
+"ancrage": "Écoute la sagesse des Proverbes :",
+"image": "Des pommes d'or sur un plateau d'argent : la beauté n'est pas seulement dans le fruit, mais dans la manière de le présenter.",
+"invitation": "Alors demande-Moi aujourd'hui la parole juste, au bon moment, pour une personne précise.",
+"temoin": "Pense à Abigaïl, qui a su parler à David au bon moment, avec humilité et sagesse. Sa parole a arrêté un massacre.",
+"envoi": "{nom}, une parole dite à propos vaut de l'or. Je te la donnerai."
+},
+"priere_adresse": "Esprit Saint,",
+"prieres": [
+"Donne-moi la parole juste au bon moment.",
+"Garde-moi de parler trop tôt ou trop tard.",
+"Que mes mots soient comme de l'or.",
+"Apprends-moi à me taire quand il faut."
+],
+"ambiance": "paix",
+"theme": "chemin",
+"louange": [
+"Speak to Me",
+"Kari Jobe"
+]
+},
+"287": {
+"med": {
+"ouverture": [
+"On se sent parfois inutile dans l'œuvre de Dieu. On a semé, mais c'est un autre qui a récolté. On a arrosé, mais personne ne l'a remarqué.",
+"Tu te demandes peut-être si ta part compte."
+],
+"ancrage": "Écoute ce que Paul dit de lui et d'Apollos :",
+"image": "Dans un champ, celui qui laboure, celui qui sème, celui qui arrose et celui qui récolte sont tous nécessaires. Mais c'est la pluie de Dieu qui fait pousser.",
+"invitation": "Alors fais aujourd'hui ta part, quelle qu'elle soit, sans chercher qui recevra le mérite.",
+"temoin": "Pense à André, qui a amené son frère Pierre à Moi. Pierre est devenu le prédicateur de la Pentecôte. André est resté dans l'ombre. Mais sans lui, pas de Pierre.",
+"envoi": "{nom}, ta part compte, même si personne ne la voit. C'est Moi qui fais croître."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Merci pour la part que Tu me confies.",
+"Libère-moi du besoin de reconnaissance.",
+"Bénis ceux qui sèment et arrosent avec moi.",
+"C'est Toi qui fais croître."
+],
+"ambiance": "paix",
+"theme": "moisson",
+"louange": [
+"Heart of Worship",
+"Matt Redman"
+]
+},
+"288": {
+"med": {
+"ouverture": [
+"On compte souvent le nombre de personnes qui ont levé la main dans un culte. Mais une décision n'est pas encore un disciple.",
+"Tu te demandes peut-être ce que Je te demande vraiment."
+],
+"ancrage": "Écoute Ma dernière mission :",
+"image": "Un apprenti ne devient pas menuisier en un jour. Il reste aux côtés du maître, regarde, essaie, se trompe, recommence. Faire un disciple prend du temps.",
+"invitation": "Alors choisis aujourd'hui une personne à accompagner dans la foi, patiemment, sur la durée.",
+"temoin": "Pense à Paul et Timothée. Paul l'a pris avec lui, l'a formé, l'a envoyé, lui a écrit des lettres. Timothée est devenu un pasteur fidèle.",
+"envoi": "{nom}, va et fais des disciples. Je ne t'envoie pas seul."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Je reçois Ta mission.",
+"Montre-moi qui accompagner.",
+"Donne-moi la patience de former, pas seulement de parler.",
+"Envoie-moi vers les nations, à commencer par mon quartier."
+],
+"ambiance": "force",
+"theme": "chemin",
+"louange": [
+"Go",
+"Hillsong Worship"
+]
+},
+"289": {
+"med": {
+"ouverture": [
+"La mission fait peur. Les nations, les disciples, le monde entier. On se sent tout petit.",
+"Tu as peut-être peur d'être seul dans ce que Je te demande."
+],
+"ancrage": "Écoute comment se termine l'Évangile de Matthieu :",
+"image": "Un enfant qui traverse une rue dangereuse en tenant la main de son père ne regarde plus les voitures. Il sent la main.",
+"invitation": "Alors aujourd'hui, à chaque tâche, dis simplement : Tu es avec moi.",
+"temoin": "Pense à Josué devant le Jourdain en crue, avec tout un peuple derrière lui. Je lui ai dit : comme j'ai été avec Moïse, je serai avec toi. Les eaux se sont arrêtées.",
+"envoi": "{nom}, Je suis avec toi tous les jours, jusqu'à la fin du monde."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Merci d'être avec moi tous les jours.",
+"Que je sente Ta main dans ma mission.",
+"Chasse ma peur de la solitude.",
+"Je marche avec Toi jusqu'au bout."
+],
+"ambiance": "paix",
+"theme": "lumiere",
+"louange": [
+"With Me",
+"Housefires"
+]
+},
+"290": {
+"bilan": {
+"ouverture": [
+"Parole dans le cœur, espérance racontée, parole au bon moment, planteurs et arroseurs, disciples. Cette semaine, as-tu semé quelque chose ?",
+"Même une petite graine compte."
+],
+"envoi": "{nom}, va. Je suis avec toi tous les jours."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Merci pour les graines semées cette semaine.",
+"Arrose ce que j'ai semé.",
+"Donne-moi d'aller encore.",
+"Sois avec moi tous les jours."
+],
+"ambiance": "force",
+"theme": "lumiere",
+"louange": [
+"Here I Am, Lord",
+"Dan Schutte"
+]
+},
+"291": {
+"med": {
+"ouverture": [
+"On donne souvent avec prudence. Un peu, pas trop, au cas où on manquerait. On calcule.",
+"Tu donnes peut-être peu par peur."
+],
+"ancrage": "Écoute ce que Paul écrit :",
+"image": "Un paysan qui sème une poignée récolte une poignée. Celui qui sème le sac entier remplit le grenier.",
+"invitation": "Alors sème aujourd'hui un peu plus largement que d'habitude : ton temps, ton argent, ton attention.",
+"temoin": "Pense aux Macédoniens, pauvres et éprouvés, qui ont donné au-delà de leurs moyens pour aider l'église de Jérusalem. Paul les citait en exemple.",
+"envoi": "{nom}, celui qui sème abondamment moissonnera abondamment."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Libère-moi de la peur de manquer.",
+"Apprends-moi à semer abondamment.",
+"Bénis ce que je donne.",
+"Que je moissonne pour Ta gloire."
+],
+"ambiance": "joie",
+"theme": "moisson",
+"louange": [
+"Gratitude",
+"Brandon Lake"
+]
+},
+"292": {
+"med": {
+"ouverture": [
+"On peut donner en soupirant. Parce qu'on se sent obligé, parce qu'on a peur du regard des autres.",
+"Tu donnes peut-être sans joie."
+],
+"ancrage": "Écoute ce que Paul ajoute :",
+"image": "Un cadeau offert avec un sourire et le même cadeau jeté sur la table n'ont pas la même valeur. La joie fait partie du don.",
+"invitation": "Alors donne aujourd'hui quelque chose, même petit, avec un vrai sourire.",
+"temoin": "Pense à Marie de Béthanie, qui a brisé un vase de parfum très cher sur Mes pieds. Elle l'a fait avec amour, sans calcul. J'ai dit qu'on raconterait son geste partout.",
+"envoi": "{nom}, J'aime celui qui donne avec joie."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Donne-moi un cœur joyeux qui donne.",
+"Libère-moi de la contrainte et de la tristesse.",
+"Que mon don soit un acte d'amour.",
+"Merci pour tout ce que Tu m'as donné."
+],
+"ambiance": "joie",
+"theme": "communaute",
+"louange": [
+"Give Thanks",
+"Don Moen"
+]
+},
+"293": {
+"med": {
+"ouverture": [
+"On mesure souvent la générosité à la taille du don. Les grosses sommes impressionnent, les petites passent inaperçues.",
+"Tu as peut-être honte du peu que tu peux donner."
+],
+"ancrage": "Écoute ce que J'ai dit en regardant le tronc du Temple :",
+"image": "Deux petites pièces, presque rien. Mais c'était tout ce qu'elle avait pour vivre. Je ne regarde pas la somme, Je regarde ce qui reste après le don.",
+"invitation": "Alors aujourd'hui, donne ce que tu peux, sans honte. Ton petit compte à Mes yeux.",
+"temoin": "Pense à cette veuve sans nom. Les riches donnaient de leur superflu. Elle a donné de son nécessaire. J'ai appelé Mes disciples pour qu'ils la regardent.",
+"envoi": "{nom}, Je ne mesure pas ton don à sa taille, mais à ton cœur."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Je T'offre ce que j'ai, même si c'est peu.",
+"Libère-moi de la honte de mon petit.",
+"Donne-moi la confiance de cette veuve.",
+"Merci de regarder mon cœur."
+],
+"ambiance": "paix",
+"theme": "priere",
+"louange": [
+"All I Have Is Christ",
+"Sovereign Grace"
+]
+},
+"294": {
+"med": {
+"ouverture": [
+"Notre monde promet le bonheur dans ce qu'on reçoit. Le nouveau téléphone, la promotion, les cadeaux.",
+"Tu cherches peut-être ton bonheur au mauvais endroit."
+],
+"ancrage": "Écoute la parole que Paul a rappelée :",
+"image": "Celui qui offre un repas à un ami affamé repart souvent plus heureux que l'ami qui a mangé. Le bonheur de donner nourrit autrement.",
+"invitation": "Alors fais aujourd'hui l'expérience : donne quelque chose sans rien attendre, et observe ton cœur.",
+"temoin": "Pense à Zachée, qui a donné la moitié de ses biens aux pauvres le jour où Je suis entré chez lui. Il n'a jamais été aussi heureux.",
+"envoi": "{nom}, il y a plus de bonheur à donner qu'à recevoir. Goûte-le."
+},
+"priere_adresse": "Seigneur Jésus,",
+"prieres": [
+"Apprends-moi le bonheur de donner.",
+"Libère-moi de chercher mon bonheur dans ce que je reçois.",
+"Montre-moi à qui donner aujourd'hui.",
+"Que mon cœur se réjouisse en donnant."
+],
+"ambiance": "joie",
+"theme": "communaute",
+"louange": [
+"Happy Day",
+"Tim Hughes"
+]
+},
+"295": {
+"med": {
+"ouverture": [
+"On a peur que donner nous appauvrisse. On garde, on stocke, on protège.",
+"Tu crains peut-être de manquer si tu donnes."
+],
+"ancrage": "Écoute ce que J'ai promis :",
+"image": "Au marché, le vendeur généreux remplit la mesure, la tasse, la secoue pour tasser, et en rajoute jusqu'à ce que ça déborde. C'est ainsi que Dieu rend.",
+"invitation": "Alors donne aujourd'hui avec confiance. Ta mesure te sera rendue débordante.",
+"temoin": "Pense à la veuve de Sarepta, qui a donné son dernier pain au prophète. Sa jarre de farine ne s'est plus vidée pendant toute la famine.",
+"envoi": "{nom}, donne, et il te sera donné une bonne mesure qui déborde."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Je donne avec confiance.",
+"Libère-moi de la peur de manquer.",
+"Remplis ma mesure selon Ta promesse.",
+"Que je sois généreux comme Toi."
+],
+"ambiance": "joie",
+"theme": "moisson",
+"louange": [
+"More Than Enough",
+"Chris Tomlin"
+]
+},
+"296": {
+"med": {
+"ouverture": [
+"On parle de « mon argent », « mon temps », « mon talent ». Comme si tout nous appartenait.",
+"Tu gères peut-être ta vie comme un propriétaire, pas comme un intendant."
+],
+"ancrage": "Écoute ce que dit Pierre :",
+"image": "Un intendant gère une plantation qui n'est pas la sienne. Il la soigne bien, parce qu'il sait que le maître reviendra.",
+"invitation": "Alors regarde aujourd'hui une de tes ressources et demande-Moi : comment veux-Tu que je la gère ?",
+"temoin": "Pense à Joseph, intendant de la maison de Potiphar, puis de la prison, puis de toute l'Égypte. Fidèle à chaque niveau, parce qu'il savait que tout appartenait à Dieu.",
+"envoi": "{nom}, tout ce que tu as Me appartient. Gère-le avec amour."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Tout ce que j'ai T'appartient.",
+"Apprends-moi à être un bon intendant.",
+"Que je gère mon temps, mon argent et mes dons pour Toi.",
+"Que je sois trouvé fidèle à Ton retour."
+],
+"ambiance": "paix",
+"theme": "chemin",
+"louange": [
+"I Surrender All",
+"Hymne"
+]
+},
+"297": {
+"bilan": {
+"ouverture": [
+"Semer abondamment, donner avec joie, les deux pites, le bonheur de donner, la bonne mesure, l'intendant. Cette semaine, ta générosité a été mise à l'épreuve.",
+"Qu'as-tu donné ? Comment ton cœur l'a-t-il vécu ?"
+],
+"envoi": "{nom}, J'aime celui qui donne avec joie. Et J'aime te voir donner."
+},
+"priere_adresse": "Père,",
+"prieres": [
+"Merci pour tout ce que j'ai pu donner cette semaine.",
+"Rends-moi généreux.",
+"Bénis ceux qui ont reçu.",
+"Que je reste un intendant fidèle."
+],
+"ambiance": "joie",
+"theme": "communaute",
+"louange": [
+"The Blessing",
+"Elevation Worship"
+]
+},
+"298": {
+"med": {
+"ouverture": [
+"Faire le bien une fois, c'est facile. Le faire chaque jour, pendant des années, sans applaudissements, c'est autre chose.",
+"Tu te demandes peut-être si ta persévérance a un sens."
+],
+"ancrage": "Écoute ce que Paul écrit :",
+"image": "Une goutte d'eau qui tombe chaque jour au même endroit finit par creuser la pierre. Pas par sa force, mais par sa persévérance.",
+"invitation": "Alors continue aujourd'hui le bien que tu fais, même s'il te semble petit et répétitif.",
+"temoin": "Pense à Noé, qui a construit l'arche pendant des années dans la moquerie générale. Il a persévéré, et sa famille a été sauvée.",
+"envoi": "{nom}, ta persévérance dans le bien n'est pas vaine. Je la récompense."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Donne-moi de persévérer dans le bien.",
+"Que je ne me décourage pas de la répétition.",
+"Que ma fidélité creuse un chemin.",
+"Merci pour la récompense que Tu promets."
+],
+"ambiance": "force",
+"theme": "chemin",
+"louange": [
+"Keep Me in the Moment",
+"Jeremy Camp"
+]
+},
+"299": {
+"med": {
+"ouverture": [
+"La lassitude arrive sans bruit. On continue par habitude, puis on ralentit, puis on s'arrête.",
+"Tu as peut-être baissé les bras sans t'en rendre compte."
+],
+"ancrage": "Écoute ce que Paul écrit à une église fatiguée :",
+"image": "Un feu de bois qu'on n'alimente plus ne s'éteint pas d'un coup. Il baisse lentement. Il suffit d'un morceau de bois pour le raviver.",
+"invitation": "Alors remets aujourd'hui une bûche dans ton feu : reprends une bonne habitude que tu avais laissée.",
+"temoin": "Pense à l'église d'Éphèse, à qui J'ai dit : tu as abandonné ton premier amour. Souviens-toi d'où tu es tombé, et reviens. La porte restait ouverte.",
+"envoi": "{nom}, ne te lasse pas de faire le bien. Je ravive ton feu."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Ravive mon feu qui baisse.",
+"Pardonne-moi d'avoir baissé les bras.",
+"Rends-moi mon premier amour.",
+"Que je ne me lasse pas de faire le bien."
+],
+"ambiance": "force",
+"theme": "bougie",
+"louange": [
+"Set a Fire",
+"Jesus Culture"
+]
+},
+"300": {
+"med": {
+"ouverture": [
+"On court parfois sans but. On s'agite, on se fatigue, mais sans savoir vers quoi.",
+"Tu te demandes peut-être pour quoi tu cours."
+],
+"ancrage": "Écoute ce que Paul écrit aux Corinthiens :",
+"image": "Dans un stade, l'athlète ne court pas en zigzag. Il sait où est la ligne d'arrivée, il s'entraîne pour elle, il renonce à ce qui le ralentit.",
+"invitation": "Alors nomme aujourd'hui le but de ta course spirituelle, et renonce à une chose qui te ralentit.",
+"temoin": "Pense à Paul, qui se comparait à un athlète discipliné. Il traitait durement son corps pour ne pas être disqualifié. Il courait pour une couronne qui ne se fane pas.",
+"envoi": "{nom}, cours de manière à remporter le prix. Je t'attends à l'arrivée."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Montre-moi le but de ma course.",
+"Aide-moi à renoncer à ce qui me ralentit.",
+"Donne-moi la discipline de l'athlète.",
+"Que je coure pour la couronne qui ne se fane pas."
+],
+"ambiance": "force",
+"theme": "chemin",
+"louange": [
+"Overcomer",
+"Mandisa"
+]
+},
+"301": {
+"med": {
+"ouverture": [
+"On pense rarement à la fin de sa vie. Pourtant, c'est elle qui donne sens à chaque jour.",
+"Tu te demandes peut-être ce qu'on dira de toi à la fin."
+],
+"ancrage": "Écoute ce que Paul écrit en fin de vie :",
+"image": "Trois verbes : combattre, achever, garder. Pas gagner tous les combats, mais combattre. Pas courir vite, mais finir. Pas tout savoir, mais garder la foi.",
+"invitation": "Alors écris aujourd'hui une phrase que tu voudrais pouvoir dire à la fin de ta vie.",
+"temoin": "Pense à Paul en prison à Rome, abandonné de presque tous, attendant son exécution. Il n'avait aucun regret. Il avait combattu, couru et gardé la foi.",
+"envoi": "{nom}, combats le bon combat, achève ta course, garde la foi. La couronne t'attend."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Que je combatte le bon combat.",
+"Que j'achève ma course.",
+"Que je garde la foi jusqu'au bout.",
+"Que je puisse dire un jour comme Paul : j'ai fini."
+],
+"ambiance": "adoration",
+"theme": "montagne",
+"louange": [
+"Finish Line",
+"Skillet"
+]
+},
+"302": {
+"med": {
+"ouverture": [
+"On se demande souvent si son travail pour Dieu sert à quelque chose. Les années passent, et les résultats semblent maigres.",
+"Tu doutes peut-être de la valeur de ce que tu fais."
+],
+"ancrage": "Écoute l'encouragement de Paul :",
+"image": "Un bâtisseur de cathédrale médiévale posait des pierres qu'il ne verrait jamais terminées. Mais chaque pierre comptait pour l'édifice final.",
+"invitation": "Alors tiens ferme aujourd'hui, et fais ton travail pour Moi comme une pierre posée pour l'éternité.",
+"temoin": "Pense aux ouvriers anonymes qui ont reconstruit les murailles avec Néhémie. Leurs noms sont listés au chapitre 3, famille par famille, porte par porte. Dieu n'a oublié personne.",
+"envoi": "{nom}, ton travail n'est pas vain dans le Seigneur. Tiens ferme."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Rends-moi ferme et inébranlable.",
+"Que je travaille de mieux en mieux à Ton œuvre.",
+"Merci parce que mon travail n'est pas vain.",
+"Que chaque pierre que je pose compte pour l'éternité."
+],
+"ambiance": "force",
+"theme": "montagne",
+"louange": [
+"Firm Foundation",
+"Maverick City Music"
+]
+},
+"303": {
+"med": {
+"ouverture": [
+"Quand on travaille pour Dieu, les distractions se multiplient. Les invitations, les critiques, les urgences qui n'en sont pas.",
+"Tu te laisses peut-être détourner de ton grand ouvrage."
+],
+"ancrage": "Écoute la réponse de Néhémie à ceux qui voulaient le distraire :",
+"image": "Un maçon en train de poser une rangée de briques ne descend pas de l'échafaudage à chaque appel. Il termine sa rangée.",
+"invitation": "Alors aujourd'hui, identifie une distraction, et réponds-lui : j'ai un grand ouvrage, je ne peux pas descendre.",
+"temoin": "Pense à Néhémie, invité quatre fois par ses ennemis à une rencontre piège. Quatre fois il a répondu non. En cinquante-deux jours, la muraille était debout.",
+"envoi": "{nom}, tu as un grand ouvrage. Ne descends pas de ton échafaudage."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Garde-moi des distractions.",
+"Donne-moi la concentration de Néhémie.",
+"Que je termine l'ouvrage que Tu m'as confié.",
+"Protège-moi des pièges déguisés."
+],
+"ambiance": "force",
+"theme": "montagne",
+"louange": [
+"Build Your Kingdom Here",
+"Rend Collective"
+]
+},
+"304": {
+"bilan": {
+"ouverture": [
+"Octobre s'achève. Tu as appris à semer, à donner, à persévérer.",
+"Fais ton évaluation du mois. Le travail que tu as fait n'est pas vain, même s'il est caché."
+],
+"envoi": "{nom}, ton travail dans le Seigneur n'est pas vain. Novembre sera un mois de reconnaissance."
+},
+"priere_adresse": "Seigneur,",
+"prieres": [
+"Merci pour ce mois de semailles et de persévérance.",
+"Bénis ce que j'ai semé.",
+"Garde-moi ferme et inébranlable.",
+"Je T'ouvre le mois qui vient."
+],
+"ambiance": "esperance",
+"theme": "moisson",
+"louange": [
+"Faithful",
+"Elevation Worship"
+]
+}
+}
