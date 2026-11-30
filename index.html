@@ -88,6 +88,7 @@
 :root[data-motion="reduce"] .lsheet .w,:root[data-motion="reduce"] .sh-src{opacity:1!important}
 :root[data-motion="reduce"] .sign{clip-path:none!important}
 :root[data-motion="reduce"] .ul path{stroke-dashoffset:0!important}
+.pday{display:flex;flex-direction:column;gap:2px;margin:4px 2px 2px}.pday-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--oasis)}.pday-d{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1;color:var(--ink)}.pday small{font-size:12.5px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -1468,8 +1469,14 @@ function renderPray(){
   if(!PR.list){app.innerHTML=h+'<p class="muted">Chargement des sujets…</p></div>';loadSujets().then(function(){if(view==='pray')renderPray();});return;}
   var L=PR.list;
   if(t==='zoe'){
-    var now=Date.now(), act=L.filter(function(x){return x.type==='actu'&&x.statut==='publie'&&(!x.expire_le||Date.parse(x.expire_le)>now);});
+    var now=Date.now(), all=L.filter(function(x){return x.type==='actu'&&x.statut==='publie';}), act=all.filter(function(x){return !x.expire_le||Date.parse(x.expire_le)>now;});
+    var latest=function(arr){if(!arr.length)return arr;var d0=Date.parse(arr[0].cree_le);return arr.filter(function(x){return d0-Date.parse(x.cree_le)<6*3600e3;});};
     var loc=act.filter(function(x){return x.portee==='pays'&&x.pays===pays;}), monde=act.filter(function(x){return x.portee==='monde';});
+    if(!loc.length)loc=latest(all.filter(function(x){return x.portee==='pays'&&x.pays===pays;}));
+    if(!monde.length)monde=latest(all.filter(function(x){return x.portee==='monde';}));
+    act=loc.concat(monde);
+    var maj=act.reduce(function(a,x){return Math.max(a,Date.parse(x.cree_le));},0), md=new Date(maj||now);
+    h+='<div class="pday"><span class="pday-k">Sujets du jour</span><span class="pday-d">'+esc(['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][new Date().getDay()]+' '+new Date().getDate()+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][new Date().getMonth()])+'</span><small>'+(maj?'Mis à jour '+(md.toDateString()===new Date().toDateString()?'aujourd’hui à '+md.getHours()+' h '+String(md.getMinutes()).padStart(2,'0'):ago(new Date(maj).toISOString()))+' selon l’actualité':'')+'</small></div>';
     var tot=act.reduce(function(a,x){return a+x.prieres;},0);
     h+='<div class="pulse"><span class="dotlive" aria-hidden="true"></span><span><b>'+tot+'</b> prières offertes pour ces sujets</span></div>';
     h+='<p class="gtitle">'+flag(pays)+' '+esc(PAYS[pays]||'Mon pays')+'</p>'+(loc.length?loc.map(pcard).join(''):'<p class="muted">Les sujets pour ton pays arrivent bientôt. En attendant, prie pour le monde.</p>');
