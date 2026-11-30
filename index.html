@@ -903,7 +903,8 @@ function renderStep(dir){
       h+='<div class="jchecks">'+chip('day:pas','Je le fais aujourd’hui',st.pas,'jchip')+'</div>'; nextLabel='Louer'; break;
     case 'louange':
       h=sticker('louange','onphoto')+'<h2 class="jtitle" style="font-size:30px">Prends un moment pour l’adorer.</h2>';
-      h+='<a class="song" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.song[0]+' '+c.song[1])+'" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width:0"><b>'+esc(c.song[0])+'</b><span>'+esc(c.song[1])+' · ouvrir sur YouTube</span></span></a>';
+      var yt=c.song[2]&&/^[\w-]{11}$/.test(c.song[2])?'https://www.youtube.com/watch?v='+c.song[2]:'https://www.youtube.com/results?search_query='+encodeURIComponent(c.song[0]+' '+c.song[1]);
+      h+='<a class="song" href="'+yt+'" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span style="min-width:0"><b>'+esc(c.song[0])+'</b><span>'+esc(c.song[1])+(c.song[2]?' · regarder sur YouTube':' · chercher sur YouTube')+'</span></span></a>';
       h+='<p class="jtext" style="color:var(--on-photo-2);font-size:15px">L’instrumental de prière se met en pause pendant que tu écoutes.</p>'; nextLabel='Mon journal'; break;
     case 'journal':
       h='<p class="jverse" style="font-size:22px">Ce que j’ai vécu, ressenti, entendu de Dieu. Cette page est à toi.</p>';
