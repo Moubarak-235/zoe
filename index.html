@@ -474,7 +474,7 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 
 /* méditation en trois temps */
 .mstep{font-size:13px;font-weight:700;color:var(--on-photo-2);letter-spacing:.02em}
-.words{text-align:left}
+.jverse.words{text-align:left!important;hyphens:none}
 .words .wd{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .25s ease,color .25s ease}
 .words .wd.picked{background:rgba(217,180,107,.92);color:#1B1F1E;font-style:normal}
 .mnote{border-left:2px solid rgba(255,255,255,.5);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:6px}
@@ -499,6 +499,13 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 .gtitle .fstk{width:34px;height:26px;font-size:21px;margin-right:8px;vertical-align:-3px}
 .tome .fstk{width:24px;height:19px;font-size:14px}
 .mbtn .fstk{width:22px;height:17px;font-size:13px;box-shadow:0 0 0 1.5px #FFFFFF,0 1px 3px rgba(0,0,0,.2)}
+
+.mhello{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.mhint{font-size:14px;color:var(--on-photo-2)}
+.menvoi{font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.35}
+.prayer{display:flex;flex-direction:column;gap:14px;font-family:var(--serif);font-size:22px;line-height:1.4}
+.prayer .padr{font-size:26px;font-weight:600}
+.prayer .pamen{font-style:italic;font-size:24px;margin-top:4px}
 </style>
 
 <div id="splash" role="img" aria-label="Bienvenue dans Zoé">
@@ -783,6 +790,7 @@ function steps(d){
   return s;
 }
 var app=document.getElementById('app');
+function nm(t){return String(t||'').replace(/\{nom\}/g,firstName());}
 var breathT=null;
 function startBreath(){clearInterval(breathT);var b=document.getElementById('breath');if(!b)return;var n=0,ph=0,A=b.getAttribute('data-a'),B=b.getAttribute('data-b');
   function tick(){var bp=document.getElementById('bphase'),bl=document.getElementById('bline'),bc=document.getElementById('bcount');if(!bp){clearInterval(breathT);return;}
@@ -824,21 +832,24 @@ function renderStep(dir){
       nextLabel=d.type==='bilan_dimanche'?'Relire ma semaine':'Lire lentement'; break;
     case 'lire':
       var wi=0;
-      h='<span class="mstep">1 sur 3 · Lire</span><p class="jtext" style="color:var(--on-photo-2);font-size:16px">Lis ce verset deux fois, lentement, à voix basse. Puis touche le mot qui te parle aujourd’hui.</p>';
+      if(d.med){h='<span class="mstep">1 sur 3 · Lire</span><p class="mhello">'+greet()+' '+esc(firstName())+',</p>'+d.med.ouverture.map(function(p){return '<p class="jtext">'+esc(nm(p))+'</p>';}).join('')+'<p class="jtext">'+esc(nm(d.med.ancrage))+'</p>';}
+      else h='<span class="mstep">1 sur 3 · Lire</span><p class="jtext" style="color:var(--on-photo-2);font-size:16px">Lis ce verset deux fois, lentement, à voix basse. Puis touche le mot qui te parle aujourd’hui.</p>';
       h+='<p class="jverse words">« '+qv(d.verset).split(/\s+/).map(function(w){var i=wi++;return '<span class="wd'+(st.mot===w.replace(/[.,;:!?«»“”()]/g,'')?' picked':'')+'" data-word="'+i+'">'+esc(w)+'</span>';}).join(' ')+' »</p><span class="jref">'+esc(d.reference)+'</span>';
-      if(d.meditation&&d.meditation[0])h+='<div class="mnote"><b>Ce que dit le texte</b><p>'+esc(d.meditation[0])+'</p></div>';
+      if(d.med)h+='<p class="mhint">Lis-le deux fois, lentement, et touche le mot qui te parle.</p>';
+      else if(d.meditation&&d.meditation[0])h+='<div class="mnote"><b>Ce que dit le texte</b><p>'+esc(d.meditation[0])+'</p></div>';
       nextLabel='Méditer'; break;
     case 'medite':
       if(d.type==='bilan_dimanche'){(d.meditation&&d.meditation.length?d.meditation:[d.introduction]).forEach(function(p){h+='<p class="jtext">'+esc(p)+'</p>';});nextLabel='Lecture du jour';break;}
       h='<span class="mstep">2 sur 3 · Méditer</span>';
       if(st.mot)h+='<p class="mword">Ton mot : <b>« '+esc(st.mot)+' »</b></p>';
-      h+='<p class="jtext">'+esc((d.meditation&&d.meditation[1])||'')+'</p>';
-      h+='<p class="mask">Que te dit Dieu à travers ce verset ? Reste un instant en silence avec cette question.</p>';
+      if(d.med){h+='<p class="jtext">'+esc(nm(d.med.image))+'</p><p class="jtext">'+esc(nm(d.med.invitation))+'</p><p class="jtext">'+esc(nm(d.med.temoin))+'</p>';}
+      else{h+='<p class="jtext">'+esc((d.meditation&&d.meditation[1])||'')+'</p>';
+      h+='<p class="mask">Que te dit Dieu à travers ce verset ? Reste un instant en silence avec cette question.</p>';}
       nextLabel='Murmurer la Parole'; break;
     case 'garder':
       var ph=d.a_retenir||'', cut=ph.search(/[:;,]\s/), a1, a2;
       if(cut>8){a1=ph.slice(0,cut+1);a2=ph.slice(cut+2);}else{var ww=ph.split(' '),mid=Math.ceil(ww.length/2);a1=ww.slice(0,mid).join(' ');a2=ww.slice(mid).join(' ');}
-      h='<span class="mstep">3 sur 3 · Murmurer</span><p class="jtext" style="color:var(--on-photo-2);font-size:16px">« Il médite sa loi jour et nuit » (Psaume 1:2). Respire avec la Parole : inspire sur la première moitié, expire sur la seconde.</p>';
+      h='<span class="mstep">3 sur 3 · Murmurer</span>'+(d.med?'<p class="menvoi">'+esc(nm(d.med.envoi))+'</p><p class="jtext" style="color:var(--on-photo-2);font-size:15px">Respire avec cette parole : inspire sur la première moitié, expire sur la seconde.</p>':'<p class="jtext" style="color:var(--on-photo-2);font-size:16px">« Il médite sa loi jour et nuit » (Psaume 1:2). Respire avec la Parole : inspire sur la première moitié, expire sur la seconde.</p>');
       h+='<div class="breath" id="breath" data-a="'+esc(a1)+'" data-b="'+esc(a2)+'"><div class="orb"></div><p class="bphase" id="bphase">Inspire</p><p class="bline" id="bline">'+esc(a1)+'</p></div><p class="bcount" id="bcount">Trois respirations</p>';
       nextLabel='Lecture du jour'; break;
     case 'lecture':
@@ -853,7 +864,8 @@ function renderStep(dir){
         d.questions.forEach(function(q,i){var f='q'+(i+1);h+='<div class="jfield"><label for="'+f+'">'+esc(q)+'</label><textarea id="'+f+'" data-field="'+f+'">'+esc(st[f]||'')+'</textarea></div>';});}
       nextLabel='Prier'; break;
     case 'prie':
-      if(d.priere) h='<p class="jverse">'+esc(d.priere)+'</p>';
+      if(d.prieres) h='<div class="prayer"><p class="padr">'+esc(d.priere_adresse||'Seigneur Jésus,')+'</p>'+d.prieres.map(function(l){return '<p>'+esc(nm(l))+'</p>';}).join('')+'<p class="pamen">Amen</p></div>';
+      else if(d.priere) h='<p class="jverse">'+esc(d.priere)+'</p>';
       h+='<div class="jfield"><label for="q4">'+(d.priere?'Continue avec tes propres mots':'Ma prière pour la semaine qui vient')+'</label><textarea id="q4" data-field="q4">'+esc(st.q4||'')+'</textarea></div>';
       h+='<div class="jchecks">'+chip('day:prie','Amen, j’ai prié',st.prie,'jchip')+'</div>';
       nextLabel=d.type==='bilan_dimanche'?'Louer':'Mon pas du jour'; break;
