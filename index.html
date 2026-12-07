@@ -89,6 +89,25 @@
 :root[data-motion="reduce"] .sign{clip-path:none!important}
 :root[data-motion="reduce"] .ul path{stroke-dashoffset:0!important}
 .pday{display:flex;flex-direction:column;gap:2px;margin:4px 2px 2px}.pday-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--oasis)}.pday-d{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1;color:var(--ink)}.pday small{font-size:12.5px;color:var(--ink-2)}
+
+/* commentaires et versions */
+.vsw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--wash,rgba(0,0,0,.05));margin:4px 0 2px}
+.vsw button{border:0;background:none;color:var(--ink-2);font:700 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer}
+.vsw button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cmk-in{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 8px;padding:9px 12px;border:1px dashed color-mix(in srgb,var(--oasis) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--oasis) 7%,transparent);color:var(--oasis);font:700 13px var(--sans);text-align:left;cursor:pointer;line-height:1.3}
+.cmk-in svg{width:17px;height:17px;flex:none}
+.cmk-in:first-child{margin-top:0}
+.reader .cmk-in+.v sup{}
+.cmov{position:fixed;inset:0;z-index:80;background:rgba(10,16,15,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.cmov.on{opacity:1}
+.cmbox{background:var(--sheet);color:var(--ink);width:min(100%,640px);max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cmov.on .cmbox{transform:none}
+.cmhead{display:flex;justify-content:space-between;align-items:center}
+.cmk{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--oasis)}
+.cmt{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.15;margin:6px 0 12px}
+.cmbody p{font-size:16.5px;line-height:1.65;margin:0 0 12px}
+.cmsrc{font-size:11.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+#cmread{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1066,14 +1085,37 @@ function renderPlan(){
 }
 
 // ---------- Bible intégrée ----------
-function loadBook(i){if(bookCache[i])return Promise.resolve(bookCache[i]);return fetch('bible/'+String(i+1).padStart(2,'0')+'.json').then(function(r){return r.json();}).then(function(j){bookCache[i]=j;return j;});}
+var BV={lsg:{n:'Segond 1910',dir:'bible-lsg/',full:'Louis Segond 1910'},darby:{n:'Darby 1885',dir:'bible/',full:'J. N. Darby 1885'}};
+function bv(){return BV[S.set.bv]?S.set.bv:'lsg';}
+var LSGC=null;fetch('bible-lsg/index.json').then(function(r){return r.json();}).then(function(j){LSGC=j;}).catch(function(){});
+function nch(i){return bv()==='lsg'&&LSGC?LSGC[i]:BIBLE[i][1];}
+function loadBook(i){var k=bv()+i;if(bookCache[k])return Promise.resolve(bookCache[k]);return fetch(BV[bv()].dir+String(i+1).padStart(2,'0')+'.json').then(function(r){return r.json();}).then(function(j){bookCache[k]=j;return j;});}
+var commCache={};
+function loadComm(i){if(commCache[i])return Promise.resolve(commCache[i]);return fetch('comm/'+String(i+1).padStart(2,'0')+'.json').then(function(r){return r.json();}).then(function(j){commCache[i]=j;return j;});}
+function commFor(list,ch,v){for(var k=0;k<list.length;k++){var x=list[k];if((ch>x[0]||ch===x[0]&&v>=x[1])&&(ch<x[2]||ch===x[2]&&v<=x[3]))return x;}return null;}
+function commSrc(x){return x[6]==='z'?'Commentaire Zoé':'Biblica Study Notes © 2023 Biblica Inc., CC BY-SA 4.0. Adaptation française : Mission Mutual.';}
+function openComm(bi,ch,v){
+  if(bi==null||bi<0){toast('Pas de commentaire pour ce passage');return;}
+  loadComm(bi).then(function(list){var x=commFor(list,ch,v||1);
+    if(!x){toast('Pas encore de commentaire pour ce passage');return;}
+    closeSheet();var o=document.getElementById('cmov');if(o)o.remove();
+    o=document.createElement('div');o.id='cmov';o.className='cmov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Commentaire');
+    o.innerHTML='<div class="cmbox"><div class="cmhead"><span class="cmk">Commentaire</span><button class="xbtn" type="button" id="cmx" aria-label="Fermer">×</button></div><h2 class="cmt">'+esc(x[4].replace(/\./g,':'))+'</h2><div class="cmbody">'+x[5]+'</div>'+
+      (view!=='bible'?'<button class="sbtn" type="button" id="cmread">Lire le passage</button>':'')+'<p class="cmsrc">'+esc(commSrc(x))+'</p></div>';
+    document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on');});
+    var close=function(){o.classList.remove('on');setTimeout(function(){o.remove();},250);};
+    o.addEventListener('click',function(e){if(e.target===o)close();});document.getElementById('cmx').onclick=close;
+    var rd=document.getElementById('cmread');if(rd)rd.onclick=function(){close();bibleNav.book=bi;bibleNav.ch=x[0];bibleNav.hit=x[0]===ch?v:x[1];bibleNav.tab='books';location.hash='bible';if(view==='bible')renderBible();};
+    track('commentaire','Commentaire ouvert',true);
+  }).catch(function(){toast('Le commentaire n’a pas pu se charger');});
+}
 function bookIndexByName(n){for(var i=0;i<BIBLE.length;i++)if(BIBLE[i][0]===n)return i;return -1;}
 function parseRef(q){var m=q.trim().match(/^(.+?)\s+(\d+)(?:[:.,](\d+))?$/);if(!m)return null;var name=m[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   for(var i=0;i<BIBLE.length;i++){var b=BIBLE[i][0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(b===name||b.indexOf(name)===0||(name==='psaumes'&&b==='psaume'))return {book:i,ch:+m[2],v:m[3]?+m[3]:null};}return null;}
 var readTimer=null, openedAt=0;
 function renderBible(){
   clearTimeout(readTimer);
-  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Bible · Darby 1885</span></div>';
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Bible · '+BV[bv()].n+'</span></div>';
   if(bibleNav.book===null){
     var nmine=Object.keys(S.saved).length+Object.keys(S.hl).length, bt=bibleNav.tab||'books';
     h+='<h1 class="h1">La Bible</h1><div class="segs"><button type="button" data-btab="books" aria-pressed="'+(bt==='books'?'true':'false')+'">Livres</button><button type="button" data-btab="mine" aria-pressed="'+(bt==='mine'?'true':'false')+'">Mes versets'+(nmine?' · '+nmine:'')+'</button></div>';
@@ -1093,24 +1135,26 @@ function renderBible(){
   var b=BIBLE[bibleNav.book];
   if(bibleNav.ch===null){
     h+='<button class="linkbtn" type="button" id="bback">‹ Tous les livres</button><h1 class="h1">'+esc(b[0]==='Psaume'?'Psaumes':b[0])+'</h1><div class="chgrid">';
-    for(var c=1;c<=b[1];c++){var k=S.ch[b[0]+'|'+c]||0;h+='<button class="ch'+(k?' read':'')+'" type="button" data-ch="'+c+'">'+c+(k>1?'<sup>×'+k+'</sup>':'')+'</button>';}
+    for(var c=1;c<=nch(bibleNav.book);c++){var k=S.ch[b[0]+'|'+c]||0;h+='<button class="ch'+(k?' read':'')+'" type="button" data-ch="'+c+'">'+c+(k>1?'<sup>×'+k+'</sup>':'')+'</button>';}
     app.innerHTML=h+'</div><p class="note">Un chapitre foncé est lu. Le petit chiffre dit combien de fois.</p></div>';
     document.getElementById('bback').onclick=function(){bibleNav.book=null;renderBible();};
     return;
   }
-  var ch=bibleNav.ch, key=b[0]+'|'+ch, count=S.ch[key]||0;
+  var ch=Math.min(bibleNav.ch,nch(bibleNav.book));bibleNav.ch=ch;var key=b[0]+'|'+ch, count=S.ch[key]||0;
   S.last={b:bibleNav.book,ch:ch};save();bibleSel=[];closeSheet();curVerses=[];
   h+='<div class="rbar"><button class="linkbtn" type="button" id="bback">‹ '+esc(b[0]==='Psaume'?'Psaumes':b[0])+'</button><span class="row"><button class="linkbtn" type="button" id="listench" style="font-size:14px">Écouter le chapitre</button><span class="note">Lu '+count+' fois</span></span></div>';
+  h+='<div class="vsw" role="group" aria-label="Version"><button type="button" data-bv="lsg" aria-pressed="'+(bv()==='lsg')+'">Segond 1910</button><button type="button" data-bv="darby" aria-pressed="'+(bv()==='darby')+'">Darby 1885</button></div>';
   h+='<h1 class="h1">'+esc(b[0])+' '+ch+'</h1><div class="reader" id="reader"><p class="muted">Chargement…</p></div>';
-  h+='<div class="rbar"><button class="sbtn alt" type="button" id="cprev"'+(ch<=1?' disabled':'')+'>‹ Chapitre '+(ch-1)+'</button><button class="sbtn" type="button" id="markread">'+(count?'Relu, je l’ajoute':'Marquer comme lu')+'</button><button class="sbtn alt" type="button" id="cnext"'+(ch>=b[1]?' disabled':'')+'>Chapitre '+(ch+1)+' ›</button></div>';
-  h+='<p class="note">Bible J. N. Darby, traduction française de 1885, domaine public. Le chapitre se valide tout seul quand tu le lis jusqu’au bout. Touche un verset pour le surligner, l’annoter, le garder ou en faire une image.</p></div>';
+  h+='<div class="rbar"><button class="sbtn alt" type="button" id="cprev"'+(ch<=1?' disabled':'')+'>‹ Chapitre '+(ch-1)+'</button><button class="sbtn" type="button" id="markread">'+(count?'Relu, je l’ajoute':'Marquer comme lu')+'</button><button class="sbtn alt" type="button" id="cnext"'+(ch>=nch(bibleNav.book)?' disabled':'')+'>Chapitre '+(ch+1)+' ›</button></div>';
+  h+='<p class="note">Bible '+BV[bv()].full+', domaine public. Commentaires : Biblica Study Notes (CC BY-SA 4.0, adaptation française Mission Mutual) et commentaires Zoé pour les Psaumes. Le chapitre se valide tout seul quand tu le lis jusqu’au bout. Touche un verset pour le surligner, l’annoter, le garder ou en faire une image.</p></div>';
   app.innerHTML=h;
   document.getElementById('bback').onclick=function(){bibleNav.ch=null;renderBible();};
   document.getElementById('cprev').onclick=function(){bibleNav.ch--;bibleNav.hit=null;renderBible();window.scrollTo(0,0);};
   document.getElementById('cnext').onclick=function(){bibleNav.ch++;bibleNav.hit=null;renderBible();window.scrollTo(0,0);};
   document.getElementById('markread').onclick=function(){markChapter(b[0],ch,true);};
   document.getElementById('listench').onclick=function(){if(!curVerses.length)return;this.textContent=speaking?'Écouter le chapitre':'Arrêter la lecture';speak(b[0]+', chapitre '+ch+'. '+curVerses.join(' '));};
-  loadBook(bibleNav.book).then(function(bk){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bv]'),function(x){x.onclick=function(){S.set.bv=x.getAttribute('data-bv');save();renderBible();toast('Version : '+BV[bv()].full);};});
+  Promise.all([loadBook(bibleNav.book),loadComm(bibleNav.book).catch(function(){return [];})]).then(function(rr){var bk=rr[0];curComm=rr[1]||[];
     var vs=bk[ch-1]||[];var el=document.getElementById('reader');if(!el)return;
     curVerses=vs;paintReader();
     if(bibleNav.hit){var hv=document.getElementById('v'+bibleNav.hit);if(hv)hv.scrollIntoView({block:'center'});}
@@ -1193,6 +1237,7 @@ function copyText(t,msg){
   try{navigator.clipboard.writeText(t).then(function(){toast(msg);},fb);}catch(e){fb();}
 }
 function verseText(o){return '« '+o.text+' »\n'+o.ref+' ('+(o.ver||'Darby')+')';}
+var IC_COMM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>';
 function fmtVs(vs){var out=[],i=0;while(i<vs.length){var j=i;while(j+1<vs.length&&vs[j+1]===vs[j]+1)j++;out.push(j>i?vs[i]+'-'+vs[j]:String(vs[i]));i=j+1;}return out.join(', ');}
 var ACT=null;
 function doAction(k){
@@ -1206,6 +1251,7 @@ function doAction(k){
     else{e=S.saved[o.key]||(S.saved[o.key]={b:o.b,ch:o.ch,vs:o.vs,ref:o.ref,text:o.text,ver:o.ver});e.fav=true;e.t=Date.now();buzz();toast('Gardé dans Mes versets');track('verset-favori','Verset favori',true);}
     save();afterMark();}
   else if(k==='listen')speak(o.ref+'. '+o.text);
+  else if(k==='comm')openComm(o.b,o.ch,o.vs&&o.vs[0]);
   else if(k==='close'){bibleSel=[];closeSheet();paintReader();}
 }
 function afterMark(){if(view==='bible'){bibleSel=[];closeSheet();paintReader();}else if(view==='home'){var y=window.scrollY;renderHome();window.scrollTo(0,y);}}
@@ -1299,7 +1345,7 @@ function renderHome(){
      '<div class="kpi"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--oasis)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg><small><b style="color:var(--ink)">'+lived+'/'+JOURS.length+'</b> journées vécues</small></div>'+
      '<div class="kpi"><span class="n">'+chaptersRead()+'</span><small>chapitres lus sur '+CHAPS+'</small></div></div>';
   h+='<section class="card vcard">'+sticker('coeur')+'<span class="label">Verset du jour</span><p class="verse">« '+esc(ACT.text)+' »</p><span class="vref">'+esc(d.reference)+' · '+esc(ACT.ver)+'</span>'+
-     '<div class="acts"><button class="act" type="button" data-act="copy">'+IC.copy+'Copier</button><button class="act" type="button" data-act="share">'+IC.share+'Partager</button><button class="act" type="button" data-act="image">'+IC.image+'Image</button><button class="act" type="button" data-act="fav" aria-pressed="'+(fav?'true':'false')+'" aria-label="Garder ce verset">'+(fav?IC.heartf:IC.heart)+'</button><button class="act" type="button" data-act="listen" aria-label="Écouter">'+IC.listen+'</button></div></section>';
+     '<div class="acts"><button class="act" type="button" data-act="copy">'+IC.copy+'Copier</button><button class="act" type="button" data-act="share">'+IC.share+'Partager</button><button class="act" type="button" data-act="image">'+IC.image+'Image</button><button class="act" type="button" data-act="fav" aria-pressed="'+(fav?'true':'false')+'" aria-label="Garder ce verset">'+(fav?IC.heartf:IC.heart)+'</button><button class="act" type="button" data-act="listen" aria-label="Écouter">'+IC.listen+'</button></div><button class="linkbtn" type="button" data-act="comm" style="margin-top:6px">Comprendre ce verset ›</button></section>';
   h+='<section class="card"><span class="label">Bible en un an · jour '+t+'</span><div class="checks">'+chip('plan:'+t+':a',lib[0],partDone(t,'a'))+chip('plan:'+t+':b',lib[1],partDone(t,'b'))+'</div><button class="linkbtn" type="button" data-read="'+t+':a">Commencer la lecture ›</button></section>';
   if(S.last&&BIBLE[S.last.b]){var lb=BIBLE[S.last.b];h+='<section class="card"><button class="resume" type="button" id="resume"><span><span class="label">Reprendre ma lecture</span><b>'+esc(lb[0])+' '+S.last.ch+'</b></span><span class="arrow">'+IC.go+'</span></button></section>';}
   h+='<section class="card"><span class="label">Comment est ton cœur ?</span><div class="hfeel">'+[0,6,4,1,9,2].map(function(i){return '<button class="feel" type="button" data-feel="'+i+'">'+esc(FEELS[i][0])+'</button>';}).join('')+'</div></section>';
@@ -1314,16 +1360,18 @@ function renderHome(){
 }
 
 // ---------- Bible : sélection, couleurs, Mes versets ----------
-var bibleSel=[], curVerses=[];
+var bibleSel=[], curVerses=[], curComm=[];
 function vkey(v){return BIBLE[bibleNav.book][0]+'|'+bibleNav.ch+'|'+v;}
 function selObj(){var b=BIBLE[bibleNav.book],vs=bibleSel.slice().sort(function(a,c){return a-c;});
-  return {key:b[0]+'|'+bibleNav.ch+'|'+vs.join(','),b:bibleNav.book,ch:bibleNav.ch,vs:vs,ref:b[0]+' '+bibleNav.ch+':'+fmtVs(vs),text:vs.map(function(v){return curVerses[v-1]||'';}).join(' '),ver:'Darby'};}
+  return {key:b[0]+'|'+bibleNav.ch+'|'+vs.join(','),b:bibleNav.book,ch:bibleNav.ch,vs:vs,ref:b[0]+' '+bibleNav.ch+':'+fmtVs(vs),text:vs.map(function(v){return curVerses[v-1]||'';}).join(' '),ver:BV[bv()].n};}
 function marksFor(){var m={};for(var k in S.saved){var e=S.saved[k];if(e.b===bibleNav.book&&e.ch===bibleNav.ch&&e.vs){var last=e.vs[e.vs.length-1];m[last]=m[last]||{};if(e.fav)m[last].fav=1;if(e.note)m[last].note=1;}}return m;}
 function paintReader(){
   var el=document.getElementById('reader');if(!el||!curVerses.length)return;var mk=marksFor();
   el.className='reader'+(S.set.vnum===false?' nonum':'');
-  el.innerHTML=curVerses.map(function(t,i){var v=i+1,h=S.hl[vkey(v)],m=mk[v]||{};
-    return '<span class="v'+(h?' hl-'+h.c:'')+(bibleSel.indexOf(v)>=0?' sel':'')+(bibleNav.hit===v?' hit':'')+'" id="v'+v+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(t)+(m.fav?'<span class="mk">'+IC.heartf+'</span>':'')+(m.note?'<span class="mk">'+IC.note+'</span>':'')+' </span>';}).join('');
+  var ch=bibleNav.ch, showC=S.set.cm!==false;
+  el.innerHTML=curVerses.map(function(t,i){var v=i+1,h=S.hl[vkey(v)],m=mk[v]||{},pre='';
+    if(showC){var x=commFor(curComm,ch,v);if(x&&(x[0]===ch&&x[1]===v||v===1))pre='<button class="cmk-in" type="button" data-cm="'+v+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Commentaire · '+esc(x[4].replace(/\./g,':'))+'</span></button>';}
+    return pre+'<span class="v'+(h?' hl-'+h.c:'')+(bibleSel.indexOf(v)>=0?' sel':'')+(bibleNav.hit===v?' hit':'')+'" id="v'+v+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(t)+(m.fav?'<span class="mk">'+IC.heartf+'</span>':'')+(m.note?'<span class="mk">'+IC.note+'</span>':'')+' </span>';}).join('');
 }
 function closeSheet(){var s=document.getElementById('sheet');if(s)s.remove();}
 function showSheet(){
@@ -1333,7 +1381,7 @@ function showSheet(){
     '<div class="dots" role="group" aria-label="Surligner">'+['y','g','b','p','v'].map(function(c){return '<button class="dot '+c+'" type="button" data-hlc="'+c+'" aria-label="Surligner" aria-pressed="'+(cur1&&cur1.c===c?'true':'false')+'"></button>';}).join('')+
     '<button class="dot x" type="button" data-hlc="x" aria-label="Retirer la couleur"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<div class="sacts"><button class="sact" type="button" data-act="copy">'+IC.copy+'Copier</button><button class="sact" type="button" data-act="share">'+IC.share+'Partager</button><button class="sact" type="button" data-act="image">'+IC.image+'Image</button>'+
-    '<button class="sact" type="button" data-act="note" aria-pressed="'+(e.note?'true':'false')+'">'+IC.note+'Note</button><button class="sact" type="button" data-act="fav" aria-pressed="'+(e.fav?'true':'false')+'">'+(e.fav?IC.heartf:IC.heart)+'Garder</button><button class="sact" type="button" data-act="listen">'+IC.listen+'Écouter</button></div>';
+    '<button class="sact" type="button" data-act="note" aria-pressed="'+(e.note?'true':'false')+'">'+IC.note+'Note</button><button class="sact" type="button" data-act="fav" aria-pressed="'+(e.fav?'true':'false')+'">'+(e.fav?IC.heartf:IC.heart)+'Garder</button><button class="sact" type="button" data-act="listen">'+IC.listen+'Écouter</button><button class="sact" type="button" data-act="comm">'+IC_COMM+'Commentaire</button></div>';
   var s=document.getElementById('sheet');if(!s){s=document.createElement('div');s.className='sheet';s.id='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-label','Versets sélectionnés');document.body.appendChild(s);}
   s.innerHTML=h;
 }
@@ -1342,6 +1390,7 @@ function highlight(c){
   save();buzz();if(c!=='x')track('verset-surligne','Verset surligné',true);bibleSel=[];closeSheet();paintReader();toast(c==='x'?'Couleur retirée':'Surligné');
 }
 document.addEventListener('click',function(e){
+  var cmb=e.target.closest('[data-cm]');if(cmb){e.stopPropagation();openComm(bibleNav.book,bibleNav.ch,+cmb.getAttribute('data-cm'));return;}
   var a=e.target.closest('[data-act]');if(a){doAction(a.getAttribute('data-act'));return;}
   var hc=e.target.closest('[data-hlc]');if(hc){highlight(hc.getAttribute('data-hlc'));return;}
 });
@@ -1392,7 +1441,8 @@ function renderAccount(){
   var nf=0,nn=0;for(var k in S.saved){if(S.saved[k].fav)nf++;if(S.saved[k].note)nn++;}
   h+='<p class="gtitle">Bible</p><div class="group"><button class="gi" type="button" id="gomine"><span class="lab"><b>Mes versets</b><small>'+nf+' gardés · '+Object.keys(S.hl).length+' surlignés · '+nn+' notes</small></span><span class="chev">›</span></button>'+
      '<div class="gi"><span class="lab"><b>Numéros de versets</b><small>Les masquer pour une lecture d’un seul souffle</small></span>'+swb('vnum',st.vnum!==false,'Numéros de versets')+'</div>'+
-     '<div class="gi"><span class="lab"><b>Version</b><small>Darby 1885, domaine public · d’autres versions arrivent</small></span></div></div>';
+     '<div class="gi"><span class="lab"><b>Version de la Bible</b><small>Segond 1910 ou Darby 1885, domaine public</small></span><select id="bvsel" aria-label="Version de la Bible"><option value="lsg"'+(bv()==='lsg'?' selected':'')+'>Segond 1910</option><option value="darby"'+(bv()==='darby'?' selected':'')+'>Darby 1885</option></select></div>'+
+     '<div class="gi"><span class="lab"><b>Repères de commentaire</b><small>Dans la Bible, au début de chaque passage commenté</small></span>'+swb('cm',S.set.cm!==false,'Repères de commentaire')+'</div></div>';
   // données
   h+='<p class="gtitle">Mes données</p><div class="group"><button class="gi" type="button" id="export"><span class="lab"><b>Exporter mon carnet</b><small>Un fichier avec tout ton journal, tes notes et tes lectures</small></span><span class="chev">›</span></button>'+
      '<label class="gi" style="cursor:pointer"><span class="lab"><b>Importer un carnet</b><small>Fusionne un fichier exporté avec ce téléphone</small></span><span class="chev">›</span><input type="file" id="import" accept="application/json,.json" hidden></label>'+
@@ -1401,13 +1451,13 @@ function renderAccount(){
   h+='<p class="gtitle">Zoé</p><div class="group">'+(installEvt?'<button class="gi" type="button" id="install"><span class="lab"><b>Installer Zoé</b><small>Sur ton écran d’accueil, comme une vraie app</small></span><span class="chev">›</span></button>':'')+
      '<button class="gi" type="button" id="sharezoe"><span class="lab"><b>Offrir Zoé à quelqu’un</b><small>Partage l’app avec un ami, ton groupe, ton église</small></span><span class="chev">›</span></button>'+
      '<a class="gi" href="confidentialite.html" style="text-decoration:none;color:inherit"><span class="lab"><b>Confidentialité</b></span><span class="chev">›</span></a></div>';
-  h+='<p class="foot">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions<br>Photos : Freepik · Bible : Darby 1885 · Carnet : Louis Segond 1910 (janvier à mars)</p></div>';
+  h+='<p class="foot">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions<br>Photos : Freepik · Bible : Louis Segond 1910 et Darby 1885 · Commentaires : Biblica Study Notes © 2023 Biblica Inc., CC BY-SA 4.0, adaptation française Mission Mutual</p></div>';
   app.innerHTML=h;
   refreshAuthUI();refreshSyncLabel();
   function on(id,fn){var x=document.getElementById(id);if(x)x.onclick=fn;}
   on('syncnow',pushNow);on('logout',signOut);on('delonline',deleteOnline);on('delacc',function(){document.getElementById('delaccask').hidden=false;});on('delaccyes',deleteAccount);
   on('pnsave',function(){var v=document.getElementById('pn').value.trim();if(v){S.name=v.charAt(0).toUpperCase()+v.slice(1);save();toast('Prénom enregistré');rerenderAccount();}});
-  on('ics',downloadIcs);document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
+  on('ics',downloadIcs);document.getElementById('bvsel').onchange=function(e){S.set.bv=e.target.value;save();toast('Version : '+BV[bv()].full);};document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
   on('gomine',function(){bibleNav.book=null;bibleNav.ch=null;bibleNav.tab='mine';location.hash='bible';});
   on('export',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='zoe-carnet-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Carnet exporté');});
   document.getElementById('import').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days)throw 0;S=mergeState(S,o);normalize();save();applySettings();toast('Carnet importé');rerenderAccount();}).catch(function(){toast('Ce fichier n’est pas un carnet Zoé');});};
@@ -1423,7 +1473,7 @@ function rerenderAccount(){var y=window.scrollY;renderAccount();window.scrollTo(
 app.addEventListener('click',function(e){
   var s=e.target.closest('[data-set]');if(s){var kv=s.getAttribute('data-set').split(':'),v=isNaN(+kv[1])?kv[1]:+kv[1];S.set[kv[0]]=v;save();applySettings();track('reglage','Réglage · '+kv[0]+' · '+kv[1],true);rerenderAccount();return;}
   var w=e.target.closest('[data-sw]');if(w){var id=w.getAttribute('data-sw'),on=w.getAttribute('aria-checked')!=='true';w.setAttribute('aria-checked',on?'true':'false');
-    if(id==='motion')S.set.motion=!on;else if(id==='sound'){S.sound=on;if(!on&&audio){stopSound();}}else if(id==='vnum')S.set.vnum=on;save();applySettings();return;}
+    if(id==='motion')S.set.motion=!on;else if(id==='sound'){S.sound=on;if(!on&&audio){stopSound();}}else if(id==='vnum')S.set.vnum=on;else if(id==='cm')S.set.cm=on;save();applySettings();return;}
 });
 
 
