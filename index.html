@@ -1485,6 +1485,20 @@ function renderHome(){
   document.getElementById('gomine').onclick=function(){bibleNav.book=null;bibleNav.ch=null;bibleNav.tab=nsaved?'mine':'books';location.hash='bible';};
 }
 
+// ---------- Notifications du matin ----------
+var VAPID='BBMiU9OjI4c96Q6QMU2JwRXoGh1lYsCNuQrXGXdDzWG2bO-ZT4ev9KkDOnR97l6u3HfowzS8WC3V0tFtvpDQYv4';
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+function b64u(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function pushSubscribe(){return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(sub){return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});});}).then(function(sub){var j=sub.toJSON();
+  var tz='Africa/Ndjamena';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(e){}
+  if(!sb)throw new Error('hors ligne');return sb.rpc('enregistrer_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_heure:S.remind||'06:30',p_tz:tz,p_prenom:firstName()}).then(function(r){if(r.error)throw r.error;});});}
+function pushToggle(on,w){var msg=document.getElementById('pushmsg');
+  if(!on){S.pushOn=false;save();navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription();}).then(function(sub){if(sub){if(sb)sb.rpc('retirer_push',{p_endpoint:sub.endpoint});return sub.unsubscribe();}}).catch(function(){});toast('Notifications arrêtées');return;}
+  Notification.requestPermission().then(function(p){if(p!=='granted'){w.setAttribute('aria-checked','false');if(msg)msg.textContent='Autorise les notifications pour Zoé dans les réglages de ton téléphone.';return;}
+    if(msg)msg.textContent='Activation…';
+    pushSubscribe().then(function(){S.pushOn=true;save();buzz();if(msg)msg.textContent='Activé : chaque jour à '+(S.remind||'06:30')+', ta lettre t’attend.';toast('Notifications activées');track('push-on','Notifications activées',true);})
+      .catch(function(){w.setAttribute('aria-checked','false');if(msg)msg.textContent='L’activation a échoué. Vérifie ta connexion et réessaie.';});});}
+
 // ---------- Mon année avec Dieu ----------
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function yearStats(){var y={lived:0,prie:0,words:0,best:0,cur:0,mois:{}};
@@ -1715,7 +1729,8 @@ function renderAccount(){
      '<div class="gi col"><span class="lab"><b>Volume de l’instrumental</b></span><div class="range"><span style="font-size:13px">Bas</span><input type="range" id="vol" min="0.1" max="1.5" step="0.1" value="'+(st.vol==null?1:st.vol)+'" aria-label="Volume"><span style="font-size:13px">Fort</span></div></div>'+
      '<div class="gi col"><span class="lab"><b>Voix de lecture de la Bible</b><small>Vitesse</small></span><div class="segrow">'+[[0.8,'Posée'],[1,'Normale'],[1.2,'Rapide']].map(function(r){return '<button class="mbtn" type="button" data-set="rate:'+r[0]+'" aria-pressed="'+(st.rate===r[0]?'true':'false')+'">'+r[1]+'</button>';}).join('')+'</div></div>'+
      '<div class="gi"><span class="lab"><b>Mon pays</b><small>Pour les sujets de prière de chez toi</small></span><select id="pays" aria-label="Mon pays">'+Object.keys(PAYS).sort(function(a,b){return PAYS[a].localeCompare(PAYS[b],'fr');}).map(function(c){return '<option value="'+c+'"'+(myPays()===c?' selected':'')+'>'+flagE(c)+' '+esc(PAYS[c])+'</option>';}).join('')+'</select></div>'+
-     '<div class="gi"><span class="lab"><b>Mon rendez-vous quotidien</b><small id="icsmsg">Un rappel chaque jour dans ton agenda</small></span><span class="row" style="flex-wrap:nowrap"><input id="rt" type="time" value="'+esc(S.remind)+'" aria-label="Heure du rappel"><button class="sbtn" type="button" id="ics" style="height:42px">Ajouter</button></span></div></div>';
+     '<div class="gi"><span class="lab"><b>Mon rendez-vous quotidien</b><small id="icsmsg">Un rappel chaque jour dans ton agenda</small></span><span class="row" style="flex-wrap:nowrap"><input id="rt" type="time" value="'+esc(S.remind)+'" aria-label="Heure du rappel"><button class="sbtn" type="button" id="ics" style="height:42px">Ajouter</button></span></div>'+
+     '<div class="gi"><span class="lab"><b>Notification chaque matin</b><small id="pushmsg">'+(pushOK()?'Ta lettre du jour arrive sur ton téléphone à l’heure de ton rendez-vous':'Ce navigateur ne reçoit pas les notifications. Sur iPhone, installe d’abord Zoé sur l’écran d’accueil.')+'</small></span>'+(pushOK()?swb('push',!!S.pushOn,'Notification chaque matin'):'')+'</div></div>';
   // bible
   var nf=0,nn=0;for(var k in S.saved){if(S.saved[k].fav)nf++;if(S.saved[k].note)nn++;}
   h+='<p class="gtitle">Bible</p><div class="group"><button class="gi" type="button" id="gomine"><span class="lab"><b>Mes versets</b><small>'+nf+' gardés · '+Object.keys(S.hl).length+' surlignés · '+nn+' notes</small></span><span class="chev">›</span></button>'+
@@ -1736,7 +1751,7 @@ function renderAccount(){
   function on(id,fn){var x=document.getElementById(id);if(x)x.onclick=fn;}
   on('syncnow',pushNow);on('logout',signOut);on('delonline',deleteOnline);on('delacc',function(){document.getElementById('delaccask').hidden=false;});on('delaccyes',deleteAccount);
   on('pnsave',function(){var v=document.getElementById('pn').value.trim();if(v){S.name=v.charAt(0).toUpperCase()+v.slice(1);save();toast('Prénom enregistré');rerenderAccount();}});
-  on('ics',downloadIcs);document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
+  on('ics',downloadIcs);document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();if(S.pushOn)pushSubscribe().catch(function(){});};
   on('gomine',function(){bibleNav.book=null;bibleNav.ch=null;bibleNav.tab='mine';location.hash='bible';});
   on('export',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='zoe-carnet-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Carnet exporté');});
   document.getElementById('import').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days)throw 0;S=mergeState(S,o);normalize();save();applySettings();toast('Carnet importé');rerenderAccount();}).catch(function(){toast('Ce fichier n’est pas un carnet Zoé');});};
@@ -1752,7 +1767,7 @@ function rerenderAccount(){var y=window.scrollY;renderAccount();window.scrollTo(
 app.addEventListener('click',function(e){
   var s=e.target.closest('[data-set]');if(s){var kv=s.getAttribute('data-set').split(':'),v=isNaN(+kv[1])?kv[1]:+kv[1];S.set[kv[0]]=v;save();applySettings();track('reglage','Réglage · '+kv[0]+' · '+kv[1],true);rerenderAccount();return;}
   var w=e.target.closest('[data-sw]');if(w){var id=w.getAttribute('data-sw'),on=w.getAttribute('aria-checked')!=='true';w.setAttribute('aria-checked',on?'true':'false');
-    if(id==='motion')S.set.motion=!on;else if(id==='sound'){S.sound=on;if(!on&&audio){stopSound();}}else if(id==='vnum')S.set.vnum=on;else if(id==='cm')S.set.cm=on;save();applySettings();return;}
+    if(id==='motion')S.set.motion=!on;else if(id==='sound'){S.sound=on;if(!on&&audio){stopSound();}}else if(id==='vnum')S.set.vnum=on;else if(id==='cm')S.set.cm=on;else if(id==='push'){pushToggle(on,w);return;}save();applySettings();return;}
 });
 
 
