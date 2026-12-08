@@ -214,6 +214,25 @@
 .yrend{display:flex;gap:10px;margin-top:24px;pointer-events:auto}.yrend .sbtn{background:#F7EFDF;color:#1B1F1E}.yrend .sbtn.alt{background:rgba(255,255,255,.18);color:#fff}
 .yrnav{position:absolute;top:70px;bottom:0;width:35%;border:0;background:none;z-index:1;cursor:pointer}.yrnav.l{left:0}.yrnav.r{right:0;width:65%}
 .sh-acts{display:flex;flex-wrap:wrap;gap:8px}.sh-listen.on{background:var(--pp-acc);color:#F5EEDF}
+
+.accrow{gap:12px;text-align:left}.accrow .lab{flex:1;min-width:0;text-align:left}.aic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--oasis) 11%,var(--sheet));color:var(--oasis)}.aic svg{width:21px;height:21px}
+.accnudge{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;position:relative;text-align:left;border:1.5px dashed color-mix(in srgb,var(--oasis) 45%,var(--rule));background:color-mix(in srgb,var(--oasis) 6%,var(--sheet));color:var(--ink);border-radius:16px;padding:14px 40px 14px 16px;cursor:pointer;margin-bottom:6px}
+.accnudge small{color:var(--ink-2)}.accnudge .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.prog{padding:16px 14px 8px}.proghead{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}.proghead b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;margin-top:2px}.proghead .ring{width:46px;height:46px}
+.pi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);padding:12px 4px;cursor:pointer}
+.pi .pic{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--oasis) 9%,var(--paper));color:var(--oasis)}
+.pi .pic .stk{width:26px;height:26px}.pi .pic>svg:not(.stk){width:20px;height:20px}
+.pi.ok .pic{background:var(--oasis);color:#fff}.pi.ok .pit b{color:var(--ink-2);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink-2) 50%,transparent)}
+.pi .pit{flex:1;min-width:0;display:flex;flex-direction:column}.pi .pit b{font-size:15.5px}.pi .pit small{color:var(--ink-2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi .chev{color:var(--ink-2)}
+.h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:14px 0 6px}
+/* tab bar centrale */
+.tabs a.mid .ic{width:54px;height:54px;border-radius:50%;background:var(--oasis);color:#fff;margin-top:-26px;box-shadow:0 8px 20px color-mix(in srgb,var(--oasis) 40%,transparent),0 0 0 5px var(--sheet)}
+.tabs a.mid .ic svg{width:24px;height:24px}
+.tabs a.mid[aria-current="page"] .ic{background:var(--ink);transform:none}
+.tabs a.mid .tl{margin-top:2px}
+.segs button{white-space:nowrap}.segn{font-style:normal;font-size:11px;font-weight:700;background:var(--oasis);color:#fff;border-radius:999px;padding:1px 6px;margin-left:3px;vertical-align:1px}
+#rt{flex:1;height:46px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;padding:0 12px}
 </style>
 </head>
 <body>
@@ -742,10 +761,10 @@ svg .f{fill:currentColor;stroke:none;opacity:.14}
 
 <nav class="tabs" aria-label="Sections">
   <a href="#home" data-view="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M4 10.4 12 4l8 6.4V19a2 2 0 0 1-2 2h-3.6v-5.4a1 1 0 0 0-1-1h-2.8a1 1 0 0 0-1 1V21H6a2 2 0 0 1-2-2z"/><path d="M4 10.4 12 4l8 6.4V19a2 2 0 0 1-2 2h-3.6v-5.4a1 1 0 0 0-1-1h-2.8a1 1 0 0 0-1 1V21H6a2 2 0 0 1-2-2z"/></svg></span><span class="tl">Accueil</span></a>
-  <a href="#plan" data-view="plan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3.5" y="5" width="17" height="16" rx="4.5"/><rect x="3.5" y="5" width="17" height="16" rx="4.5"/><path d="M8 3v3.5M16 3v3.5M8.5 13.5l2.4 2.4 4.6-4.8"/></svg></span><span class="tl">Plan</span></a>
   <a href="#bible" data-view="bible"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5v-15A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5a2.5 2.5 0 0 0 2.5 2.5H19v-5"/><path d="M12 6.5v7M9.3 9.2h5.4"/></svg></span><span class="tl">Bible</span></a>
+  <a href="#today" data-view="today" class="mid" aria-label="Ma journée"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></span><span class="tl">Ma journée</span></a>
   <a href="#pray" data-view="pray"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3h5.3zM12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12z"/><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/><path d="M7.5 9.5 5 12.5M16.5 9.5l2.5 3"/></svg></span><span class="tl">Prière</span></a>
-  <a href="#account" data-view="account"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="4"/><path class="f" d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/></svg></span><span class="tl">Compte</span></a>
+  <a href="#account" data-view="account"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="4"/><path class="f" d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/></svg></span><span class="tl">Moi</span></a>
 </nav>
 
 <script src="supabase.js"></script>
@@ -1184,10 +1203,11 @@ function renderWelcome(){
 
 function renderPlan(){
   var read=chaptersRead(), pct=Math.min(100,Math.round(read/CHAPS*1000)/10), t=iso(NOW);
-  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">2027</span></div><h1 class="h1">La Bible en un an</h1>';
+  var nmine=Object.keys(S.saved).length+Object.keys(S.hl).length;
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">2027</span></div><h1 class="h1">La Bible</h1><div class="segs"><button type="button" data-btabgo="books" aria-pressed="false">Livres</button><button type="button" aria-pressed="true">Plan</button><button type="button" data-btabgo="mine" aria-pressed="false">Versets'+(nmine?' <i class="segn">'+nmine+'</i>':'')+'</button><button type="button" data-btabgo="mem" aria-pressed="false">Mémoriser</button></div><h2 class="h2">La Bible en un an</h2>';
   h+='<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:baseline;gap:10px"><span class="big">'+read+'</span><span class="muted">chapitres lus sur '+CHAPS+' · '+String(pct).replace('.',',')+' %</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
   h+='<p class="note">Une lecture dans l’Ancien Testament, une dans le Nouveau Testament ou les Psaumes. Lis le passage dans l’onglet Bible, il se coche tout seul. Un retard se rattrape en un geste.</p></div>';
-  h+='<div class="months" role="group" aria-label="Mois">'+MONTHS.map(function(m,i){return '<button class="mbtn" type="button" data-month="'+i+'" aria-pressed="'+(i===planMonth?'true':'false')+'">'+(m.length>5?m.slice(0,4)+'.':m)+'</button>';}).join('')+'</div><div>';
+  h+='<div class="months" role="group" aria-label="Mois">'+MONTHS.map(function(m,i){return '<button class="mbtn" type="button" data-month="'+i+'" aria-pressed="'+(i===planMonth?'true':'false')+'">'+(['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][i])+'</button>';}).join('')+'</div><div>';
   PLAN.forEach(function(p){var d=new Date(p[1]+'T12:00:00');if(d.getMonth()!==planMonth)return;var lib=splitLib(p[4]);
     h+='<div class="prow'+(p[1].slice(5)===md(new Date())?' today':'')+'"><div class="pdate"><b>'+d.getDate()+'</b>J'+p[0]+'</div><div class="checks">'+chip('plan:'+p[0]+':a',lib[0],partDone(p[0],'a'))+chip('plan:'+p[0]+':b',lib[1],partDone(p[0],'b'))+
       '<button class="linkbtn" type="button" data-read="'+p[0]+':a" style="font-size:13px">Lire ›</button></div></div>';});
@@ -1238,7 +1258,7 @@ function renderBible(){
   var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><button class="tome vbtn" type="button" data-versions>'+esc(BV[bv()].n)+' <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
   if(bibleNav.book===null){
     var nmine=Object.keys(S.saved).length+Object.keys(S.hl).length, bt=bibleNav.tab||'books';
-    h+='<h1 class="h1">La Bible</h1><div class="segs"><button type="button" data-btab="books" aria-pressed="'+(bt==='books'?'true':'false')+'">Livres</button><button type="button" data-btab="mine" aria-pressed="'+(bt==='mine'?'true':'false')+'">Mes versets'+(nmine?' · '+nmine:'')+'</button><button type="button" data-btab="mem" aria-pressed="'+(bt==='mem'?'true':'false')+'">Mémoriser'+(memDue().length?' · '+memDue().length:'')+'</button></div>';
+    h+='<h1 class="h1">La Bible</h1><div class="segs"><button type="button" data-btab="books" aria-pressed="'+(bt==='books'?'true':'false')+'">Livres</button><button type="button" data-btabgo2="plan" aria-pressed="false">Plan</button><button type="button" data-btab="mine" aria-pressed="'+(bt==='mine'?'true':'false')+'">Versets'+(nmine?' <i class="segn">'+nmine+'</i>':'')+'</button><button type="button" data-btab="mem" aria-pressed="'+(bt==='mem'?'true':'false')+'">Mémoriser'+(memDue().length?' <i class="segn">'+memDue().length+'</i>':'')+'</button></div>';
     if(bt==='mine'){app.innerHTML=h+renderMine()+'</div>';return;}
     if(bt==='mem'){app.innerHTML=h+renderMemo()+'</div>';return;}
     h+='<form class="row" id="bsf"><input id="bq" class="field" style="flex:1;min-width:0;height:46px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);font:inherit;padding:0 12px" placeholder="Aller à… ex. Jean 3 ou Psaume 23" value="'+esc(bibleNav.query)+'"><button class="sbtn" type="submit">Ouvrir</button></form><p class="note" id="bmsg"></p>';
@@ -1482,23 +1502,26 @@ function renderHome(){
   h+='<div class="kpis"><div class="kpi">'+sticker('flamme')+'<span class="n">'+streak()+'</span><small>jour'+(streak()>1?'s':'')+' de suite avec Dieu</small></div>'+
      '<div class="kpi"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--oasis)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg><small><b style="color:var(--ink)">'+lived+'/'+JOURS.length+'</b> journées vécues</small></div>'+
      '<div class="kpi"><span class="n">'+chaptersRead()+'</span><small>chapitres lus sur '+CHAPS+'</small></div></div>';
+  var wk=memWeek(), mdue=memDue().length, me=S.mem[wk.ref]||{}, td=iso(new Date()), memOk=me.last&&iso(new Date(me.last))===td;
+  var pa=PCS?(pcActive()||PCS.filter(function(x){return x.id===pcSeason();})[0]):null, pday=pa?pcToday(pa):0, pst=pa?S.pc[pa.id]:null, pOk=pst&&(pst.done||{})[pday];
+  var bOk=partDone(t,'a')&&partDone(t,'b'), prOk=!!st.prie||!!(S.prDay===td);
+  var items=[
+    {ok:bOk,ic:'livre',t:'Bible en un an',s:lib[0]+' · '+lib[1],a:'data-read="'+t+':'+(partDone(t,'a')?'b':'a')+'"'},
+    {ok:memOk,ic:'epi',t:'Verset de la semaine',s:wk.ref+(mdue>1?' · '+mdue+' à réviser':memOk?' · révisé':' · à réviser'),a:'data-memgo="'+esc(wk.ref)+'"'}];
+  if(pa)items.push({ok:pOk,ic:'aurore',t:pa.court+' · jour '+pday,s:pa.jours[pday-1][0],a:'data-pcgo="'+pa.id+'" data-href="#parcours"'});
+  items.push({ok:prOk,ic:'rameau',t:'Prier pour les autres',s:flagE(myPays())+' Les sujets du jour pour '+(PAYS[myPays()]||'ton pays')+' et le monde',a:'data-href="#pray"'});
+  var nOk=items.filter(function(x){return x.ok;}).length;
+  h+='<section class="card prog"><div class="proghead"><div><span class="label">Mon programme du jour</span><b>'+(nOk===items.length?'Tout est fait. Gloire à Dieu':nOk+' sur '+items.length+' accompli'+(nOk>1?'s':''))+'</b></div><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--oasis)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*nOk/items.length).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg></div>';
+  items.forEach(function(x){h+='<button class="pi'+(x.ok?' ok':'')+'" type="button" '+x.a+'><span class="pic">'+(x.ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':sticker(x.ic))+'</span><span class="pit"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span><span class="chev">›</span></button>';});
+  if(S.last&&BIBLE[S.last.b]){var lb=BIBLE[S.last.b];h+='<button class="pi" type="button" id="resume"><span class="pic">'+sticker('livre')+'</span><span class="pit"><b>Reprendre ma lecture</b><small>'+esc(lb[0])+' '+S.last.ch+' · '+esc(BV[bv()].n)+'</small></span><span class="chev">›</span></button>';}
+  h+='</section>';
   h+='<section class="card vcard">'+sticker('coeur')+'<span class="label">Verset du jour</span><p class="verse">« '+esc(ACT.text)+' »</p><span class="vref">'+esc(d.reference)+' · '+esc(ACT.ver)+'</span>'+
      '<div class="acts"><button class="act" type="button" data-act="copy">'+IC.copy+'Copier</button><button class="act" type="button" data-act="share">'+IC.share+'Partager</button><button class="act" type="button" data-act="image">'+IC.image+'Image</button><button class="act" type="button" data-act="fav" aria-pressed="'+(fav?'true':'false')+'" aria-label="Garder ce verset">'+(fav?IC.heartf:IC.heart)+'</button><button class="act" type="button" data-act="listen" aria-label="Écouter">'+IC.listen+'</button></div><button class="linkbtn" type="button" data-act="comm" style="margin-top:6px">Comprendre ce verset ›</button></section>';
-  var wk=memWeek(), mdue=memDue().length;
-  h+='<section class="card memcard"><span class="label">Verset de la semaine à mémoriser</span><p class="verse" style="font-size:19px">« '+esc(wk.text)+' »</p><span class="vref">'+esc(wk.ref)+'</span><div class="memrow">'+memDots((S.mem[wk.ref]||{}).lvl||0)+'<button class="sbtn" type="button" data-memgo="'+esc(wk.ref)+'">'+(((S.mem[wk.ref]||{}).lvl||0)?'Réviser':'Commencer')+'</button></div>'+(mdue>1?'<button class="linkbtn" type="button" data-btabgo="mem">'+mdue+' versets à réviser aujourd’hui ›</button>':'')+'</section>';
-  h+=pcHomeCard();
-  if(new Date().getMonth()===11||t>=358)h+='<button class="yrbtn" type="button" data-year><span class="yrk">Décembre</span><b>Ton année avec Dieu est prête</b><small>Regarde le chemin parcouru depuis janvier</small></button>';
-  h+='<section class="card"><span class="label">Bible en un an · jour '+t+'</span><div class="checks">'+chip('plan:'+t+':a',lib[0],partDone(t,'a'))+chip('plan:'+t+':b',lib[1],partDone(t,'b'))+'</div><button class="linkbtn" type="button" data-read="'+t+':a">Commencer la lecture ›</button></section>';
-  if(S.last&&BIBLE[S.last.b]){var lb=BIBLE[S.last.b];h+='<section class="card"><button class="resume" type="button" id="resume"><span><span class="label">Reprendre ma lecture</span><b>'+esc(lb[0])+' '+S.last.ch+'</b></span><span class="arrow">'+IC.go+'</span></button></section>';}
   h+='<section class="card"><span class="label">Comment est ton cœur ?</span><div class="hfeel">'+[0,6,4,1,9,2].map(function(i){return '<button class="feel" type="button" data-feel="'+i+'">'+esc(FEELS[i][0])+'</button>';}).join('')+'</div></section>';
-  h+='<a class="confide" href="#pray" style="text-decoration:none"><span class="pplus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/></svg></span><span><b>Prier pour les autres</b><small>'+flag(myPays())+' Les sujets du jour pour ton pays et pour le monde</small></span></a>';
-  var ls=lastSaved();
-  h+='<section class="card"><span class="label">Mes versets</span>'+(ls?'<p class="verse" style="font-size:19px">« '+esc(ls.text.length>160?ls.text.slice(0,160)+'…':ls.text)+' »</p><span class="vref">'+esc(ls.ref)+'</span>':'<p class="muted">Touche un verset dans la Bible pour le surligner, le commenter ou le garder ici.</p>')+
-     '<button class="linkbtn" type="button" id="gomine">'+(nsaved?'Voir mes '+nsaved+' versets ›':'Ouvrir la Bible ›')+'</button></section>';
+  if(new Date().getMonth()===11||t>=358)h+='<button class="yrbtn" type="button" data-year><span class="yrk">Décembre</span><b>Ton année avec Dieu est prête</b><small>Regarde le chemin parcouru depuis janvier</small></button>';
   app.innerHTML=h+'</div>';
   document.getElementById('opentoday').onclick=function(){cur=t;step=0;shellDay=null;};
   var rs=document.getElementById('resume');if(rs)rs.onclick=function(){bibleNav.book=S.last.b;bibleNav.ch=S.last.ch;bibleNav.hit=null;bibleNav.tab='books';location.hash='bible';};
-  document.getElementById('gomine').onclick=function(){bibleNav.book=null;bibleNav.ch=null;bibleNav.tab=nsaved?'mine':'books';location.hash='bible';};
 }
 
 // ---------- Notifications du matin ----------
@@ -1689,7 +1712,9 @@ function highlight(c){
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-versions]')){openVersions();return;}
   if(e.target.closest('[data-year]')){openYear();return;}
-  var pcg=e.target.closest('[data-pcgo]');if(pcg){PCV.id=pcg.getAttribute('data-pcgo');PCV.day=null;if(view==='parcours')renderParcours();return;}
+  var dh=e.target.closest('[data-href]');if(dh&&!dh.hasAttribute('data-pcgo')){location.hash=dh.getAttribute('data-href').slice(1);return;}
+  if(e.target.closest('[data-btabgo2]')){location.hash='plan';return;}
+  var pcg=e.target.closest('[data-pcgo]');if(pcg){PCV.id=pcg.getAttribute('data-pcgo');PCV.day=null;if(view==='parcours')renderParcours();else if(pcg.tagName!=='A')location.hash='parcours';return;}
   var pco=e.target.closest('[data-pcopen]');if(pco){PCV.id=pco.getAttribute('data-pcopen')||null;PCV.day=null;renderParcours();scrollTo(0,0);return;}
   var pcs=e.target.closest('[data-pcstart]');if(pcs){var id=pcs.getAttribute('data-pcstart');S.pc[id]={start:Date.now(),t:Date.now(),done:{}};save();buzz();track('parcours-'+id,'Parcours commencé',true);PCV.day=null;renderParcours();scrollTo(0,0);return;}
   var pcd=e.target.closest('[data-pcday]');if(pcd){PCV.day=+pcd.getAttribute('data-pcday');renderParcours();scrollTo(0,0);return;}
@@ -1721,66 +1746,96 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ins
 function swb(id,on,label){return '<button class="sw" type="button" role="switch" data-sw="'+id+'" aria-checked="'+(on?'true':'false')+'" aria-label="'+esc(label)+'"></button>';}
 function renderAccount(){
   var st=S.set, ini=(firstName().charAt(0)||'Z').toUpperCase(), prov=USER?((USER.app_metadata||{}).provider||'email'):'', pl={google:'Google',facebook:'Facebook',email:'email'}[prov]||prov;
-  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Mon compte</span></div>';
-  h+='<div class="profile"><div class="avatar" aria-hidden="true">'+esc(ini)+'</div><div style="min-width:0"><h1>'+esc(firstName())+'</h1>'+(USER?'<span class="badge on"><i></i>Sauvegardé en ligne · '+esc(pl)+'</span>':'<span class="badge"><i></i>Carnet sur ce téléphone</span>')+'</div></div>';
-  h+='<button class="yrbtn" type="button" data-year><span class="yrk">Rétrospective</span><b>Mon année avec Dieu</b><small>Ton chemin de 2027 en quelques images, à garder et à partager</small></button>';
-  h+='<p class="gtitle">Mon parcours</p>'+progressHTML();
-  // compte
-  h+='<p class="gtitle">Compte et sauvegarde</p><div class="group">';
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Moi</span></div>', SEC={}, H0;
+  function cap(id){SEC[id]=h;h=H0;}
+  H0=h+'<div class="profile"><div class="avatar" aria-hidden="true">'+esc(ini)+'</div><div style="min-width:0"><h1>'+esc(firstName())+'</h1>'+(USER?'<span class="badge on"><i></i>Sauvegardé en ligne · '+esc(pl)+'</span>':'<span class="badge"><i></i>Carnet sur ce téléphone</span>')+'</div></div>';
+  h=H0; H0=h;
+  h='';h+=progressHTML();SEC.parcours=h;
+  h='<div class="group">';
   if(USER){h+='<div class="gi"><span class="lab"><b>'+esc(USER.email||'Compte Zoé')+'</b><small id="synclabel">Carnet synchronisé</small></span><button class="sbtn alt" type="button" id="syncnow">Sauvegarder</button></div>'+
     '<button class="gi" type="button" id="logout"><span class="lab"><b>Se déconnecter</b><small>Ton carnet reste sur ce téléphone</small></span><span class="chev">›</span></button>'+
     '<div class="gi col"><div class="row"><button class="linkbtn" type="button" id="delonline" style="font-size:13px">Supprimer ma sauvegarde en ligne</button><button class="linkbtn danger" type="button" id="delacc" style="font-size:13px">Supprimer mon compte</button></div><div id="delaccask" hidden><p class="note">Ton compte et ta sauvegarde en ligne seront effacés pour toujours. Ton carnet reste sur ce téléphone.</p><button class="sbtn" type="button" id="delaccyes" style="margin-top:8px">Oui, supprimer mon compte</button></div><p class="amsg note"></p></div>';}
   else h+='<div class="gi col"><span class="lab"><b>Crée ton compte Zoé gratuit</b><small>Ne perds jamais ton journal et retrouve ta progression sur un autre téléphone.</small></span>'+authBlock('a')+'</div>';
   h+='<div class="gi"><span class="lab"><b>Mon prénom</b><small>Jésus t’écrit avec ce prénom</small></span><span class="row" style="flex-wrap:nowrap"><input id="pn" value="'+esc(S.name)+'" maxlength="40" aria-label="Mon prénom" style="width:120px;height:42px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;padding:0 10px"><button class="sbtn alt" type="button" id="pnsave" style="height:42px">OK</button></span></div></div>';
+  SEC.compte=h;h='';
   // apparence
   var PV={auto:['linear-gradient(135deg,#FCFBF8 50%,#111615 50%)','#1E5C55'],light:['#FCFBF8','#1B1F1E'],sepia:['#F3EADA','#3A2E21'],dark:['#171E1C','#E7ECEA'],oled:['#000','#D9B46B']};
-  h+='<p class="gtitle">Apparence</p><div class="group"><div class="gi col"><span class="lab"><b>Mode de couleur</b></span><div class="themes">'+THEMES.map(function(t){return '<button class="th" type="button" data-set="theme:'+t[0]+'" aria-pressed="'+(st.theme===t[0]?'true':'false')+'"><span style="background:'+PV[t[0]][0]+';color:'+PV[t[0]][1]+'">Aa</span>'+t[1]+'</button>';}).join('')+'</div></div>';
+  h+='<div class="group"><div class="gi col"><span class="lab"><b>Mode de couleur</b></span><div class="themes">'+THEMES.map(function(t){return '<button class="th" type="button" data-set="theme:'+t[0]+'" aria-pressed="'+(st.theme===t[0]?'true':'false')+'"><span style="background:'+PV[t[0]][0]+';color:'+PV[t[0]][1]+'">Aa</span>'+t[1]+'</button>';}).join('')+'</div></div>';
   h+='<div class="gi col"><span class="lab"><b>Couleur d’accent</b><small>'+esc(ACCENTS[st.accent][2])+'</small></span><div class="accents">'+Object.keys(ACCENTS).map(function(k){return '<button class="acc" type="button" data-set="accent:'+k+'" aria-label="'+ACCENTS[k][2]+'" aria-pressed="'+(st.accent===k?'true':'false')+'" style="background:'+ACCENTS[k][0]+'"></button>';}).join('')+'</div></div>';
   h+='<div class="gi col"><span class="lab"><b>Taille du texte</b><small id="fsv">'+Math.round(st.fs*100)+' %</small></span><div class="range"><span style="font-size:14px">A</span><input type="range" id="fs" min="0.85" max="1.4" step="0.05" value="'+st.fs+'" aria-label="Taille du texte"><span style="font-size:24px">A</span></div>'+
      '<p class="preview">« Car Dieu a tant aimé le monde… » Jean 3:16</p></div>';
   h+='<div class="gi col"><span class="lab"><b>Police de lecture</b></span><div class="fonts">'+Object.keys(FONTS).map(function(k){return '<button class="fo" type="button" data-set="font:'+k+'" aria-pressed="'+(st.font===k?'true':'false')+'"><b style="font-family:'+FONTS[k][0].replace(/"/g,'&quot;')+'">Aa</b><small>'+FONTS[k][1]+'</small></button>';}).join('')+'</div></div>';
   h+='<div class="gi"><span class="lab"><b>Animations douces</b><small>Mots qui apparaissent, photos qui respirent</small></span>'+swb('motion',!st.motion,'Animations')+'</div></div>';
+  SEC.apparence=h;h='';
   // prière et son
-  h+='<p class="gtitle">Prière et son</p><div class="group"><div class="gi"><span class="lab"><b>Instrumental de prière</b><small>Démarre avec ta lettre du jour</small></span>'+swb('sound',S.sound,'Instrumental')+'</div>'+
+  h+='<div class="group"><div class="gi"><span class="lab"><b>Instrumental de prière</b><small>Démarre avec ta lettre du jour</small></span>'+swb('sound',S.sound,'Instrumental')+'</div>'+
      '<div class="gi col"><span class="lab"><b>Volume de l’instrumental</b></span><div class="range"><span style="font-size:13px">Bas</span><input type="range" id="vol" min="0.1" max="1.5" step="0.1" value="'+(st.vol==null?1:st.vol)+'" aria-label="Volume"><span style="font-size:13px">Fort</span></div></div>'+
      '<div class="gi col"><span class="lab"><b>Voix de lecture de la Bible</b><small>Vitesse</small></span><div class="segrow">'+[[0.8,'Posée'],[1,'Normale'],[1.2,'Rapide']].map(function(r){return '<button class="mbtn" type="button" data-set="rate:'+r[0]+'" aria-pressed="'+(st.rate===r[0]?'true':'false')+'">'+r[1]+'</button>';}).join('')+'</div></div>'+
      '<div class="gi"><span class="lab"><b>Mon pays</b><small>Pour les sujets de prière de chez toi</small></span><select id="pays" aria-label="Mon pays">'+Object.keys(PAYS).sort(function(a,b){return PAYS[a].localeCompare(PAYS[b],'fr');}).map(function(c){return '<option value="'+c+'"'+(myPays()===c?' selected':'')+'>'+flagE(c)+' '+esc(PAYS[c])+'</option>';}).join('')+'</select></div>'+
-     '<div class="gi"><span class="lab"><b>Mon rendez-vous quotidien</b><small id="icsmsg">Un rappel chaque jour dans ton agenda</small></span><span class="row" style="flex-wrap:nowrap"><input id="rt" type="time" value="'+esc(S.remind)+'" aria-label="Heure du rappel"><button class="sbtn" type="button" id="ics" style="height:42px">Ajouter</button></span></div>'+
+     '<div class="gi col"><span class="lab"><b>Mon rendez-vous quotidien</b><small id="icsmsg">L’heure de ta notification, et un rappel dans ton agenda</small></span><span class="row" style="flex-wrap:nowrap;gap:10px"><input id="rt" type="time" value="'+esc(S.remind)+'" aria-label="Heure du rappel"><button class="sbtn" type="button" id="ics" style="height:42px">Ajouter</button></span></div>'+
      '<div class="gi"><span class="lab"><b>Notification chaque matin</b><small id="pushmsg">'+(pushOK()?'Ta lettre du jour arrive sur ton téléphone à l’heure de ton rendez-vous':'Ce navigateur ne reçoit pas les notifications. Sur iPhone, installe d’abord Zoé sur l’écran d’accueil.')+'</small></span>'+(pushOK()?swb('push',!!S.pushOn,'Notification chaque matin'):'')+'</div></div>';
+  SEC.son=h;h='';
   // bible
   var nf=0,nn=0;for(var k in S.saved){if(S.saved[k].fav)nf++;if(S.saved[k].note)nn++;}
-  h+='<p class="gtitle">Bible</p><div class="group"><button class="gi" type="button" id="gomine"><span class="lab"><b>Mes versets</b><small>'+nf+' gardés · '+Object.keys(S.hl).length+' surlignés · '+nn+' notes</small></span><span class="chev">›</span></button>'+
+  h+='<div class="group"><button class="gi" type="button" id="gomine"><span class="lab"><b>Mes versets</b><small>'+nf+' gardés · '+Object.keys(S.hl).length+' surlignés · '+nn+' notes</small></span><span class="chev">›</span></button>'+
      '<div class="gi"><span class="lab"><b>Numéros de versets</b><small>Les masquer pour une lecture d’un seul souffle</small></span>'+swb('vnum',st.vnum!==false,'Numéros de versets')+'</div>'+
      '<div class="gi"><span class="lab"><b>Version de la Bible</b><small>Segond 1910, Darby 1885 ou arabe Van Dyck</small></span><button class="vpick" type="button" data-versions>'+esc(BV[bv()].n)+' ›</button></div>'+
      '<div class="gi"><span class="lab"><b>Repères de commentaire</b><small>Dans la Bible, au début de chaque passage commenté</small></span>'+swb('cm',S.set.cm!==false,'Repères de commentaire')+'</div></div>';
+  SEC.bible=h;h='';
   // données
-  h+='<p class="gtitle">Mes données</p><div class="group"><button class="gi" type="button" id="export"><span class="lab"><b>Exporter mon carnet</b><small>Un fichier avec tout ton journal, tes notes et tes lectures</small></span><span class="chev">›</span></button>'+
+  h+='<div class="group"><button class="gi" type="button" id="export"><span class="lab"><b>Exporter mon carnet</b><small>Un fichier avec tout ton journal, tes notes et tes lectures</small></span><span class="chev">›</span></button>'+
      '<label class="gi" style="cursor:pointer"><span class="lab"><b>Importer un carnet</b><small>Fusionne un fichier exporté avec ce téléphone</small></span><span class="chev">›</span><input type="file" id="import" accept="application/json,.json" hidden></label>'+
      '<div class="gi col"><button class="linkbtn danger" type="button" id="resetAsk">Effacer mes données de ce téléphone…</button><div id="resetBox" hidden><p class="note">Tout effacer ? Ton journal, tes notes et tes lectures seront supprimés de ce téléphone.</p><div class="row" style="margin-top:8px"><button class="sbtn" type="button" id="resetYes">Oui, tout effacer</button><button class="sbtn alt" type="button" id="resetNo">Annuler</button></div></div></div></div>';
+  SEC.donnees=h;h='';
   // à propos
-  h+='<p class="gtitle">Zoé</p><div class="group">'+(installEvt?'<button class="gi" type="button" id="install"><span class="lab"><b>Installer Zoé</b><small>Sur ton écran d’accueil, comme une vraie app</small></span><span class="chev">›</span></button>':'')+
+  h+='<div class="group">'+(installEvt?'<button class="gi" type="button" id="install"><span class="lab"><b>Installer Zoé</b><small>Sur ton écran d’accueil, comme une vraie app</small></span><span class="chev">›</span></button>':'')+
      '<button class="gi" type="button" id="sharezoe"><span class="lab"><b>Offrir Zoé à quelqu’un</b><small>Partage l’app avec un ami, ton groupe, ton église</small></span><span class="chev">›</span></button>'+
      '<a class="gi" href="confidentialite.html" style="text-decoration:none;color:inherit"><span class="lab"><b>Confidentialité</b></span><span class="chev">›</span></a></div>';
-  h+='<p class="foot">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions<br>Photos : Freepik · Bible : Louis Segond 1910, Darby 1885 et Smith & Van Dyck 1865 (arabe) · Commentaires : Biblica Study Notes © 2023 Biblica Inc., CC BY-SA 4.0, adaptation française Mission Mutual</p></div>';
+  h+='<p class="foot" style="margin-top:18px">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions<br>Photos : Freepik · Bible : Louis Segond 1910, Darby 1885 et Smith & Van Dyck 1865 (arabe) · Commentaires : Biblica Study Notes © 2023 Biblica Inc., CC BY-SA 4.0, adaptation française Mission Mutual</p>';
+  SEC.zoe=h;h=H0;
+  var nf2=0;for(var k2 in S.saved)if(S.saved[k2].fav)nf2++;
+  var M=[
+   ['Mon chemin',[['parcours','chemin','Mon parcours',chaptersRead()+' chapitre'+(chaptersRead()>1?'s':'')+' · '+(function(){var n=0;for(var i in S.days)if(S.days[i].done)n++;return n+(n>1?' journées vécues':' journée vécue');})()]]],
+   ['Réglages',[['apparence','palette','Apparence',(THEMES.filter(function(x){return x[0]===st.theme;})[0]||['','Auto'])[1]+' · '+ACCENTS[st.accent][2]+' · '+Math.round(st.fs*100)+' %'],
+     ['bible','livre','Lecture et Bible',BV[bv()].full+(st.vnum===false?' · sans numéros':'')],
+     ['son','cloche','Rappels, son et prière','Rendez-vous à '+(S.remind||'06:30')+(S.pushOn?' · notification activée':'')+' · '+flagE(myPays())+' '+(PAYS[myPays()]||'')]]],
+   ['Mon carnet',[['compte','nuage','Compte et sauvegarde',USER?'Sauvegardé en ligne · '+pl:'Carnet sur ce téléphone'],['donnees','dossier','Mes données','Exporter, importer, effacer']]],
+   ['Zoé',[['zoe','info','À propos','Offrir Zoé, confidentialité, crédits']]]];
+  var TT={parcours:'Mon parcours',apparence:'Apparence',bible:'Lecture et Bible',son:'Rappels, son et prière',compte:'Compte et sauvegarde',donnees:'Mes données',zoe:'À propos'};
+  if(ACC.sec&&SEC[ACC.sec]){h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Moi</span></div><button class="linkbtn" type="button" data-accsec="">‹ Moi</button><h1 class="h1" style="margin-top:6px">'+TT[ACC.sec]+'</h1>'+SEC[ACC.sec]+'</div>';}
+  else{h+='<button class="yrbtn" type="button" data-year><span class="yrk">Rétrospective</span><b>Mon année avec Dieu</b><small>Ton chemin de 2027 en quelques images, à garder et à partager</small></button>';
+    if(!USER)h+='<button class="accnudge" type="button" data-accsec="compte"><b>Protège ton carnet</b><small>Crée ton compte gratuit pour ne jamais perdre ton journal</small><span class="chev">›</span></button>';
+    M.forEach(function(g){h+='<p class="gtitle">'+g[0]+'</p><div class="group">'+g[1].map(function(r){return '<button class="gi accrow" type="button" data-accsec="'+r[0]+'"><span class="aic">'+ACCIC[r[1]]+'</span><span class="lab"><b>'+r[2]+'</b><small>'+esc(r[3])+'</small></span><span class="chev">›</span></button>';}).join('')+'</div>';});
+    h+='<p class="foot">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions</p></div>';}
   app.innerHTML=h;
   refreshAuthUI();refreshSyncLabel();
   function on(id,fn){var x=document.getElementById(id);if(x)x.onclick=fn;}
   on('syncnow',pushNow);on('logout',signOut);on('delonline',deleteOnline);on('delacc',function(){document.getElementById('delaccask').hidden=false;});on('delaccyes',deleteAccount);
   on('pnsave',function(){var v=document.getElementById('pn').value.trim();if(v){S.name=v.charAt(0).toUpperCase()+v.slice(1);save();toast('Prénom enregistré');rerenderAccount();}});
-  on('ics',downloadIcs);document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();if(S.pushOn)pushSubscribe().catch(function(){});};
+  on('ics',downloadIcs);$id('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};$id('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();if(S.pushOn)pushSubscribe().catch(function(){});};
   on('gomine',function(){bibleNav.book=null;bibleNav.ch=null;bibleNav.tab='mine';location.hash='bible';});
   on('export',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='zoe-carnet-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Carnet exporté');});
-  document.getElementById('import').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days)throw 0;S=mergeState(S,o);normalize();save();applySettings();toast('Carnet importé');rerenderAccount();}).catch(function(){toast('Ce fichier n’est pas un carnet Zoé');});};
+  $id('import').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days)throw 0;S=mergeState(S,o);normalize();save();applySettings();toast('Carnet importé');rerenderAccount();}).catch(function(){toast('Ce fichier n’est pas un carnet Zoé');});};
   on('resetAsk',function(){document.getElementById('resetBox').hidden=false;});on('resetNo',function(){document.getElementById('resetBox').hidden=true;});
   on('resetYes',function(){S={name:'',days:{},plan:{},ch:{},remind:'06:30',sound:true};normalize();save();applySettings();location.hash='home';route();});
   on('install',function(){installEvt.prompt();installEvt.userChoice.then(function(){installEvt=null;rerenderAccount();});});
   on('sharezoe',function(){var t='Je te fais un cadeau : Zoé, mon carnet spirituel. Chaque matin, une lettre de Jésus, la Parole et la Bible en un an.';track('partage-app','Zoé partagée',true);
     if(navigator.share)navigator.share({title:'Zoé · Mon carnet spirituel',text:t,url:ZURL}).catch(function(){});else copyText(t+' '+ZURL,'Lien copié : envoie-le à qui tu veux');});
-  var fs=document.getElementById('fs');fs.oninput=function(){S.set.fs=+fs.value;document.getElementById('fsv').textContent=Math.round(S.set.fs*100)+' %';applySettings();};fs.onchange=function(){save();};
-  var vol=document.getElementById('vol');vol.oninput=function(){S.set.vol=+vol.value;applySettings();};vol.onchange=function(){save();};
+  var fs=$id('fs');fs.oninput=function(){S.set.fs=+fs.value;document.getElementById('fsv').textContent=Math.round(S.set.fs*100)+' %';applySettings();};fs.onchange=function(){save();};
+  var vol=$id('vol');vol.oninput=function(){S.set.vol=+vol.value;applySettings();};vol.onchange=function(){save();};
 }
+var ACC={sec:null};
+function $id(i){return document.getElementById(i)||{};}
+var ACCIC={chemin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c3-1 4-4 7-4s4 3 9 2M6 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 8.5c2 3 7 3 9.3 1.5"/></svg>',
+ palette:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.5-2l-.3-1a2 2 0 0 1 1.9-2.6H18a3 3 0 0 0 3-3A9.4 9.4 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>',
+ livre:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M12 6.5v7M9.3 9.2h5.4"/></svg>',
+ cloche:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>',
+ nuage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></svg>',
+ dossier:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/></svg>'};
 function rerenderAccount(){var y=window.scrollY;renderAccount();window.scrollTo(0,y);}
 app.addEventListener('click',function(e){
+  var as=e.target.closest('[data-accsec]');if(as){ACC.sec=as.getAttribute('data-accsec')||null;renderAccount();window.scrollTo(0,0);return;}
   var s=e.target.closest('[data-set]');if(s){var kv=s.getAttribute('data-set').split(':'),v=isNaN(+kv[1])?kv[1]:+kv[1];S.set[kv[0]]=v;save();applySettings();track('reglage','Réglage · '+kv[0]+' · '+kv[1],true);rerenderAccount();return;}
   var w=e.target.closest('[data-sw]');if(w){var id=w.getAttribute('data-sw'),on=w.getAttribute('aria-checked')!=='true';w.setAttribute('aria-checked',on?'true':'false');
     if(id==='motion')S.set.motion=!on;else if(id==='sound'){S.sound=on;if(!on&&audio){stopSound();}}else if(id==='vnum')S.set.vnum=on;else if(id==='cm')S.set.cm=on;else if(id==='push'){pushToggle(on,w);return;}save();applySettings();return;}
@@ -1985,7 +2040,7 @@ app.addEventListener('click',function(e){
   var g=function(a){return e.target.closest('['+a+']');}, b;
   if((b=g('data-ptab'))){PR.tab=b.getAttribute('data-ptab');renderPray();return;}
   if((b=g('data-pscope'))){PR.scope=b.getAttribute('data-pscope');renderPray();return;}
-  if((b=g('data-pray'))){var id=b.getAttribute('data-pray'),x=findSujet(id);if(!x||prayed(id))return;S.prs=S.prs||{};S.prs[id]=Date.now();save();x.prieres++;buzz();
+  if((b=g('data-pray'))){var id=b.getAttribute('data-pray'),x=findSujet(id);if(!x||prayed(id))return;S.prs=S.prs||{};S.prs[id]=Date.now();S.prDay=iso(new Date());save();x.prieres++;buzz();
     b.setAttribute('aria-pressed','true');b.innerHTML='<span class="hands" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4V4.2c-1.3 1-2 2.6-2 4.3v5.7l-3.6 3.6a1.6 1.6 0 0 0 0 2.3l.3.3H12M12 4.2c1.3 1 2 2.6 2 4.3v5.7l3.6 3.6a1.6 1.6 0 0 1 0 2.3l-.3.3H12"/></svg></span>J’ai prié<b>'+x.prieres+'</b>';b.classList.add('burst');
     if(sb)sb.rpc('prier_pour',{sujet:id}).then(function(r){if(r.data)x.prieres=r.data;});track('prier-pour','Prière pour un sujet',true);toast('Amen. Ta prière compte');return;}
   if((b=g('data-pshare'))){var s2=findSujet(b.getAttribute('data-pshare'));if(!s2)return;var tx='Sujet de prière : '+s2.titre+'\n\n'+s2.texte+(s2.verset?'\n\n'+s2.verset:'')+'\n\nPrie avec nous sur Zoé : '+ZURL;
@@ -1996,7 +2051,7 @@ app.addEventListener('click',function(e){
   if((b=g('data-pv'))){var r2=parseRef(b.getAttribute('data-pv').replace(/-\d+$/,''));if(r2){bibleNav.book=r2.book;bibleNav.ch=r2.ch;bibleNav.hit=r2.v;bibleNav.tab='books';location.hash='bible';}return;}
   if((b=g('data-cer'))){cerOpen(b.getAttribute('data-cer'));return;}
   if((b=g('data-cpray'))){var cs=CR.sujets.filter(function(x){return x.id===b.getAttribute('data-cpray');})[0];if(!cs||b.getAttribute('aria-pressed')==='true')return;buzz();
-    sb.rpc('prier_cercle',{p_sujet:cs.id,p_prenom:firstName()}).then(function(r){if(r.error){toast('Pas de connexion');return;}cs.prieres=r.data;(CR.prieres[cs.id]=CR.prieres[cs.id]||[]).unshift({sujet_id:cs.id,user_id:USER.id,prenom:firstName(),cree_le:new Date().toISOString()});toast('Amen');renderPray();});return;}
+    sb.rpc('prier_cercle',{p_sujet:cs.id,p_prenom:firstName()}).then(function(r){if(r.error){toast('Pas de connexion');return;}S.prDay=iso(new Date());save();cs.prieres=r.data;(CR.prieres[cs.id]=CR.prieres[cs.id]||[]).unshift({sujet_id:cs.id,user_id:USER.id,prenom:firstName(),cree_le:new Date().toISOString()});toast('Amen');renderPray();});return;}
   if((b=g('data-crep'))){var cr=CR.sujets.filter(function(x){return x.id===b.getAttribute('data-crep');})[0];if(!cr)return;
     var m2=modal('<div class="shead"><b>Dieu a répondu</b><button class="xbtn" type="button" data-close aria-label="Fermer">×</button></div><textarea id="ctem" maxlength="700" placeholder="Raconte au cercle comment Dieu a répondu."></textarea><button class="sbtn" type="button" id="ctgo">Partager au cercle</button>');
     m2.querySelector('[data-close]').onclick=closeModal;
@@ -2063,12 +2118,14 @@ function route(){
   var h=(location.hash||'#home').slice(1);if(/^cercle-[A-Za-z]{6}$/.test(h)){CR.pend=h.slice(7).toUpperCase();PR.tab='cer';h='pray';history.replaceState(null,'','#pray');}if(['home','today','plan','bible','feel','pray','progress','account','parcours'].indexOf(h)<0)h='home';
   if(h!=='bible'){window.onscroll=null;clearTimeout(readTimer);bibleSel=[];closeSheet();}
   closeModal();if(speaking&&window.speechSynthesis){speechSynthesis.cancel();speaking=false;}
-  view=h;if(h==='progress'){h='account';history.replaceState(null,'','#account');}var tab=h==='today'||h==='feel'||h==='parcours'?'home':h;document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('data-view')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(!JOURS)return;track('/'+h,{home:'Accueil',today:'Ma journée',plan:'Bible en un an',bible:'Bible',feel:'Je me sens',pray:'Prière',progress:'Parcours',account:'Mon compte',parcours:'Parcours de saison'}[h]);if(h==='pray'){checkAdmin();if(PR.list&&!PR.loading)loadSujets(true).then(function(){if(view==='pray')renderPray();});}
+  if(h==='account'&&view!=='account')ACC.sec=null;
+  view=h;if(h==='progress'){h='account';history.replaceState(null,'','#account');}var tab=h==='feel'||h==='parcours'?'home':h==='plan'?'bible':h;document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('data-view')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(!JOURS)return;track('/'+h,{home:'Accueil',today:'Ma journée',plan:'Bible en un an',bible:'Bible',feel:'Je me sens',pray:'Prière',progress:'Parcours',account:'Moi',parcours:'Parcours de saison'}[h]);if(h==='pray'){checkAdmin();if(PR.list&&!PR.loading)loadSujets(true).then(function(){if(view==='pray')renderPray();});}
   ({home:renderHome,today:renderToday,plan:renderPlan,bible:renderBible,feel:renderFeel,pray:renderPray,progress:renderProgress,account:renderAccount,parcours:renderParcours})[h]();if(h!=='today')window.scrollTo(0,0);
   var pg=app.querySelector('.page');if(pg&&h!==lastView){pg.classList.add('enter');countUp(pg);}lastView=h;
 }
 window.addEventListener('hashchange',route);
+document.querySelector('.tabs .mid').addEventListener('click',function(){if(JOURS){cur=todayIndex();step=0;shellDay=null;}});
 // prénom demandé une seule fois : repris du profil quand il est disponible, sinon saisi au premier lancement puis gardé
 try{if(window.claude&&window.claude.use){window.claude.use('user').then(function(u){return u?u.me():null;}).then(function(me){
   if(me&&me.name&&!S.name){S.name=me.name.trim().split(/\s+/)[0];save();shellDay=null;if(JOURS)route();}}).catch(function(){});}}catch(e){}
