@@ -213,6 +213,7 @@
 .yrverse{font-family:var(--serif);font-style:italic;font-size:clamp(28px,7.5vw,40px);line-height:1.35;margin:10px 0}.yrref{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
 .yrend{display:flex;gap:10px;margin-top:24px;pointer-events:auto}.yrend .sbtn{background:#F7EFDF;color:#1B1F1E}.yrend .sbtn.alt{background:rgba(255,255,255,.18);color:#fff}
 .yrnav{position:absolute;top:70px;bottom:0;width:35%;border:0;background:none;z-index:1;cursor:pointer}.yrnav.l{left:0}.yrnav.r{right:0;width:65%}
+.sh-acts{display:flex;flex-wrap:wrap;gap:8px}.sh-listen.on{background:var(--pp-acc);color:#F5EEDF}
 </style>
 </head>
 <body>
@@ -1061,7 +1062,8 @@ function renderStep(dir){
       h='<article class="lsheet"><div class="sh-top"><span class="sh-date">'+esc(cur===todayIndex()?todayLabel():d.jour_semaine+' '+frDate(d.date).replace(' 2027',''))+'</span>'+pm+'</div>'+
         '<span class="sh-to">'+esc(L.to)+',</span><p>'+b+'</p><p class="key"><span class="hl">'+kk+'</span><svg class="ul" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" style="--ud:'+ud+'"><path d="M3 8C60 2 140 11 200 6s70-2 96 1"/></svg></p>'+
         '<div class="sh-end"><span class="sh-love">'+lv+'</span><span class="sign" style="--sd:'+sd+'">Jésus</span></div>'+
-        '<button class="sh-src" id="shsrc" type="button" style="--sd:'+sd+'">Inspirée de '+esc(d.reference)+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>';
+        '<div class="sh-acts"><button class="sh-src sh-listen" id="shlisten" type="button" style="--sd:'+sd+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Écouter la lettre</span></button>'+
+        '<button class="sh-src" id="shsrc" type="button" style="--sd:'+sd+'">Inspirée de '+esc(d.reference)+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article>';
       nextLabel='Recevoir sa Parole'; break;
     case 'parole':
       h='<span class="jlabel">'+esc(d.mois_theme)+' · '+esc(d.semaine)+'</span><h1 class="jtitle">'+(d.type==='bilan_dimanche'?'Bilan · ':'')+esc(d.titre)+'</h1>';
@@ -1145,6 +1147,7 @@ function renderStep(dir){
     seal.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
     seal.addEventListener('contextmenu',function(e){e.preventDefault();});}
   var shs=document.getElementById('shsrc');if(shs)shs.onclick=function(){go(1);};
+  var shl=document.getElementById('shlisten');if(shl)shl.onclick=function(){var d=JOURS[cur-1],L=letter(d);playLetter(d,L.to+'. '+L.body+' '+L.close+' Je t’aime. Jésus.',shl);};
   var song=sc.querySelector('.song'); if(song)song.addEventListener('click',function(){track('louange-youtube','Louange ouverte sur YouTube',true);stopSound();syncSound();});
 }
 function openLetter(){var st=dayState(cur),env=document.getElementById('env');if(st.lu)return;st.lu=true;stamp(st);save();
@@ -1376,11 +1379,24 @@ function afterMark(){if(view==='bible'){bibleSel=[];closeSheet();paintReader();}
 
 // lecture à voix haute
 var speaking=false;
+function bestVoice(text){if(!window.speechSynthesis)return null;var all=speechSynthesis.getVoices(),ar=/[\u0600-\u06FF]/.test(text||'');
+  var v=all.filter(function(x){return ar?/^ar/i.test(x.lang):/^fr/i.test(x.lang);});if(!v.length)return null;
+  var score=function(x){var n=x.name;return (/natural|neural|premium|enhanced|amélioré/i.test(n)?8:0)+(/Google/i.test(n)?5:0)+(/Am[ée]lie|Thomas|Audrey|Aur[ée]lie|Denise|Henri|Marie|Paul|Julie|Vivienne|Remy|Hortense/i.test(n)?4:0)+(/fr-FR/i.test(x.lang)?2:0)+(x.localService?1:0);};
+  return v.sort(function(a,b){return score(b)-score(a);})[0];}
+var lettreAudio=null;
+function playLetter(d,text,btn){
+  if(lettreAudio){lettreAudio.pause();lettreAudio=null;btn.classList.remove('on');btn.lastChild.textContent='Écouter la lettre';return;}
+  if(speaking){speechSynthesis.cancel();speaking=false;btn.classList.remove('on');btn.lastChild.textContent='Écouter la lettre';return;}
+  var a=new Audio('audio/lettres/'+String(d.jour).padStart(3,'0')+'.mp3');btn.classList.add('on');btn.lastChild.textContent='Arrêter';
+  if(audio){stopSound();syncSound();}
+  var done=function(){lettreAudio=null;btn.classList.remove('on');btn.lastChild.textContent='Écouter la lettre';};
+  var fb=false;a.onended=done;a.onerror=function(){if(fb)return;fb=true;lettreAudio=null;speak(text);var iv=setInterval(function(){if(!speaking){clearInterval(iv);done();}},500);};
+  lettreAudio=a;a.play().catch(function(){if(a.onerror)a.onerror();});track('lettre-audio','Lettre écoutée',true);}
 function speak(text){
   if(!window.speechSynthesis){toast('La lecture à voix haute n’est pas disponible sur ce téléphone');return;}
   if(speaking){speechSynthesis.cancel();speaking=false;toast('Lecture arrêtée');return;}
   var u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=S.set.rate||1;
-  var v=speechSynthesis.getVoices().filter(function(x){return /^fr/i.test(x.lang);});if(v.length)u.voice=v[0];
+  var v=bestVoice(text);if(v){u.voice=v;u.lang=v.lang;}else if(/[\u0600-\u06FF]/.test(text))u.lang='ar';
   u.onend=u.onerror=function(){speaking=false;var b=document.getElementById('listench');if(b)b.textContent='Écouter le chapitre';};
   if(audio){stopSound();syncSound();}
   speaking=true;speechSynthesis.speak(u);track('lecture-audio','Lecture à voix haute',true);
