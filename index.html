@@ -130,7 +130,6 @@
 .shscrim{position:fixed;inset:0;z-index:59;background:rgba(10,16,15,.4)}
 .sheet.big{z-index:60;max-height:85vh;overflow:auto}
 
-.segs{flex-wrap:wrap}
 .memcard .memrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .mdots{display:inline-flex;gap:5px}.mdots i{width:9px;height:9px;border-radius:50%;background:var(--rule)}.mdots i.on{background:var(--oasis)}
 .memitem{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:10px;cursor:pointer}
@@ -233,6 +232,28 @@
 .tabs a.mid .tl{margin-top:2px}
 .segs button{white-space:nowrap}.segn{font-style:normal;font-size:11px;font-weight:700;background:var(--oasis);color:#fff;border-radius:999px;padding:1px 6px;margin-left:3px;vertical-align:1px}
 #rt{flex:1;height:46px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;padding:0 12px}
+
+.segs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.segs::-webkit-scrollbar{display:none}
+.segs button{flex:1 0 auto;padding:0 12px;white-space:nowrap;font-size:13.5px}
+@media (max-width:380px){
+ .kpis{gap:8px}
+ .kpi{padding:12px 10px;border-radius:16px}
+ .kpi .n{font-size:27px}
+ .kpi small{font-size:11px}
+ .kpi .stk{width:48px;height:48px}
+ .segs button{padding:0 7px;font-size:12.5px}
+}
+
+body:has(.panel.welcome) .tabs{display:none}
+.welcome .mailbox{flex-direction:column}
+.welcome .mailbox .abtn{width:100%;height:48px}
+
+.more{left:auto;right:max(16px,env(safe-area-inset-right,0px));margin-left:0;width:34px;height:34px;background:rgba(10,16,15,.62);border:1px solid rgba(255,255,255,.22)}
+
+.journey:has(.panel.welcome){bottom:0}
+.journey:has(.panel.welcome) .scroll{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+.welcome .mailbox input{flex:none;width:100%;height:50px}
 </style>
 </head>
 <body>
@@ -1195,7 +1216,7 @@ function renderWelcome(){
    '<div class="scroll"><div class="panel welcome"><span class="jlabel">Bienvenue</span><h1 class="jtitle">Chaque matin, une lettre t’attend.</h1>'+
    '<p class="jtext">Zoé veut dire « vie ». Pendant toute une année, Dieu te parle, tu lui réponds, et tu lis sa Parole jour après jour.</p>'+
    '<p class="jtext" style="font-size:15px;color:var(--on-photo-2)">Crée ton compte pour retrouver ton carnet sur tous tes téléphones :</p>'+authBlock('w')+
-   '<div class="or">ou</div><form id="wf" class="auth"><label class="jlabel" for="nm">Continuer sans compte : comment t’appelles-tu ?</label><input id="nm" autocomplete="given-name" placeholder="Ton prénom" maxlength="40" required>'+
+   '<div class="or">ou</div><form id="wf" class="auth"><label class="jlabel" for="nm">Continuer sans compte : comment t’appelles-tu&nbsp;?</label><input id="nm" autocomplete="given-name" placeholder="Ton prénom" maxlength="40" required>'+
    '<button class="btn primary" type="submit">Commencer sans compte</button><p class="jref">Sans compte, ton carnet reste uniquement sur ce téléphone. Tu pourras créer un compte plus tard dans Mon compte.</p></form></div></div></div></div>';
   refreshAuthUI();
   document.getElementById('wf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nm').value.trim();if(!v)return;S.name=v.charAt(0).toUpperCase()+v.slice(1);save();track('nouvel-utilisateur','Nouvel utilisateur · sans compte',true);step=0;shellDay=null;if(location.hash==='#home')route();else location.hash='home';});
@@ -1500,7 +1521,7 @@ function renderHome(){
      '<div><p class="hgreet">'+greet()+', <b>'+esc(firstName())+'</b></p><h1 class="htitle">'+esc(d.titre)+'</h1><p class="hsub">Jour '+d.jour+' sur 365 · '+esc(d.mois_theme||'')+'</p>'+(st.done?'<span class="hdone">✓ Journée vécue</span>':'')+'</div>'+
      '<a class="btn primary hcta" href="#today" id="opentoday">'+IC.letter+(st.done?'Revivre ma journée':'Ouvrir ma lettre du jour')+'</a></div></section>';
   h+='<div class="kpis"><div class="kpi">'+sticker('flamme')+'<span class="n">'+streak()+'</span><small>jour'+(streak()>1?'s':'')+' de suite avec Dieu</small></div>'+
-     '<div class="kpi"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--oasis)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg><small><b style="color:var(--ink)">'+lived+'/'+JOURS.length+'</b> journées vécues</small></div>'+
+     '<div class="kpi"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--oasis)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg><small><b style="color:var(--ink)">'+lived+'/'+JOURS.length+'</b> jours vécus</small></div>'+
      '<div class="kpi"><span class="n">'+chaptersRead()+'</span><small>chapitres lus sur '+CHAPS+'</small></div></div>';
   var wk=memWeek(), mdue=memDue().length, me=S.mem[wk.ref]||{}, td=iso(new Date()), memOk=me.last&&iso(new Date(me.last))===td;
   var pa=PCS?(pcActive()||PCS.filter(function(x){return x.id===pcSeason();})[0]):null, pday=pa?pcToday(pa):0, pst=pa?S.pc[pa.id]:null, pOk=pst&&(pst.done||{})[pday];
@@ -1878,7 +1899,7 @@ function renderPray(){
   var t=PR.tab, pays=myPays();
   var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">'+flag(pays)+' '+esc(PAYS[pays]||pays)+'</span></div>';
   h+='<div class="phero"><div><h1 class="h1">Prière</h1><p class="muted">Porte les autres devant Dieu. Quelqu’un, quelque part, prie aussi pour toi.</p></div>'+sticker('rameau')+'</div>';
-  h+='<div class="segs"><button type="button" data-ptab="zoe" aria-pressed="'+(t==='zoe')+'">Avec Zoé</button><button type="button" data-ptab="com" aria-pressed="'+(t==='com')+'">Communauté</button><button type="button" data-ptab="cer" aria-pressed="'+(t==='cer')+'">Cercles</button><button type="button" data-ptab="moi" aria-pressed="'+(t==='moi')+'">Mes sujets</button>'+(PR.admin?'<button type="button" data-ptab="mod" aria-pressed="'+(t==='mod')+'">Modérer</button>':'')+'</div>';
+  h+='<div class="segs"><button type="button" data-ptab="zoe" aria-pressed="'+(t==='zoe')+'">Zoé</button><button type="button" data-ptab="com" aria-pressed="'+(t==='com')+'">Communauté</button><button type="button" data-ptab="cer" aria-pressed="'+(t==='cer')+'">Cercles</button><button type="button" data-ptab="moi" aria-pressed="'+(t==='moi')+'">Mes sujets</button>'+(PR.admin?'<button type="button" data-ptab="mod" aria-pressed="'+(t==='mod')+'">Modérer</button>':'')+'</div>';
   if(t==='moi'){h+=renderMesSujets();app.innerHTML=h+'</div>';return;}
   if(t==='cer'){h+=renderCercles();app.innerHTML=h+'</div>';
     var x1=document.getElementById('cnew');if(x1)x1.onclick=function(){cerNew(false);};var x2=document.getElementById('cjoin');if(x2)x2.onclick=function(){cerNew(true);};
