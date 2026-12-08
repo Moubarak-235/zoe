@@ -108,13 +108,34 @@
 .cmbody p{font-size:16.5px;line-height:1.65;margin:0 0 12px}
 .cmsrc{font-size:11.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
 #cmread{margin-top:4px}
+
+.vbtn{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;padding:6px 0}
+.vpill{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--rule);background:var(--sheet);border-radius:14px;padding:10px 14px;margin:6px 0 4px;cursor:pointer;text-align:left;color:var(--ink)}
+.vpill .vpk{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.vpill b{flex:1;font:700 14.5px var(--sans)}
+.vpill .vpc{font:700 13px var(--sans);color:var(--oasis)}
+.vpick{border:1px solid var(--rule);background:var(--sheet);color:var(--oasis);font:700 13.5px var(--sans);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sheet-h b{font-family:var(--serif);font-size:24px}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vopt{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 48px 14px 16px;cursor:pointer}
+.vopt[aria-pressed="true"]{border-color:var(--oasis);background:color-mix(in srgb,var(--oasis) 7%,var(--paper))}
+.vopt .vlg{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oasis)}
+.vopt b{font:700 16px var(--sans)}.vopt small{font-family:var(--sans);font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.vopt i{position:absolute;right:16px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:2px solid var(--rule)}
+.vopt[aria-pressed="true"] i{border:7px solid var(--oasis)}
+.vnote{font-family:var(--sans);font-size:12.5px;color:var(--ink-2);margin:12px 2px 0}
+.reader.rtl{font-family:'Noto Naskh Arabic','Geeza Pro','Arabic Typesetting',serif;font-size:calc(var(--rs,21px) + 2px);line-height:2;text-align:right}
+.reader.rtl .cmk-in{direction:ltr;font-family:var(--sans)}
+.reader.rtl sup{margin-left:3px;margin-right:0}
+.shscrim{position:fixed;inset:0;z-index:59;background:rgba(10,16,15,.4)}
+.sheet.big{z-index:60;max-height:85vh;overflow:auto}
 </style>
 </head>
 <body>
 <title>Zoé</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1E5C55">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Pinyon+Script&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
 /* Layout : Aujourd'hui = parcours plein écran étape par étape sur photo ; autres onglets = colonne de lecture 620px ; barre de 5 onglets en bas */
 :root{
@@ -1085,10 +1106,20 @@ function renderPlan(){
 }
 
 // ---------- Bible intégrée ----------
-var BV={lsg:{n:'Segond 1910',dir:'bible-lsg/',full:'Louis Segond 1910'},darby:{n:'Darby 1885',dir:'bible/',full:'J. N. Darby 1885'}};
+var BV={lsg:{n:'Segond 1910',dir:'bible-lsg/',full:'Louis Segond 1910',d:'La traduction française la plus lue. Langue classique, fidèle au texte.',lg:'Français'},
+ darby:{n:'Darby 1885',dir:'bible/',full:'J. N. Darby 1885',d:'Très proche des textes hébreu et grec. Idéale pour l’étude.',lg:'Français'},
+ ar:{n:'Van Dyck',dir:'bible-ar/',full:'Smith & Van Dyck 1865',d:'La Bible arabe de référence, lue dans toutes les Églises arabophones.',lg:'العربية · Arabe',rtl:true}};
+var BVORDER=['lsg','darby','ar'];
 function bv(){return BV[S.set.bv]?S.set.bv:'lsg';}
-var LSGC=null;fetch('bible-lsg/index.json').then(function(r){return r.json();}).then(function(j){LSGC=j;}).catch(function(){});
-function nch(i){return bv()==='lsg'&&LSGC?LSGC[i]:BIBLE[i][1];}
+var VCH={};['lsg','ar'].forEach(function(k){fetch(BV[k].dir+'index.json').then(function(r){return r.json();}).then(function(j){VCH[k]=j;}).catch(function(){});});
+function nch(i){var k=bv();return VCH[k]?VCH[k][i]:BIBLE[i][1];}
+function setBV(k){if(!BV[k])return;S.set.bv=k;save();toast('Version : '+BV[k].full);if(view==='bible')renderBible();else if(view==='account')renderAccount();}
+function openVersions(){
+  var h='<div class="sheet-h"><b>Version de la Bible</b><button class="xbtn" type="button" data-vclose aria-label="Fermer">×</button></div><div class="vlist">';
+  BVORDER.forEach(function(k){var v=BV[k];h+='<button class="vopt" type="button" data-pickbv="'+k+'" aria-pressed="'+(bv()===k)+'"><span class="vlg">'+esc(v.lg)+'</span><b>'+esc(v.full)+'</b><small'+(v.rtl?' dir="auto"':'')+'>'+esc(v.d)+'</small><i aria-hidden="true"></i></button>';});
+  h+='</div><p class="vnote">Toutes ces versions sont dans le domaine public. Tes surlignages et tes notes restent attachés au même verset quand tu changes de version.</p>';
+  openSheet(h);
+}
 function loadBook(i){var k=bv()+i;if(bookCache[k])return Promise.resolve(bookCache[k]);return fetch(BV[bv()].dir+String(i+1).padStart(2,'0')+'.json').then(function(r){return r.json();}).then(function(j){bookCache[k]=j;return j;});}
 var commCache={};
 function loadComm(i){if(commCache[i])return Promise.resolve(commCache[i]);return fetch('comm/'+String(i+1).padStart(2,'0')+'.json').then(function(r){return r.json();}).then(function(j){commCache[i]=j;return j;});}
@@ -1115,7 +1146,7 @@ function parseRef(q){var m=q.trim().match(/^(.+?)\s+(\d+)(?:[:.,](\d+))?$/);if(!
 var readTimer=null, openedAt=0;
 function renderBible(){
   clearTimeout(readTimer);
-  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><span class="tome">Bible · '+BV[bv()].n+'</span></div>';
+  var h='<div class="page"><div class="top"><span class="brand">ZOÉ</span><button class="tome vbtn" type="button" data-versions>'+esc(BV[bv()].n)+' <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
   if(bibleNav.book===null){
     var nmine=Object.keys(S.saved).length+Object.keys(S.hl).length, bt=bibleNav.tab||'books';
     h+='<h1 class="h1">La Bible</h1><div class="segs"><button type="button" data-btab="books" aria-pressed="'+(bt==='books'?'true':'false')+'">Livres</button><button type="button" data-btab="mine" aria-pressed="'+(bt==='mine'?'true':'false')+'">Mes versets'+(nmine?' · '+nmine:'')+'</button></div>';
@@ -1143,8 +1174,8 @@ function renderBible(){
   var ch=Math.min(bibleNav.ch,nch(bibleNav.book));bibleNav.ch=ch;var key=b[0]+'|'+ch, count=S.ch[key]||0;
   S.last={b:bibleNav.book,ch:ch};save();bibleSel=[];closeSheet();curVerses=[];
   h+='<div class="rbar"><button class="linkbtn" type="button" id="bback">‹ '+esc(b[0]==='Psaume'?'Psaumes':b[0])+'</button><span class="row"><button class="linkbtn" type="button" id="listench" style="font-size:14px">Écouter le chapitre</button><span class="note">Lu '+count+' fois</span></span></div>';
-  h+='<div class="vsw" role="group" aria-label="Version"><button type="button" data-bv="lsg" aria-pressed="'+(bv()==='lsg')+'">Segond 1910</button><button type="button" data-bv="darby" aria-pressed="'+(bv()==='darby')+'">Darby 1885</button></div>';
-  h+='<h1 class="h1">'+esc(b[0])+' '+ch+'</h1><div class="reader" id="reader"><p class="muted">Chargement…</p></div>';
+  h+='<button class="vpill" type="button" data-versions aria-label="Changer de version"><span class="vpk">Version</span><b>'+esc(BV[bv()].full)+'</b><span class="vpc">Changer</span></button>';
+  h+='<h1 class="h1">'+esc(b[0])+' '+ch+'</h1><div class="reader'+(BV[bv()].rtl?' rtl':'')+'" id="reader"'+(BV[bv()].rtl?' dir="rtl" lang="ar"':'')+'><p class="muted">Chargement…</p></div>';
   h+='<div class="rbar"><button class="sbtn alt" type="button" id="cprev"'+(ch<=1?' disabled':'')+'>‹ Chapitre '+(ch-1)+'</button><button class="sbtn" type="button" id="markread">'+(count?'Relu, je l’ajoute':'Marquer comme lu')+'</button><button class="sbtn alt" type="button" id="cnext"'+(ch>=nch(bibleNav.book)?' disabled':'')+'>Chapitre '+(ch+1)+' ›</button></div>';
   h+='<p class="note">Bible '+BV[bv()].full+', domaine public. Commentaires : Biblica Study Notes (CC BY-SA 4.0, adaptation française Mission Mutual) et commentaires Zoé pour les Psaumes. Le chapitre se valide tout seul quand tu le lis jusqu’au bout. Touche un verset pour le surligner, l’annoter, le garder ou en faire une image.</p></div>';
   app.innerHTML=h;
@@ -1153,7 +1184,6 @@ function renderBible(){
   document.getElementById('cnext').onclick=function(){bibleNav.ch++;bibleNav.hit=null;renderBible();window.scrollTo(0,0);};
   document.getElementById('markread').onclick=function(){markChapter(b[0],ch,true);};
   document.getElementById('listench').onclick=function(){if(!curVerses.length)return;this.textContent=speaking?'Écouter le chapitre':'Arrêter la lecture';speak(b[0]+', chapitre '+ch+'. '+curVerses.join(' '));};
-  Array.prototype.forEach.call(document.querySelectorAll('[data-bv]'),function(x){x.onclick=function(){S.set.bv=x.getAttribute('data-bv');save();renderBible();toast('Version : '+BV[bv()].full);};});
   Promise.all([loadBook(bibleNav.book),loadComm(bibleNav.book).catch(function(){return [];})]).then(function(rr){var bk=rr[0];curComm=rr[1]||[];
     var vs=bk[ch-1]||[];var el=document.getElementById('reader');if(!el)return;
     curVerses=vs;paintReader();
@@ -1373,7 +1403,9 @@ function paintReader(){
     if(showC){var x=commFor(curComm,ch,v);if(x&&(x[0]===ch&&x[1]===v||v===1))pre='<button class="cmk-in" type="button" data-cm="'+v+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Commentaire · '+esc(x[4].replace(/\./g,':'))+'</span></button>';}
     return pre+'<span class="v'+(h?' hl-'+h.c:'')+(bibleSel.indexOf(v)>=0?' sel':'')+(bibleNav.hit===v?' hit':'')+'" id="v'+v+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(t)+(m.fav?'<span class="mk">'+IC.heartf+'</span>':'')+(m.note?'<span class="mk">'+IC.note+'</span>':'')+' </span>';}).join('');
 }
-function closeSheet(){var s=document.getElementById('sheet');if(s)s.remove();}
+function closeSheet(){var s=document.getElementById('sheet');if(s)s.remove();var c=document.getElementById('shscrim');if(c)c.remove();}
+function openSheet(h,label){closeSheet();var c=document.createElement('div');c.id='shscrim';c.className='shscrim';c.onclick=closeSheet;document.body.appendChild(c);
+  var s=document.createElement('div');s.className='sheet big';s.id='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-label',label||'Choix');s.innerHTML=h;document.body.appendChild(s);}
 function showSheet(){
   if(!bibleSel.length){closeSheet();return;}
   ACT=selObj();var e=S.saved[ACT.key]||{}, cur1=S.hl[vkey(ACT.vs[0])];
@@ -1390,6 +1422,9 @@ function highlight(c){
   save();buzz();if(c!=='x')track('verset-surligne','Verset surligné',true);bibleSel=[];closeSheet();paintReader();toast(c==='x'?'Couleur retirée':'Surligné');
 }
 document.addEventListener('click',function(e){
+  if(e.target.closest('[data-versions]')){openVersions();return;}
+  var pk=e.target.closest('[data-pickbv]');if(pk){closeSheet();setBV(pk.getAttribute('data-pickbv'));return;}
+  if(e.target.closest('[data-vclose]')){closeSheet();return;}
   var cmb=e.target.closest('[data-cm]');if(cmb){e.stopPropagation();openComm(bibleNav.book,bibleNav.ch,+cmb.getAttribute('data-cm'));return;}
   var a=e.target.closest('[data-act]');if(a){doAction(a.getAttribute('data-act'));return;}
   var hc=e.target.closest('[data-hlc]');if(hc){highlight(hc.getAttribute('data-hlc'));return;}
@@ -1441,7 +1476,7 @@ function renderAccount(){
   var nf=0,nn=0;for(var k in S.saved){if(S.saved[k].fav)nf++;if(S.saved[k].note)nn++;}
   h+='<p class="gtitle">Bible</p><div class="group"><button class="gi" type="button" id="gomine"><span class="lab"><b>Mes versets</b><small>'+nf+' gardés · '+Object.keys(S.hl).length+' surlignés · '+nn+' notes</small></span><span class="chev">›</span></button>'+
      '<div class="gi"><span class="lab"><b>Numéros de versets</b><small>Les masquer pour une lecture d’un seul souffle</small></span>'+swb('vnum',st.vnum!==false,'Numéros de versets')+'</div>'+
-     '<div class="gi"><span class="lab"><b>Version de la Bible</b><small>Segond 1910 ou Darby 1885, domaine public</small></span><select id="bvsel" aria-label="Version de la Bible"><option value="lsg"'+(bv()==='lsg'?' selected':'')+'>Segond 1910</option><option value="darby"'+(bv()==='darby'?' selected':'')+'>Darby 1885</option></select></div>'+
+     '<div class="gi"><span class="lab"><b>Version de la Bible</b><small>Segond 1910, Darby 1885 ou arabe Van Dyck</small></span><button class="vpick" type="button" data-versions>'+esc(BV[bv()].n)+' ›</button></div>'+
      '<div class="gi"><span class="lab"><b>Repères de commentaire</b><small>Dans la Bible, au début de chaque passage commenté</small></span>'+swb('cm',S.set.cm!==false,'Repères de commentaire')+'</div></div>';
   // données
   h+='<p class="gtitle">Mes données</p><div class="group"><button class="gi" type="button" id="export"><span class="lab"><b>Exporter mon carnet</b><small>Un fichier avec tout ton journal, tes notes et tes lectures</small></span><span class="chev">›</span></button>'+
@@ -1451,13 +1486,13 @@ function renderAccount(){
   h+='<p class="gtitle">Zoé</p><div class="group">'+(installEvt?'<button class="gi" type="button" id="install"><span class="lab"><b>Installer Zoé</b><small>Sur ton écran d’accueil, comme une vraie app</small></span><span class="chev">›</span></button>':'')+
      '<button class="gi" type="button" id="sharezoe"><span class="lab"><b>Offrir Zoé à quelqu’un</b><small>Partage l’app avec un ami, ton groupe, ton église</small></span><span class="chev">›</span></button>'+
      '<a class="gi" href="confidentialite.html" style="text-decoration:none;color:inherit"><span class="lab"><b>Confidentialité</b></span><span class="chev">›</span></a></div>';
-  h+='<p class="foot">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions<br>Photos : Freepik · Bible : Louis Segond 1910 et Darby 1885 · Commentaires : Biblica Study Notes © 2023 Biblica Inc., CC BY-SA 4.0, adaptation française Mission Mutual</p></div>';
+  h+='<p class="foot">Zoé · Mon carnet spirituel 2027 · SEMEA Éditions<br>Photos : Freepik · Bible : Louis Segond 1910, Darby 1885 et Smith & Van Dyck 1865 (arabe) · Commentaires : Biblica Study Notes © 2023 Biblica Inc., CC BY-SA 4.0, adaptation française Mission Mutual</p></div>';
   app.innerHTML=h;
   refreshAuthUI();refreshSyncLabel();
   function on(id,fn){var x=document.getElementById(id);if(x)x.onclick=fn;}
   on('syncnow',pushNow);on('logout',signOut);on('delonline',deleteOnline);on('delacc',function(){document.getElementById('delaccask').hidden=false;});on('delaccyes',deleteAccount);
   on('pnsave',function(){var v=document.getElementById('pn').value.trim();if(v){S.name=v.charAt(0).toUpperCase()+v.slice(1);save();toast('Prénom enregistré');rerenderAccount();}});
-  on('ics',downloadIcs);document.getElementById('bvsel').onchange=function(e){S.set.bv=e.target.value;save();toast('Version : '+BV[bv()].full);};document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
+  on('ics',downloadIcs);document.getElementById('pays').onchange=function(e){S.set.pays=e.target.value;save();toast('Pays enregistré : '+PAYS[S.set.pays]);};document.getElementById('rt').onchange=function(e){S.remind=e.target.value||'06:30';save();};
   on('gomine',function(){bibleNav.book=null;bibleNav.ch=null;bibleNav.tab='mine';location.hash='bible';});
   on('export',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='zoe-carnet-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Carnet exporté');});
   document.getElementById('import').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days)throw 0;S=mergeState(S,o);normalize();save();applySettings();toast('Carnet importé');rerenderAccount();}).catch(function(){toast('Ce fichier n’est pas un carnet Zoé');});};
